@@ -1,5 +1,5 @@
 {
- "date": "2026-11-29",
+ "date": "2026-11-30",
  "weights": {
   "popularity": 0.3,
   "maintenance": 0.25,
@@ -7,24 +7,24 @@
   "virality": 0.2
  },
  "min_today": 50,
- "total_fetched": 240,
- "candidates": 56,
+ "total_fetched": 242,
+ "candidates": 55,
  "projects": [
   {
    "name": "mattpocock/skills",
    "description": "Skills for Real Engineers. Straight from my .agents directory.",
    "language": "Shell",
-   "stars": 334808,
-   "stars_today": 580,
+   "stars": 335624,
+   "stars_today": 749,
    "url": "https://github.com/mattpocock/skills",
    "boards": [
     "shell"
    ],
-   "pushed_at": "2026-11-27T17:07:54Z",
+   "pushed_at": "2026-11-29T14:40:08Z",
    "created_at": "2026-02-03T11:15:53Z",
    "topics": [],
    "license": "MIT",
-   "forks": 28181,
+   "forks": 28264,
    "open_issues": 261,
    "archived": false,
    "homepage": "https://aihero.dev/skills",
@@ -67,18 +67,18 @@
    "name": "anomalyco/opencode",
    "description": "The open source coding agent.",
    "language": "TypeScript",
-   "stars": 229816,
-   "stars_today": 250,
+   "stars": 230028,
+   "stars_today": 230,
    "url": "https://github.com/anomalyco/opencode",
    "boards": [
     "typescript"
    ],
-   "pushed_at": "2026-11-29T00:03:41Z",
+   "pushed_at": "2026-11-30T01:31:44Z",
    "created_at": "2025-04-30T20:08:00Z",
    "topics": [],
    "license": "MIT",
-   "forks": 31312,
-   "open_issues": 4118,
+   "forks": 31356,
+   "open_issues": 4139,
    "archived": false,
    "homepage": "https://opencode.ai",
    "scores": {
@@ -121,14 +121,14 @@
    "name": "elementalsouls/Claude-BugHunter",
    "description": "A Claude Code skill bundle for bug hunting and external red-team work - 85 skills, 16 slash commands, 681 disclosed-report patterns curated across 24 core vulnerability classes, plus enterprise identity + infrastructure attack matrices.",
    "language": "Python",
-   "stars": 27362,
-   "stars_today": 1367,
+   "stars": 28667,
+   "stars_today": 1221,
    "url": "https://github.com/elementalsouls/Claude-BugHunter",
    "boards": [
     "all",
     "python"
    ],
-   "pushed_at": "2026-11-28T22:47:16Z",
+   "pushed_at": "2026-11-29T23:47:10Z",
    "created_at": "2026-05-05T11:22:32Z",
    "topics": [
     "ai-security",
@@ -149,8 +149,8 @@
     "web-security"
    ],
    "license": "MIT",
-   "forks": 2846,
-   "open_issues": 21,
+   "forks": 2960,
+   "open_issues": 16,
    "archived": false,
    "homepage": "https://elementalsouls.github.io/Claude-BugHunter/",
    "scores": {
@@ -196,8 +196,8 @@
    "name": "obra/superpowers",
    "description": "An agentic skills framework & software development methodology that works.",
    "language": "Shell",
-   "stars": 329158,
-   "stars_today": 819,
+   "stars": 329928,
+   "stars_today": 826,
    "url": "https://github.com/obra/superpowers",
    "boards": [
     "all",
@@ -216,8 +216,8 @@
     "superpowers"
    ],
    "license": "MIT",
-   "forks": 29291,
-   "open_issues": 377,
+   "forks": 29395,
+   "open_issues": 378,
    "archived": false,
    "homepage": "",
    "scores": {
@@ -261,14 +261,14 @@
    "name": "firecrawl/firecrawl",
    "description": "Knowledge infrastructure to make your agents smarter. Search, scrape and access 550+ data providers through one API.",
    "language": "TypeScript",
-   "stars": 212336,
-   "stars_today": 717,
+   "stars": 213004,
+   "stars_today": 655,
    "url": "https://github.com/firecrawl/firecrawl",
    "boards": [
     "all",
     "typescript"
    ],
-   "pushed_at": "2026-11-28T13:04:53Z",
+   "pushed_at": "2026-11-29T19:41:16Z",
    "created_at": "2024-04-15T21:02:29Z",
    "topics": [
     "ai",
@@ -292,8 +292,8 @@
     "webscraping"
    ],
    "license": "AGPL-3.0",
-   "forks": 11229,
-   "open_issues": 843,
+   "forks": 11314,
+   "open_issues": 848,
    "archived": false,
    "homepage": "https://firecrawl.dev",
    "scores": {
@@ -337,8 +337,8 @@
    "name": "DietrichGebert/ponytail",
    "description": "Makes your AI agent think like the laziest senior dev in the room. The best code is the code you never wrote.",
    "language": "JavaScript",
-   "stars": 200840,
-   "stars_today": 817,
+   "stars": 201500,
+   "stars_today": 638,
    "url": "https://github.com/DietrichGebert/ponytail",
    "boards": [
     "javascript"
@@ -358,8 +358,8 @@
     "yagni"
    ],
    "license": "MIT",
-   "forks": 11429,
-   "open_issues": 351,
+   "forks": 11484,
+   "open_issues": 369,
    "archived": false,
    "homepage": "https://ponytail.dev",
    "scores": {
@@ -400,11 +400,81 @@
    "overall": 8.5
   },
   {
+   "name": "Tracer-Cloud/opensre",
+   "description": "The open-source agent for CI/CD reliability.",
+   "language": "Python",
+   "stars": 16726,
+   "stars_today": 309,
+   "url": "https://github.com/Tracer-Cloud/opensre",
+   "boards": [
+    "all",
+    "python"
+   ],
+   "pushed_at": "2026-11-30T01:01:15Z",
+   "created_at": "2026-01-13T00:04:47Z",
+   "topics": [
+    "alerting",
+    "ci-cd",
+    "cli",
+    "datadog",
+    "devops",
+    "gitlab-ci",
+    "grafana",
+    "incident-management",
+    "llm",
+    "observability",
+    "ollama",
+    "remediation",
+    "root-cause-analysis",
+    "site-reliability-engineering",
+    "slack"
+   ],
+   "license": "Apache-2.0",
+   "forks": 2273,
+   "open_issues": 48,
+   "archived": false,
+   "homepage": "https://opensre.com",
+   "scores": {
+    "popularity": 9,
+    "maintenance": 9,
+    "usability": 8,
+    "virality": 8
+   },
+   "cats": [
+    "agent",
+    "infra",
+    "coding"
+   ],
+   "stack": "Python CLI 智能体",
+   "type": "CI/CD 可靠性 AI 智能体",
+   "usage": "用安装脚本一键安装后运行 `opensre`，在 Git 项目终端中使用，自带模型自托管",
+   "highlights": [
+    "读取失败的 CI 运行、追溯原因并推送修复供审阅",
+    "可自托管并使用自己的模型"
+   ],
+   "cautions": [
+    "README 标注为公开 Alpha，接口与集成可能变动"
+   ],
+   "en": {
+    "stack": "Python CLI agent",
+    "type": "AI agent for CI/CD reliability",
+    "usage": "Install with the one-line script, then run `opensre` in a terminal inside a Git project; self-hosted with your own models",
+    "highlights": [
+     "Reads a failed CI run, traces the cause and pushes a fix for review",
+     "Self-hosted, bring your own models"
+    ],
+    "cautions": [
+     "README marks it as public alpha; APIs and integrations may change"
+    ]
+   },
+   "overall": 8.5
+  },
+  {
    "name": "github/spec-kit",
    "description": "💫 Toolkit to help you get started with SDD or any other process!",
    "language": "Python",
-   "stars": 152724,
-   "stars_today": 516,
+   "stars": 152932,
+   "stars_today": 284,
    "url": "https://github.com/github/spec-kit",
    "boards": [
     "python"
@@ -421,8 +491,8 @@
     "spec-driven"
    ],
    "license": "MIT",
-   "forks": 13712,
-   "open_issues": 261,
+   "forks": 13735,
+   "open_issues": 277,
    "archived": false,
    "homepage": "https://github.github.com/spec-kit/",
    "scores": {
@@ -462,81 +532,11 @@
    "overall": 8.5
   },
   {
-   "name": "Tracer-Cloud/opensre",
-   "description": "The open-source agent for CI/CD reliability.",
-   "language": "Python",
-   "stars": 16429,
-   "stars_today": 272,
-   "url": "https://github.com/Tracer-Cloud/opensre",
-   "boards": [
-    "all",
-    "python"
-   ],
-   "pushed_at": "2026-11-29T00:59:57Z",
-   "created_at": "2026-01-13T00:04:47Z",
-   "topics": [
-    "alerting",
-    "ci-cd",
-    "cli",
-    "datadog",
-    "devops",
-    "gitlab-ci",
-    "grafana",
-    "incident-management",
-    "llm",
-    "observability",
-    "ollama",
-    "remediation",
-    "root-cause-analysis",
-    "site-reliability-engineering",
-    "slack"
-   ],
-   "license": "Apache-2.0",
-   "forks": 2225,
-   "open_issues": 38,
-   "archived": false,
-   "homepage": "https://opensre.com",
-   "scores": {
-    "popularity": 9,
-    "maintenance": 9,
-    "usability": 8,
-    "virality": 8
-   },
-   "cats": [
-    "agent",
-    "infra",
-    "coding"
-   ],
-   "stack": "Python CLI 智能体",
-   "type": "CI/CD 可靠性 AI 智能体",
-   "usage": "用安装脚本一键安装后运行 `opensre`，在 Git 项目终端中使用，自带模型自托管",
-   "highlights": [
-    "读取失败的 CI 运行、追溯原因并推送修复供审阅",
-    "可自托管并使用自己的模型"
-   ],
-   "cautions": [
-    "README 标注为公开 Alpha，接口与集成可能变动"
-   ],
-   "en": {
-    "stack": "Python CLI agent",
-    "type": "AI agent for CI/CD reliability",
-    "usage": "Install with the one-line script, then run `opensre` in a terminal inside a Git project; self-hosted with your own models",
-    "highlights": [
-     "Reads a failed CI run, traces the cause and pushes a fix for review",
-     "Self-hosted, bring your own models"
-    ],
-    "cautions": [
-     "README marks it as public alpha; APIs and integrations may change"
-    ]
-   },
-   "overall": 8.5
-  },
-  {
    "name": "affaan-m/ECC",
    "description": "The agent harness performance optimization system. Skills, instincts, memory, security, and research-first development for Claude Code, Codex, Opencode, Cursor and beyond.",
    "language": "JavaScript",
-   "stars": 312512,
-   "stars_today": 700,
+   "stars": 313037,
+   "stars_today": 547,
    "url": "https://github.com/affaan-m/ECC",
    "boards": [
     "javascript"
@@ -554,8 +554,8 @@
     "productivity"
    ],
    "license": "MIT",
-   "forks": 45896,
-   "open_issues": 245,
+   "forks": 45967,
+   "open_issues": 249,
    "archived": false,
    "homepage": "https://ecc.tools",
    "scores": {
@@ -596,80 +596,16 @@
    "overall": 8.3
   },
   {
-   "name": "superdesigndev/treg",
-   "description": "OpenRouter for agent tools. Join community here: https://discord.gg/6mQYYfFMAn",
-   "language": "Python",
-   "stars": 9879,
-   "stars_today": 139,
-   "url": "https://github.com/superdesigndev/treg",
-   "boards": [
-    "python"
-   ],
-   "pushed_at": "2026-11-29T00:49:43Z",
-   "created_at": "2026-07-15T13:38:07Z",
-   "topics": [
-    "agents",
-    "api-keys",
-    "cli",
-    "credentials",
-    "developer-tools",
-    "dsh-plugin",
-    "mcp",
-    "proxy",
-    "python",
-    "registry",
-    "secrets"
-   ],
-   "license": "NOASSERTION",
-   "forks": 1031,
-   "open_issues": 426,
-   "archived": false,
-   "homepage": "https://treg.to",
-   "scores": {
-    "popularity": 9,
-    "maintenance": 9,
-    "usability": 7,
-    "virality": 8
-   },
-   "cats": [
-    "agent",
-    "infra"
-   ],
-   "stack": "Web 服务 + CLI，可自托管",
-   "type": "面向 Agent 的工具目录/代理（工具版 OpenRouter）",
-   "usage": "`curl -fsSL https://treg.to/install.sh | sh` 安装 CLI，一个 token 即可调用目录中的工具，按次计费",
-   "highlights": [
-    "一个 base URL 与 token 调用数千个端点（SEO、数据补全、抓取、图像视频生成等）",
-    "服务端注入凭证，调用方不接触密钥；支持团队自有密钥与技能"
-   ],
-   "cautions": [
-    "托管版按调用计费；自托管需自行配置上游密钥"
-   ],
-   "en": {
-    "stack": "Web service + CLI, self-hostable",
-    "type": "Tool catalog/proxy for agents (OpenRouter for tools)",
-    "usage": "Install the CLI with `curl -fsSL https://treg.to/install.sh | sh`; one token calls catalog tools, priced per call",
-    "highlights": [
-     "One base URL and token for thousands of endpoints (SEO, enrichment, scraping, image/video generation)",
-     "Credentials injected server-side so callers never hold keys; supports team keys and skills"
-    ],
-    "cautions": [
-     "Hosted version is metered per call; self-hosting needs your own upstream keys"
-    ]
-   },
-   "overall": 8.3
-  },
-  {
    "name": "rustdesk/rustdesk",
    "description": "An open-source remote desktop application designed for self-hosting, as an alternative to TeamViewer.",
    "language": "Rust",
-   "stars": 131955,
-   "stars_today": 130,
+   "stars": 132092,
+   "stars_today": 132,
    "url": "https://github.com/rustdesk/rustdesk",
    "boards": [
     "rust"
    ],
-   "pushed_at": "2026-11-28T13:29:56Z",
+   "pushed_at": "2026-11-29T14:41:37Z",
    "created_at": "2020-09-28T15:36:08Z",
    "topics": [
     "android",
@@ -693,8 +629,8 @@
     "windows"
    ],
    "license": "AGPL-3.0",
-   "forks": 21383,
-   "open_issues": 243,
+   "forks": 21409,
+   "open_issues": 236,
    "archived": false,
    "homepage": "https://rustdesk.com",
    "scores": {
@@ -732,17 +668,81 @@
    "overall": 8.3
   },
   {
+   "name": "superdesigndev/treg",
+   "description": "OpenRouter for agent tools. Join community here: https://discord.gg/6mQYYfFMAn",
+   "language": "Python",
+   "stars": 9921,
+   "stars_today": 56,
+   "url": "https://github.com/superdesigndev/treg",
+   "boards": [
+    "python"
+   ],
+   "pushed_at": "2026-11-30T01:13:56Z",
+   "created_at": "2026-07-15T13:38:07Z",
+   "topics": [
+    "agents",
+    "api-keys",
+    "cli",
+    "credentials",
+    "developer-tools",
+    "dsh-plugin",
+    "mcp",
+    "proxy",
+    "python",
+    "registry",
+    "secrets"
+   ],
+   "license": "NOASSERTION",
+   "forks": 1044,
+   "open_issues": 438,
+   "archived": false,
+   "homepage": "https://treg.to",
+   "scores": {
+    "popularity": 9,
+    "maintenance": 9,
+    "usability": 7,
+    "virality": 8
+   },
+   "cats": [
+    "agent",
+    "infra"
+   ],
+   "stack": "Web 服务 + CLI，可自托管",
+   "type": "面向 Agent 的工具目录/代理（工具版 OpenRouter）",
+   "usage": "`curl -fsSL https://treg.to/install.sh | sh` 安装 CLI，一个 token 即可调用目录中的工具，按次计费",
+   "highlights": [
+    "一个 base URL 与 token 调用数千个端点（SEO、数据补全、抓取、图像视频生成等）",
+    "服务端注入凭证，调用方不接触密钥；支持团队自有密钥与技能"
+   ],
+   "cautions": [
+    "托管版按调用计费；自托管需自行配置上游密钥"
+   ],
+   "en": {
+    "stack": "Web service + CLI, self-hostable",
+    "type": "Tool catalog/proxy for agents (OpenRouter for tools)",
+    "usage": "Install the CLI with `curl -fsSL https://treg.to/install.sh | sh`; one token calls catalog tools, priced per call",
+    "highlights": [
+     "One base URL and token for thousands of endpoints (SEO, enrichment, scraping, image/video generation)",
+     "Credentials injected server-side so callers never hold keys; supports team keys and skills"
+    ],
+    "cautions": [
+     "Hosted version is metered per call; self-hosting needs your own upstream keys"
+    ]
+   },
+   "overall": 8.3
+  },
+  {
    "name": "mvanhorn/last30days-skill",
    "description": "AI agent skill that researches any topic across Reddit, X, YouTube, HN, Polymarket, and the web - then synthesizes a grounded summary",
    "language": "Python",
-   "stars": 76878,
-   "stars_today": 513,
+   "stars": 77518,
+   "stars_today": 552,
    "url": "https://github.com/mvanhorn/last30days-skill",
    "boards": [
     "all",
     "python"
    ],
-   "pushed_at": "2026-11-28T18:29:07Z",
+   "pushed_at": "2026-11-29T18:42:50Z",
    "created_at": "2026-01-23T20:37:37Z",
    "topics": [
     "agent-skills",
@@ -767,8 +767,8 @@
     "youtube"
    ],
    "license": "MIT",
-   "forks": 6875,
-   "open_issues": 9,
+   "forks": 6962,
+   "open_issues": 18,
    "archived": false,
    "homepage": null,
    "scores": {
@@ -809,8 +809,8 @@
    "name": "cathrynlavery/diagram-design",
    "description": "Editorial diagram design for Claude Code, Codex, GitHub Copilot, Cursor, Factory Droid, Qoder, and Pi. 52 diagram types. Self-contained HTML + SVG. No shadows. No Mermaid slop.",
    "language": "HTML",
-   "stars": 74948,
-   "stars_today": 495,
+   "stars": 75526,
+   "stars_today": 530,
    "url": "https://github.com/cathrynlavery/diagram-design",
    "boards": [
     "all"
@@ -828,8 +828,8 @@
     "svg"
    ],
    "license": "MIT",
-   "forks": 5109,
-   "open_issues": 37,
+   "forks": 5189,
+   "open_issues": 40,
    "archived": false,
    "homepage": "https://diagramdesign.dev",
    "scores": {
@@ -873,8 +873,8 @@
    "name": "localsend/localsend",
    "description": "An open-source cross-platform alternative to AirDrop",
    "language": "Dart",
-   "stars": 101334,
-   "stars_today": 154,
+   "stars": 101488,
+   "stars_today": 162,
    "url": "https://github.com/localsend/localsend",
    "boards": [
     "dart"
@@ -888,8 +888,8 @@
     "flutter-apps"
    ],
    "license": "Apache-2.0",
-   "forks": 5867,
-   "open_issues": 1052,
+   "forks": 5882,
+   "open_issues": 1058,
    "archived": false,
    "homepage": "https://localsend.org",
    "scores": {
@@ -931,13 +931,13 @@
    "name": "rtk-ai/rtk",
    "description": "CLI proxy that reduces LLM token consumption by 60-90% on common dev commands. Single Rust binary, zero dependencies",
    "language": "Rust",
-   "stars": 88132,
-   "stars_today": 99,
+   "stars": 88225,
+   "stars_today": 96,
    "url": "https://github.com/rtk-ai/rtk",
    "boards": [
     "rust"
    ],
-   "pushed_at": "2026-11-29T01:16:13Z",
+   "pushed_at": "2026-11-29T17:18:14Z",
    "created_at": "2026-01-22T16:54:16Z",
    "topics": [
     "agentic-coding",
@@ -955,8 +955,8 @@
     "token-optimization"
    ],
    "license": "Apache-2.0",
-   "forks": 5671,
-   "open_issues": 1733,
+   "forks": 5680,
+   "open_issues": 1745,
    "archived": false,
    "homepage": "https://www.rtk-ai.app",
    "scores": {
@@ -1000,18 +1000,18 @@
    "name": "earendil-works/pi",
    "description": "AI agent toolkit: unified LLM API, agent loop, TUI, coding agent CLI",
    "language": "TypeScript",
-   "stars": 124542,
-   "stars_today": 233,
+   "stars": 124720,
+   "stars_today": 192,
    "url": "https://github.com/earendil-works/pi",
    "boards": [
     "typescript"
    ],
-   "pushed_at": "2026-11-29T00:50:56Z",
+   "pushed_at": "2026-11-30T01:21:34Z",
    "created_at": "2025-08-09T14:03:50Z",
    "topics": [],
    "license": "MIT",
-   "forks": 16098,
-   "open_issues": 315,
+   "forks": 16138,
+   "open_issues": 316,
    "archived": false,
    "homepage": "",
    "scores": {
@@ -1054,8 +1054,8 @@
    "name": "microsoft/markitdown",
    "description": "Python tool for converting files and office documents to Markdown.",
    "language": "Python",
-   "stars": 198876,
-   "stars_today": 133,
+   "stars": 199009,
+   "stars_today": 132,
    "url": "https://github.com/microsoft/markitdown",
    "boards": [
     "python"
@@ -1072,8 +1072,8 @@
     "pdf"
    ],
    "license": "MIT",
-   "forks": 15116,
-   "open_issues": 843,
+   "forks": 15122,
+   "open_issues": 845,
    "archived": false,
    "homepage": "",
    "scores": {
@@ -1114,18 +1114,18 @@
    "name": "driceroland/Search",
    "description": "A small, fast WebKit browser for macOS, by Office Commun.",
    "language": "Swift",
-   "stars": 4362,
-   "stars_today": 76,
+   "stars": 4422,
+   "stars_today": 63,
    "url": "https://github.com/driceroland/Search",
    "boards": [
     "swift"
    ],
-   "pushed_at": "2026-11-29T01:14:09Z",
+   "pushed_at": "2026-11-29T23:51:30Z",
    "created_at": "2026-09-20T10:29:47Z",
    "topics": [],
    "license": "MIT",
-   "forks": 485,
-   "open_issues": 61,
+   "forks": 503,
+   "open_issues": 15,
    "archived": false,
    "homepage": null,
    "scores": {
@@ -1164,11 +1164,67 @@
    "overall": 8.0
   },
   {
+   "name": "sveltejs/svelte",
+   "description": "web development for the rest of us",
+   "language": "JavaScript",
+   "stars": 89987,
+   "stars_today": 120,
+   "url": "https://github.com/sveltejs/svelte",
+   "boards": [
+    "javascript"
+   ],
+   "pushed_at": "2026-11-29T15:26:18Z",
+   "created_at": "2016-11-20T18:13:05Z",
+   "topics": [
+    "compiler",
+    "template",
+    "ui"
+   ],
+   "license": "MIT",
+   "forks": 5999,
+   "open_issues": 1074,
+   "archived": false,
+   "homepage": "https://svelte.dev",
+   "scores": {
+    "popularity": 7,
+    "maintenance": 10,
+    "usability": 9,
+    "virality": 5
+   },
+   "cats": [
+    "app",
+    "coding"
+   ],
+   "stack": "JavaScript / 编译器",
+   "type": "前端 Web 框架",
+   "usage": "参考官网文档创建项目；README 指向官网与贡献指南",
+   "highlights": [
+    "将声明式组件编译为高效 JavaScript，精准更新 DOM",
+    "MIT 许可，由志愿者与 Open Collective 支持"
+   ],
+   "cautions": [
+    "成熟老牌项目，今日热度属常规上榜；README 不含安装步骤"
+   ],
+   "en": {
+    "stack": "JavaScript / compiler",
+    "type": "Frontend web framework",
+    "usage": "See the website docs to start a project; README points to the site and contributing guide",
+    "highlights": [
+     "Compiler that turns declarative components into efficient JavaScript that surgically updates the DOM",
+     "MIT-licensed, funded via Open Collective and run by volunteers"
+    ],
+    "cautions": [
+     "Mature project, appears on the board routinely; README has no install steps"
+    ]
+   },
+   "overall": 7.8
+  },
+  {
    "name": "Imbad0202/academic-research-skills",
    "description": "Academic Research Skills for Claude Code: research → write → review → revise → finalize",
    "language": "Python",
-   "stars": 58949,
-   "stars_today": 112,
+   "stars": 59028,
+   "stars_today": 84,
    "url": "https://github.com/Imbad0202/academic-research-skills",
    "boards": [
     "python"
@@ -1186,8 +1242,8 @@
     "prompt-engineering"
    ],
    "license": "NOASSERTION",
-   "forks": 4486,
-   "open_issues": 54,
+   "forks": 4492,
+   "open_issues": 60,
    "archived": false,
    "homepage": "https://buymeacoffee.com/crucify020v",
    "scores": {
@@ -1228,74 +1284,11 @@
    "overall": 7.8
   },
   {
-   "name": "Fission-AI/OpenSpec",
-   "description": "Spec-driven development (SDD) for AI coding assistants.",
-   "language": "TypeScript",
-   "stars": 75950,
-   "stars_today": 72,
-   "url": "https://github.com/Fission-AI/OpenSpec",
-   "boards": [
-    "typescript"
-   ],
-   "pushed_at": "2026-11-29T01:16:51Z",
-   "created_at": "2025-08-05T10:37:45Z",
-   "topics": [
-    "ai",
-    "context-engineering",
-    "engineering",
-    "planning",
-    "prd",
-    "sdd",
-    "sdlc",
-    "spec",
-    "spec-driven-development",
-    "specification"
-   ],
-   "license": "MIT",
-   "forks": 5210,
-   "open_issues": 220,
-   "archived": false,
-   "homepage": "https://openspec.dev/",
-   "scores": {
-    "popularity": 7,
-    "maintenance": 9,
-    "usability": 8,
-    "virality": 7
-   },
-   "cats": [
-    "coding",
-    "agent"
-   ],
-   "stack": "TypeScript / npm",
-   "type": "规范驱动开发（SDD）框架",
-   "usage": "npm 安装 @fission-ai/openspec，在 AI 助手中用 /openspec-propose、/openspec-apply-change、/openspec-archive-change 等命令",
-   "highlights": [
-    "自动生成 proposal、specs、design、tasks 文档并随变更归档",
-    "理念为灵活迭代、面向存量项目，纯 Markdown 规格"
-   ],
-   "cautions": [
-    "需配合支持斜杠命令的 AI 编码助手使用"
-   ],
-   "en": {
-    "stack": "TypeScript / npm",
-    "type": "Spec-driven development (SDD) framework",
-    "usage": "Install @fission-ai/openspec from npm, then use /openspec-propose, /openspec-apply-change, /openspec-archive-change in your AI assistant",
-    "highlights": [
-     "Generates proposal, specs, design and tasks docs per change and archives them",
-     "Fluid, iterative, brownfield-friendly; specs are plain Markdown"
-    ],
-    "cautions": [
-     "Needs an AI coding assistant that supports slash commands"
-    ]
-   },
-   "overall": 7.8
-  },
-  {
    "name": "phone-harness/phone-harness",
    "description": "let your agent control your phone",
    "language": "Python",
-   "stars": 6347,
-   "stars_today": 211,
+   "stars": 6451,
+   "stars_today": 140,
    "url": "https://github.com/phone-harness/phone-harness",
    "boards": [
     "python"
@@ -1311,8 +1304,8 @@
     "mobile-development"
    ],
    "license": "MIT",
-   "forks": 672,
-   "open_issues": 115,
+   "forks": 681,
+   "open_issues": 118,
    "archived": false,
    "homepage": "phone-harness.com",
    "scores": {
@@ -1356,13 +1349,13 @@
    "name": "t8y2/dbx",
    "description": "25 MB lightweight cross-platform database client for 100+ databases, including MySQL, PostgreSQL, SQLite, Redis, MongoDB, DuckDB, SQL Server, and Dameng. Built-in AI, MCP Server, CLI, desktop and Docker. | 轻量级跨平台数据库管理工具，支持 MySQL、PostgreSQL、SQLite、Redis、MongoDB、达梦等 100+ 数据库，提供桌面端、Docker、CLI、内置 AI 助手和 MCP。",
    "language": "Rust",
-   "stars": 31776,
-   "stars_today": 76,
+   "stars": 31851,
+   "stars_today": 64,
    "url": "https://github.com/t8y2/dbx",
    "boards": [
     "rust"
    ],
-   "pushed_at": "2026-11-29T00:22:29Z",
+   "pushed_at": "2026-11-30T01:51:25Z",
    "created_at": "2026-04-29T03:00:36Z",
    "topics": [
     "ai",
@@ -1385,8 +1378,8 @@
     "vue"
    ],
    "license": "Apache-2.0",
-   "forks": 2894,
-   "open_issues": 1932,
+   "forks": 2899,
+   "open_issues": 1935,
    "archived": false,
    "homepage": "https://dbxio.com",
    "scores": {
@@ -1429,8 +1422,8 @@
    "name": "jingyaogong/minimind",
    "description": "🧠 两小时从 0 训出你的 64M 大模型。Train your own 64M LLM from scratch in 2 hours.",
    "language": "Python",
-   "stars": 72579,
-   "stars_today": 395,
+   "stars": 73018,
+   "stars_today": 353,
    "url": "https://github.com/jingyaogong/minimind",
    "boards": [
     "all",
@@ -1443,7 +1436,7 @@
     "large-language-model"
    ],
    "license": "Apache-2.0",
-   "forks": 9532,
+   "forks": 9635,
    "open_issues": 73,
    "archived": false,
    "homepage": "https://jingyaogong.github.io/minimind",
@@ -1485,81 +1478,11 @@
    "overall": 7.6
   },
   {
-   "name": "XiaoYouChR/Ghost-Downloader-3",
-   "description": "The only downloader you need. 下载器的集大成者。",
-   "language": "Python",
-   "stars": 20523,
-   "stars_today": 654,
-   "url": "https://github.com/XiaoYouChR/Ghost-Downloader-3",
-   "boards": [
-    "all",
-    "python"
-   ],
-   "pushed_at": "2026-11-28T12:41:25Z",
-   "created_at": "2023-08-16T04:23:44Z",
-   "topics": [
-    "async",
-    "asyncio",
-    "bittorent",
-    "bt",
-    "cross-platform",
-    "download-manager",
-    "downloader",
-    "fluent-design",
-    "ftp",
-    "http3",
-    "magnet",
-    "pyqt",
-    "pyside6",
-    "python",
-    "qt",
-    "quic",
-    "react",
-    "software",
-    "streaming"
-   ],
-   "license": "GPL-3.0",
-   "forks": 1345,
-   "open_issues": 126,
-   "archived": false,
-   "homepage": "https://gd.xychr.com/",
-   "scores": {
-    "popularity": 7,
-    "maintenance": 8,
-    "usability": 9,
-    "virality": 6
-   },
-   "cats": [
-    "app"
-   ],
-   "stack": "Python 桌面应用",
-   "type": "多协议下载器",
-   "usage": "下载桌面应用安装使用",
-   "highlights": [
-    "自称下载器集大成者，界面友好"
-   ],
-   "cautions": [
-    "README 顶部为代理服务广告"
-   ],
-   "en": {
-    "stack": "Python desktop app",
-    "type": "All-in-one downloader",
-    "usage": "Install the desktop app",
-    "highlights": [
-     "Pitched as an all-in-one downloader with a friendly UI"
-    ],
-    "cautions": [
-     "README opens with a proxy-service ad"
-    ]
-   },
-   "overall": 7.5
-  },
-  {
    "name": "HKUDS/CLI-Anything",
    "description": "\"CLI-Anything: Making ALL Software Agent-Native\" -- CLI-Hub: https://clianything.cc/",
    "language": "Python",
-   "stars": 67572,
-   "stars_today": 561,
+   "stars": 68220,
+   "stars_today": 622,
    "url": "https://github.com/HKUDS/CLI-Anything",
    "boards": [
     "all",
@@ -1569,7 +1492,7 @@
    "created_at": "2026-03-08T13:52:57Z",
    "topics": [],
    "license": "Apache-2.0",
-   "forks": 6243,
+   "forks": 6338,
    "open_issues": 343,
    "archived": false,
    "homepage": "https://clianything.cc/",
@@ -1610,17 +1533,87 @@
    "overall": 7.5
   },
   {
+   "name": "XiaoYouChR/Ghost-Downloader-3",
+   "description": "The only downloader you need. 下载器的集大成者。",
+   "language": "Python",
+   "stars": 21167,
+   "stars_today": 614,
+   "url": "https://github.com/XiaoYouChR/Ghost-Downloader-3",
+   "boards": [
+    "all",
+    "python"
+   ],
+   "pushed_at": "2026-11-29T16:37:51Z",
+   "created_at": "2023-08-16T04:23:44Z",
+   "topics": [
+    "async",
+    "asyncio",
+    "bittorent",
+    "bt",
+    "cross-platform",
+    "download-manager",
+    "downloader",
+    "fluent-design",
+    "ftp",
+    "http3",
+    "magnet",
+    "pyqt",
+    "pyside6",
+    "python",
+    "qt",
+    "quic",
+    "react",
+    "software",
+    "streaming"
+   ],
+   "license": "GPL-3.0",
+   "forks": 1426,
+   "open_issues": 118,
+   "archived": false,
+   "homepage": "https://gd.xychr.com/",
+   "scores": {
+    "popularity": 7,
+    "maintenance": 8,
+    "usability": 9,
+    "virality": 6
+   },
+   "cats": [
+    "app"
+   ],
+   "stack": "Python 桌面应用",
+   "type": "多协议下载器",
+   "usage": "下载桌面应用安装使用",
+   "highlights": [
+    "自称下载器集大成者，界面友好"
+   ],
+   "cautions": [
+    "README 顶部为代理服务广告"
+   ],
+   "en": {
+    "stack": "Python desktop app",
+    "type": "All-in-one downloader",
+    "usage": "Install the desktop app",
+    "highlights": [
+     "Pitched as an all-in-one downloader with a friendly UI"
+    ],
+    "cautions": [
+     "README opens with a proxy-service ad"
+    ]
+   },
+   "overall": 7.5
+  },
+  {
    "name": "toeverything/AFFiNE",
    "description": "There can be more than Notion and Miro. AFFiNE(pronounced [ə‘fain]) is a next-gen knowledge base that brings planning, sorting and creating all together. Privacy first, open-source, customizable and ready to use.",
    "language": "TypeScript",
-   "stars": 79921,
-   "stars_today": 498,
+   "stars": 80379,
+   "stars_today": 458,
    "url": "https://github.com/toeverything/AFFiNE",
    "boards": [
     "all",
     "typescript"
    ],
-   "pushed_at": "2026-11-28T23:47:31Z",
+   "pushed_at": "2026-11-30T01:56:28Z",
    "created_at": "2022-07-31T18:45:21Z",
    "topics": [
     "app",
@@ -1643,8 +1636,8 @@
     "workspace"
    ],
    "license": "NOASSERTION",
-   "forks": 5927,
-   "open_issues": 659,
+   "forks": 6003,
+   "open_issues": 655,
    "archived": false,
    "homepage": "https://affine.pro",
    "scores": {
@@ -1686,13 +1679,13 @@
    "name": "boykopovar/AnyPS5",
    "description": "Tool for automatic PS5 executables porting to Linux and Windows",
    "language": "C++",
-   "stars": 63139,
-   "stars_today": 456,
+   "stars": 63297,
+   "stars_today": 232,
    "url": "https://github.com/boykopovar/AnyPS5",
    "boards": [
     "c++"
    ],
-   "pushed_at": "2026-11-29T00:34:04Z",
+   "pushed_at": "2026-11-30T01:34:20Z",
    "created_at": "2026-08-03T21:30:25Z",
    "topics": [
     "anyps5",
@@ -1704,8 +1697,8 @@
     "vulkan"
    ],
    "license": "GPL-2.0",
-   "forks": 6174,
-   "open_issues": 2440,
+   "forks": 6188,
+   "open_issues": 2469,
    "archived": false,
    "homepage": "https://boykopovar.github.io/AnyPS5/",
    "scores": {
@@ -1747,19 +1740,19 @@
    "name": "cursor/plugins",
    "description": "Cursor plugin specification and official plugins",
    "language": "TypeScript",
-   "stars": 20204,
-   "stars_today": 215,
+   "stars": 20395,
+   "stars_today": 175,
    "url": "https://github.com/cursor/plugins",
    "boards": [
     "all",
     "typescript"
    ],
-   "pushed_at": "2026-11-29T01:06:46Z",
+   "pushed_at": "2026-11-29T06:38:13Z",
    "created_at": "2026-01-23T01:57:42Z",
    "topics": [],
    "license": null,
-   "forks": 2315,
-   "open_issues": 712,
+   "forks": 2380,
+   "open_issues": 726,
    "archived": false,
    "homepage": null,
    "scores": {
@@ -1800,18 +1793,18 @@
    "name": "colbymchenry/codegraph",
    "description": "Pre-indexed code knowledge graph, auto syncs on code changes, for Claude Code, Codex, Gemini, Cursor, OpenCode, AntiGravity, Kiro, CoPilot, and Hermes Agent — fewer tokens, fewer tool calls, 100% local",
    "language": "TypeScript",
-   "stars": 79079,
-   "stars_today": 170,
+   "stars": 79178,
+   "stars_today": 104,
    "url": "https://github.com/colbymchenry/codegraph",
    "boards": [
     "typescript"
    ],
-   "pushed_at": "2026-11-28T22:16:27Z",
+   "pushed_at": "2026-11-30T01:28:11Z",
    "created_at": "2026-01-18T21:45:37Z",
    "topics": [],
    "license": "MIT",
-   "forks": 5278,
-   "open_issues": 273,
+   "forks": 5284,
+   "open_issues": 244,
    "archived": false,
    "homepage": "https://colbymchenry.github.io/codegraph/",
    "scores": {
@@ -1855,18 +1848,18 @@
    "name": "multica-ai/multica",
    "description": "Shared task board where people and AI coding agents work as teammates. Source-available, self-hostable.",
    "language": "Go",
-   "stars": 58283,
-   "stars_today": 86,
+   "stars": 58390,
+   "stars_today": 98,
    "url": "https://github.com/multica-ai/multica",
    "boards": [
     "go"
    ],
-   "pushed_at": "2026-11-29T01:06:49Z",
+   "pushed_at": "2026-11-30T01:14:27Z",
    "created_at": "2026-01-13T17:59:46Z",
    "topics": [],
    "license": "NOASSERTION",
-   "forks": 7670,
-   "open_issues": 2182,
+   "forks": 7686,
+   "open_issues": 2193,
    "archived": false,
    "homepage": "https://multica.ai",
    "scores": {
@@ -1909,8 +1902,8 @@
    "name": "NYLLON-SOFTWARE/SignuDoc",
    "description": "Open-source document signature platform. Not affiliated with DocuSign.",
    "language": "TypeScript",
-   "stars": 3705,
-   "stars_today": 315,
+   "stars": 3799,
+   "stars_today": 98,
    "url": "https://github.com/NYLLON-SOFTWARE/SignuDoc",
    "boards": [
     "typescript"
@@ -1919,8 +1912,8 @@
    "created_at": "2026-03-26T01:25:59Z",
    "topics": [],
    "license": "MIT",
-   "forks": 794,
-   "open_issues": 70,
+   "forks": 813,
+   "open_issues": 72,
    "archived": false,
    "homepage": "",
    "scores": {
@@ -1962,18 +1955,18 @@
    "name": "egoist/mygo",
    "description": "Develop desktop apps with native UI or web frontend in Go",
    "language": "Go",
-   "stars": 7112,
-   "stars_today": 60,
+   "stars": 7175,
+   "stars_today": 61,
    "url": "https://github.com/egoist/mygo",
    "boards": [
     "go"
    ],
-   "pushed_at": "2026-11-28T19:03:39Z",
+   "pushed_at": "2026-11-29T03:26:18Z",
    "created_at": "2026-09-26T15:21:37Z",
    "topics": [],
    "license": "MIT",
-   "forks": 461,
-   "open_issues": 200,
+   "forks": 464,
+   "open_issues": 249,
    "archived": false,
    "homepage": "https://mygo.run",
    "scores": {
@@ -2016,14 +2009,14 @@
    "name": "zhouxiaoka/autoclip",
    "description": "AutoClip｜The open-source OpusClip alternative — local-first AI clipping & MCP server, zero subscriptions. 一个链接，一键出片。开源 AI 视频剪辑桌面工具，将播客、访谈、课程等长视频自动剪成短视频，生成字幕、封面和发布文案，适配抖音、小红书、TikTok、Reels 与 YouTube Shorts。",
    "language": "Python",
-   "stars": 18149,
-   "stars_today": 513,
+   "stars": 18696,
+   "stars_today": 557,
    "url": "https://github.com/zhouxiaoka/autoclip",
    "boards": [
     "all",
     "python"
    ],
-   "pushed_at": "2026-11-28T15:53:02Z",
+   "pushed_at": "2026-11-30T01:55:46Z",
    "created_at": "2025-07-08T04:51:15Z",
    "topics": [
     "ai-agent",
@@ -2048,8 +2041,8 @@
     "youtube-shorts"
    ],
    "license": "MIT",
-   "forks": 2586,
-   "open_issues": 27,
+   "forks": 2685,
+   "open_issues": 41,
    "archived": false,
    "homepage": "https://zhouxiaoka.github.io/autoclip_intro/",
    "scores": {
@@ -2092,13 +2085,13 @@
    "name": "FlashML-org/FreeVideo",
    "description": "Make videos on the computer you already own. FreeVideo runs MiniMax H3 in as little as 8 GB of VRAM and 16 GB of RAM, and adapts its acceleration path to your hardware.",
    "language": "Python",
-   "stars": 5245,
-   "stars_today": 96,
+   "stars": 5396,
+   "stars_today": 94,
    "url": "https://github.com/FlashML-org/FreeVideo",
    "boards": [
     "python"
    ],
-   "pushed_at": "2026-11-29T01:06:55Z",
+   "pushed_at": "2026-11-30T00:54:04Z",
    "created_at": "2026-09-13T21:25:08Z",
    "topics": [
     "diffusion-models",
@@ -2107,8 +2100,8 @@
     "video-generation"
    ],
    "license": "Apache-2.0",
-   "forks": 739,
-   "open_issues": 965,
+   "forks": 757,
+   "open_issues": 984,
    "archived": false,
    "homepage": "",
    "scores": {
@@ -2149,14 +2142,14 @@
    "name": "mjmirza/app-store-compliance",
    "description": "Avoid common App Store and Google Play rejections. Open playbook and pre-submission guard with 128 documented rejection patterns and fixes, privacy manifest and Data safety checks, 117 tracked deadlines (EU AI Act, DSA, COPPA, age laws), and a skill for AI coding agents.",
    "language": "Shell",
-   "stars": 8630,
-   "stars_today": 908,
+   "stars": 9207,
+   "stars_today": 715,
    "url": "https://github.com/mjmirza/app-store-compliance",
    "boards": [
     "all",
     "shell"
    ],
-   "pushed_at": "2026-11-28T21:17:28Z",
+   "pushed_at": "2026-11-30T01:07:04Z",
    "created_at": "2026-06-06T11:29:45Z",
    "topics": [
     "accessibility",
@@ -2181,8 +2174,8 @@
     "privacy-manifest"
    ],
    "license": "NOASSERTION",
-   "forks": 695,
-   "open_issues": 40,
+   "forks": 762,
+   "open_issues": 43,
    "archived": false,
    "homepage": "https://mjmirza.github.io/app-store-compliance/",
    "scores": {
@@ -2225,8 +2218,8 @@
    "name": "google-research/paper-orchestra",
    "description": "PaperOrchestra is a multi-agent framework for automated AI research paper writing.",
    "language": "Python",
-   "stars": 6770,
-   "stars_today": 162,
+   "stars": 6894,
+   "stars_today": 107,
    "url": "https://github.com/google-research/paper-orchestra",
    "boards": [
     "python"
@@ -2238,7 +2231,7 @@
     "multi-agent-systems"
    ],
    "license": "Apache-2.0",
-   "forks": 863,
+   "forks": 866,
    "open_issues": 64,
    "archived": false,
    "homepage": "https://yiwen-song.github.io/paper_orchestra/",
@@ -2282,14 +2275,14 @@
    "name": "openvinotoolkit/openvino",
    "description": "OpenVINO™ is an open source toolkit for optimizing and deploying AI inference",
    "language": "C++",
-   "stars": 13044,
-   "stars_today": 113,
+   "stars": 13170,
+   "stars_today": 101,
    "url": "https://github.com/openvinotoolkit/openvino",
    "boards": [
     "all",
     "c++"
    ],
-   "pushed_at": "2026-11-28T12:58:23Z",
+   "pushed_at": "2026-11-30T01:27:26Z",
    "created_at": "2018-10-15T10:54:40Z",
    "topics": [
     "ai",
@@ -2313,8 +2306,8 @@
     "yolo"
    ],
    "license": "Apache-2.0",
-   "forks": 3869,
-   "open_issues": 1225,
+   "forks": 3927,
+   "open_issues": 1237,
    "archived": false,
    "homepage": "https://docs.openvino.ai",
    "scores": {
@@ -2355,13 +2348,13 @@
    "name": "tianma-if/edgeever",
    "description": "AI-native note-taking app & Evernote/Obsidian alternative. Instant all-platform sync, rich notes (tables, mind maps, diagrams, posters), web clipper & MCP. 100% free on Cloudflare or Docker.",
    "language": "TypeScript",
-   "stars": 3739,
-   "stars_today": 89,
+   "stars": 3805,
+   "stars_today": 68,
    "url": "https://github.com/tianma-if/edgeever",
    "boards": [
     "typescript"
    ],
-   "pushed_at": "2026-11-28T17:00:55Z",
+   "pushed_at": "2026-11-29T16:58:09Z",
    "created_at": "2026-06-26T06:59:58Z",
    "topics": [
     "ai-agent",
@@ -2386,8 +2379,8 @@
     "web-clipper"
    ],
    "license": "AGPL-3.0",
-   "forks": 1913,
-   "open_issues": 84,
+   "forks": 1940,
+   "open_issues": 82,
    "archived": false,
    "homepage": "https://edgeever.org",
    "scores": {
@@ -2430,13 +2423,13 @@
    "name": "lyogavin/airllm",
    "description": "AirLLM 2.8T LLM inference with single 4GB GPU",
    "language": "Jupyter Notebook",
-   "stars": 43611,
-   "stars_today": 66,
+   "stars": 43659,
+   "stars_today": 53,
    "url": "https://github.com/lyogavin/airllm",
    "boards": [
     "jupyter-notebook"
    ],
-   "pushed_at": "2026-11-28T06:12:56Z",
+   "pushed_at": "2026-11-29T06:13:26Z",
    "created_at": "2023-06-12T16:28:41Z",
    "topics": [
     "chinese-llm",
@@ -2454,7 +2447,7 @@
     "qlora"
    ],
    "license": "Apache-2.0",
-   "forks": 4518,
+   "forks": 4521,
    "open_issues": 162,
    "archived": false,
    "homepage": "",
@@ -2501,13 +2494,13 @@
    "name": "twentyhq/twenty",
    "description": "The open alternative to Salesforce, designed for AI.",
    "language": "TypeScript",
-   "stars": 61620,
-   "stars_today": 61,
+   "stars": 61669,
+   "stars_today": 51,
    "url": "https://github.com/twentyhq/twenty",
    "boards": [
     "typescript"
    ],
-   "pushed_at": "2026-11-28T18:03:36Z",
+   "pushed_at": "2026-11-29T18:52:55Z",
    "created_at": "2022-12-01T13:04:40Z",
    "topics": [
     "crm",
@@ -2529,8 +2522,8 @@
     "web"
    ],
    "license": "NOASSERTION",
-   "forks": 10223,
-   "open_issues": 137,
+   "forks": 10233,
+   "open_issues": 132,
    "archived": false,
    "homepage": "https://twenty.com",
    "scores": {
@@ -2570,141 +2563,16 @@
    "overall": 7.0
   },
   {
-   "name": "incoai/splash",
-   "description": "A local inference engine for Apple silicon, built around the model.",
-   "language": "C++",
-   "stars": 3017,
-   "stars_today": 53,
-   "url": "https://github.com/incoai/splash",
-   "boards": [
-    "c++"
-   ],
-   "pushed_at": "2026-11-28T13:19:05Z",
-   "created_at": "2026-09-18T20:01:48Z",
-   "topics": [
-    "apple-silicon",
-    "coding-agents",
-    "llm-inference",
-    "macos",
-    "metal",
-    "speculative-decoding"
-   ],
-   "license": "Apache-2.0",
-   "forks": 291,
-   "open_issues": 213,
-   "archived": false,
-   "homepage": "https://inco.ai/blog/splash/",
-   "scores": {
-    "popularity": 5,
-    "maintenance": 9,
-    "usability": 7,
-    "virality": 7
-   },
-   "cats": [
-    "llm",
-    "coding"
-   ],
-   "stack": "C++ / Metal",
-   "type": "Apple silicon 本地推理引擎",
-   "usage": "需 M3 及以上、macOS 26.4+；brew install incoai/tap/splash 后 splash serve --model 启动，兼容 OpenAI / Anthropic API",
-   "highlights": [
-    "结合 DFlash 2 推测解码、专用 Metal 内核与自动内存规划",
-    "可直接给 opencode、claude、codex 等编码 Agent 提供本地模型"
-   ],
-   "cautions": [
-    "仅限较新的 Apple 芯片与系统",
-    "仓库较新，总星数较少"
-   ],
-   "en": {
-    "stack": "C++ / Metal",
-    "type": "Local inference engine for Apple silicon",
-    "usage": "Needs M3 or newer and macOS 26.4+; brew install incoai/tap/splash, then splash serve --model; OpenAI / Anthropic compatible APIs",
-    "highlights": [
-     "Combines DFlash 2 speculative decoding, Metal kernels and automatic memory planning",
-     "Can back coding agents such as opencode, claude and codex locally"
-    ],
-    "cautions": [
-     "Recent Apple silicon and macOS only",
-     "Young repo with few total stars"
-    ]
-   },
-   "overall": 6.9
-  },
-  {
-   "name": "2dust/v2rayN",
-   "description": "A GUI client for Windows, Linux and macOS, support Xray and sing-box and others",
-   "language": "C#",
-   "stars": 121677,
-   "stars_today": 90,
-   "url": "https://github.com/2dust/v2rayN",
-   "boards": [
-    "c%23"
-   ],
-   "pushed_at": "2026-11-28T06:15:03Z",
-   "created_at": "2019-07-30T03:47:24Z",
-   "topics": [
-    "proxy",
-    "shadowsocks",
-    "socks5",
-    "trojan",
-    "v2fly",
-    "v2ray",
-    "vless",
-    "vmess",
-    "windows",
-    "xray",
-    "xtls"
-   ],
-   "license": "GPL-3.0",
-   "forks": 16429,
-   "open_issues": 24,
-   "archived": false,
-   "homepage": "https://v2rayn.2dust.link",
-   "scores": {
-    "popularity": 5,
-    "maintenance": 9,
-    "usability": 8,
-    "virality": 5
-   },
-   "cats": [
-    "app",
-    "infra"
-   ],
-   "stack": "C#，桌面客户端",
-   "type": "支持 Xray、sing-box 等内核的代理 GUI 客户端",
-   "usage": "从 Releases 下载，参考 Wiki 配置",
-   "highlights": [
-    "Windows/Linux/macOS 多架构",
-    "支持多种内核"
-   ],
-   "cautions": [
-    "使用须遵守所在地法律"
-   ],
-   "en": {
-    "stack": "C# desktop client",
-    "type": "Proxy GUI client for Xray, sing-box and other cores",
-    "usage": "Download from Releases; configure per the wiki",
-    "highlights": [
-     "Windows/Linux/macOS, many architectures",
-     "Many supported cores"
-    ],
-    "cautions": [
-     "Use must comply with local law"
-    ]
-   },
-   "overall": 6.8
-  },
-  {
    "name": "hieunc229/mailflare",
    "description": "Email for professionals and teams",
    "language": "TypeScript",
-   "stars": 7895,
-   "stars_today": 76,
+   "stars": 8035,
+   "stars_today": 149,
    "url": "https://github.com/hieunc229/mailflare",
    "boards": [
     "typescript"
    ],
-   "pushed_at": "2026-11-27T20:00:06Z",
+   "pushed_at": "2026-11-29T18:11:16Z",
    "created_at": "2026-05-26T01:06:12Z",
    "topics": [
     "cloudflare",
@@ -2712,8 +2580,8 @@
     "email"
    ],
    "license": "AGPL-3.0",
-   "forks": 1428,
-   "open_issues": 112,
+   "forks": 1449,
+   "open_issues": 111,
    "archived": false,
    "homepage": "https://mailflare.co",
    "scores": {
@@ -2753,67 +2621,65 @@
    "overall": 6.8
   },
   {
-   "name": "AppFlowy-IO/AppFlowy",
-   "description": "Bring projects, wikis, and teams together with AI. AppFlowy is the AI collaborative workspace where you achieve more without losing control of your data. The leading open source Notion alternative.",
-   "language": "Dart",
-   "stars": 79722,
-   "stars_today": 67,
-   "url": "https://github.com/AppFlowy-IO/AppFlowy",
+   "name": "2dust/v2rayN",
+   "description": "A GUI client for Windows, Linux and macOS, support Xray and sing-box and others",
+   "language": "C#",
+   "stars": 121756,
+   "stars_today": 85,
+   "url": "https://github.com/2dust/v2rayN",
    "boards": [
-    "dart"
+    "c%23"
    ],
-   "pushed_at": "2026-11-15T11:08:51Z",
-   "created_at": "2021-06-16T12:56:48Z",
+   "pushed_at": "2026-11-28T06:15:03Z",
+   "created_at": "2019-07-30T03:47:24Z",
    "topics": [
-    "blog",
-    "confluence-alternative",
-    "content-management",
-    "content-services",
-    "documentation",
-    "flutter",
-    "note-taking",
-    "notion-alternative",
-    "project-management",
-    "task-management",
-    "team-collaboration",
-    "wiki"
+    "proxy",
+    "shadowsocks",
+    "socks5",
+    "trojan",
+    "v2fly",
+    "v2ray",
+    "vless",
+    "vmess",
+    "windows",
+    "xray",
+    "xtls"
    ],
-   "license": "AGPL-3.0",
-   "forks": 6396,
-   "open_issues": 1059,
+   "license": "GPL-3.0",
+   "forks": 16434,
+   "open_issues": 30,
    "archived": false,
-   "homepage": "https://appflowy.com",
+   "homepage": "https://v2rayn.2dust.link",
    "scores": {
-    "popularity": 6,
-    "maintenance": 7,
+    "popularity": 5,
+    "maintenance": 9,
     "usability": 8,
-    "virality": 6
+    "virality": 5
    },
    "cats": [
-    "app"
+    "app",
+    "infra"
    ],
-   "stack": "Dart / Flutter + Rust",
-   "type": "开源 Notion 替代品",
-   "usage": "下载桌面/移动客户端，或自托管；数据由自己掌控",
+   "stack": "C#，桌面客户端",
+   "type": "支持 Xray、sing-box 等内核的代理 GUI 客户端",
+   "usage": "从 Releases 下载，参考 Wiki 配置",
    "highlights": [
-    "看板、数据库、文档与团队 Wiki，并带 AI 问答",
-    "强调数据自主可控的 AI 协作空间"
+    "Windows/Linux/macOS 多架构",
+    "支持多种内核"
    ],
    "cautions": [
-    "AGPL-3.0 协议",
-    "最近一次推送为 11 月 15 日"
+    "使用须遵守所在地法律"
    ],
    "en": {
-    "stack": "Dart / Flutter + Rust",
-    "type": "Open-source Notion alternative",
-    "usage": "Download the desktop/mobile apps or self-host; you keep control of your data",
+    "stack": "C# desktop client",
+    "type": "Proxy GUI client for Xray, sing-box and other cores",
+    "usage": "Download from Releases; configure per the wiki",
     "highlights": [
-     "Kanban, databases, docs and team wikis with ask-AI",
-     "AI workspace that keeps data under your control"
+     "Windows/Linux/macOS, many architectures",
+     "Many supported cores"
     ],
     "cautions": [
-     "AGPL-3.0 license",
-     "Last push was Nov 15"
+     "Use must comply with local law"
     ]
    },
    "overall": 6.8
@@ -2822,8 +2688,8 @@
    "name": "vercel-labs/agent-skills",
    "description": "Vercel's official collection of agent skills",
    "language": "JavaScript",
-   "stars": 35092,
-   "stars_today": 61,
+   "stars": 35176,
+   "stars_today": 70,
    "url": "https://github.com/vercel-labs/agent-skills",
    "boards": [
     "javascript"
@@ -2832,8 +2698,8 @@
    "created_at": "2025-12-08T19:10:06Z",
    "topics": [],
    "license": null,
-   "forks": 3062,
-   "open_issues": 204,
+   "forks": 3071,
+   "open_issues": 205,
    "archived": false,
    "homepage": "https://skills.sh/vercel-labs/agent-skills",
    "scores": {
@@ -2874,10 +2740,76 @@
    "overall": 6.8
   },
   {
+   "name": "AppFlowy-IO/AppFlowy",
+   "description": "Bring projects, wikis, and teams together with AI. AppFlowy is the AI collaborative workspace where you achieve more without losing control of your data. The leading open source Notion alternative.",
+   "language": "Dart",
+   "stars": 79771,
+   "stars_today": 58,
+   "url": "https://github.com/AppFlowy-IO/AppFlowy",
+   "boards": [
+    "dart"
+   ],
+   "pushed_at": "2026-11-15T11:08:51Z",
+   "created_at": "2021-06-16T12:56:48Z",
+   "topics": [
+    "blog",
+    "confluence-alternative",
+    "content-management",
+    "content-services",
+    "documentation",
+    "flutter",
+    "note-taking",
+    "notion-alternative",
+    "project-management",
+    "task-management",
+    "team-collaboration",
+    "wiki"
+   ],
+   "license": "AGPL-3.0",
+   "forks": 6404,
+   "open_issues": 1060,
+   "archived": false,
+   "homepage": "https://appflowy.com",
+   "scores": {
+    "popularity": 6,
+    "maintenance": 7,
+    "usability": 8,
+    "virality": 6
+   },
+   "cats": [
+    "app"
+   ],
+   "stack": "Dart / Flutter + Rust",
+   "type": "开源 Notion 替代品",
+   "usage": "下载桌面/移动客户端，或自托管；数据由自己掌控",
+   "highlights": [
+    "看板、数据库、文档与团队 Wiki，并带 AI 问答",
+    "强调数据自主可控的 AI 协作空间"
+   ],
+   "cautions": [
+    "AGPL-3.0 协议",
+    "最近一次推送为 11 月 15 日"
+   ],
+   "en": {
+    "stack": "Dart / Flutter + Rust",
+    "type": "Open-source Notion alternative",
+    "usage": "Download the desktop/mobile apps or self-host; you keep control of your data",
+    "highlights": [
+     "Kanban, databases, docs and team wikis with ask-AI",
+     "AI workspace that keeps data under your control"
+    ],
+    "cautions": [
+     "AGPL-3.0 license",
+     "Last push was Nov 15"
+    ]
+   },
+   "overall": 6.8
+  },
+  {
    "name": "malisper/pgrust",
    "description": "Postgres rewritten in Rust, now faster than Postgres and Clickhouse",
    "language": "Rust",
-   "stars": 6247,
+   "stars": 6311,
    "stars_today": 98,
    "url": "https://github.com/malisper/pgrust",
    "boards": [
@@ -2893,8 +2825,8 @@
     "rust"
    ],
    "license": "AGPL-3.0",
-   "forks": 252,
-   "open_issues": 71,
+   "forks": 256,
+   "open_issues": 76,
    "archived": false,
    "homepage": "https://pgrust.com",
    "scores": {
@@ -2934,21 +2866,89 @@
    "overall": 6.7
   },
   {
+   "name": "nginx/nginx",
+   "description": "The official NGINX Open Source repository.",
+   "language": "C",
+   "stars": 33878,
+   "stars_today": 94,
+   "url": "https://github.com/nginx/nginx",
+   "boards": [
+    "all",
+    "c"
+   ],
+   "pushed_at": "2026-11-27T15:22:15Z",
+   "created_at": "2015-06-23T10:26:27Z",
+   "topics": [
+    "content-cache",
+    "http",
+    "http2",
+    "http3",
+    "https",
+    "load-balancer",
+    "mail-proxy-server",
+    "nginx",
+    "quic",
+    "reverse-proxy",
+    "security",
+    "tcp-proxy-server",
+    "tls",
+    "udp-proxy-server",
+    "web-server"
+   ],
+   "license": "BSD-2-Clause",
+   "forks": 8591,
+   "open_issues": 501,
+   "archived": false,
+   "homepage": "https://nginx.org/",
+   "scores": {
+    "popularity": 6,
+    "maintenance": 9,
+    "usability": 7,
+    "virality": 4
+   },
+   "cats": [
+    "infra"
+   ],
+   "stack": "C",
+   "type": "Web 服务器 / 负载均衡 / 反向代理",
+   "usage": "通过官方二进制包安装，或按 README 从源码编译；支持 Linux、FreeBSD、Windows",
+   "highlights": [
+    "世界上最流行的 Web 服务器，兼具负载均衡、反向代理、API 网关与内容缓存",
+    "模块化架构，支持静态与动态模块"
+   ],
+   "cautions": [
+    "老牌基础设施项目，上榜多因仓库关注度；企业版与支持由 F5 提供"
+   ],
+   "en": {
+    "stack": "C",
+    "type": "Web server / load balancer / reverse proxy",
+    "usage": "Install official binary packages or build from source per the README; supports Linux, FreeBSD, Windows",
+    "highlights": [
+     "Described as the most popular web server, also a load balancer, reverse proxy, API gateway and content cache",
+     "Modular design with static and dynamic modules"
+    ],
+    "cautions": [
+     "Long-established infrastructure; enterprise distribution and support come from F5"
+    ]
+   },
+   "overall": 6.6
+  },
+  {
    "name": "google-labs-code/stitch-skills",
    "description": "A library of Agent Skills designed to work with the Stitch MCP server. Each skill follows the Agent Skills open standard, for compatibility with coding agents such as Antigravity, Gemini CLI, Claude Code, Cursor.",
    "language": "TypeScript",
-   "stars": 13923,
-   "stars_today": 293,
+   "stars": 14336,
+   "stars_today": 332,
    "url": "https://github.com/google-labs-code/stitch-skills",
    "boards": [
     "all",
     "typescript"
    ],
-   "pushed_at": "2026-11-28T19:39:59Z",
+   "pushed_at": "2026-11-29T18:14:42Z",
    "created_at": "2026-01-16T17:17:17Z",
    "topics": [],
    "license": "Apache-2.0",
-   "forks": 1704,
+   "forks": 1759,
    "open_issues": 25,
    "archived": false,
    "homepage": "https://stitch.withgoogle.com/docs/mcp/setup",
@@ -2992,21 +2992,21 @@
    "name": "lbjlaq/Antigravity-Manager",
    "description": "Professional Antigravity Account Manager & Switcher. One-click seamless account switching for Antigravity Tools. Built with Tauri v2 + React (Rust).专业的 Antigravity 账号管理与切换工具。为 Antigravity 提供一键无缝账号切换功能。",
    "language": "Rust",
-   "stars": 34456,
-   "stars_today": 114,
+   "stars": 34531,
+   "stars_today": 86,
    "url": "https://github.com/lbjlaq/Antigravity-Manager",
    "boards": [
     "rust"
    ],
-   "pushed_at": "2026-11-28T18:12:43Z",
+   "pushed_at": "2026-11-29T15:47:11Z",
    "created_at": "2025-11-26T10:47:13Z",
    "topics": [
     "account-manager",
     "antigravity"
    ],
    "license": "NOASSERTION",
-   "forks": 3617,
-   "open_issues": 1563,
+   "forks": 3619,
+   "open_issues": 1564,
    "archived": false,
    "homepage": "https://lbjlaq.github.io/Antigravity-Manager/",
    "scores": {
@@ -3051,8 +3051,8 @@
    "name": "FrizzleM/SideInstaller",
    "description": "An an app that installs Sidestore on iOS 27, fully on-device",
    "language": "Swift",
-   "stars": 2357,
-   "stars_today": 97,
+   "stars": 2407,
+   "stars_today": 54,
    "url": "https://github.com/FrizzleM/SideInstaller",
    "boards": [
     "swift"
@@ -3067,8 +3067,8 @@
     "sidestore"
    ],
    "license": "NOASSERTION",
-   "forks": 194,
-   "open_issues": 85,
+   "forks": 197,
+   "open_issues": 87,
    "archived": false,
    "homepage": "https://SideInstaller.net",
    "scores": {
@@ -3108,6 +3108,77 @@
     ]
    },
    "overall": 6.5
+  },
+  {
+   "name": "vxcontrol/pentagi",
+   "description": "Fully autonomous AI Agents system capable of performing complex penetration testing tasks",
+   "language": "Go",
+   "stars": 35271,
+   "stars_today": 56,
+   "url": "https://github.com/vxcontrol/pentagi",
+   "boards": [
+    "go"
+   ],
+   "pushed_at": "2026-11-13T23:40:49Z",
+   "created_at": "2025-01-06T22:22:48Z",
+   "topics": [
+    "ai-agents",
+    "ai-security-tool",
+    "anthropic",
+    "autonomous-agents",
+    "golang",
+    "gpt",
+    "graphql",
+    "multi-agent-system",
+    "offensive-security",
+    "open-source",
+    "openai",
+    "penetration-testing",
+    "penetration-testing-tools",
+    "react",
+    "security-automation",
+    "security-testing",
+    "security-tools",
+    "self-hosted"
+   ],
+   "license": "MIT",
+   "forks": 5693,
+   "open_issues": 81,
+   "archived": false,
+   "homepage": "https://pentagi.com",
+   "scores": {
+    "popularity": 5,
+    "maintenance": 8,
+    "usability": 6,
+    "virality": 7
+   },
+   "cats": [
+    "agent",
+    "security"
+   ],
+   "stack": "Go + Docker",
+   "type": "自主渗透测试多智能体系统",
+   "usage": "自托管，用 Docker 部署，配置 LLM 提供商后用自然语言描述目标与目的",
+   "highlights": [
+    "专业 Agent 团队规划任务，在隔离 Docker 沙箱中运行 20+ 工具（nmap、Metasploit、sqlmap 等）",
+    "支持 OpenAI、Anthropic、Gemini、Ollama 等多家 LLM"
+   ],
+   "cautions": [
+    "属攻击性安全工具，仅限获得授权的目标；需自备 LLM 密钥并运行 Docker"
+   ],
+   "en": {
+    "stack": "Go + Docker",
+    "type": "Autonomous penetration-testing multi-agent system",
+    "usage": "Self-host with Docker, configure an LLM provider, then describe target and goal in plain language",
+    "highlights": [
+     "Specialized agents plan work and run 20+ tools (nmap, Metasploit, sqlmap) in an isolated Docker sandbox",
+     "Supports OpenAI, Anthropic, Gemini, Ollama and other LLM providers"
+    ],
+    "cautions": [
+     "Offensive security tool; use only on authorized targets; needs LLM keys and Docker"
+    ]
+   },
+   "overall": 6.4
   }
  ],
  "excluded": [
@@ -3117,61 +3188,43 @@
     "zh": "仓库已归档",
     "en": "Repository is archived"
    },
-   "stars_today": 207,
+   "stars_today": 265,
    "url": "https://github.com/p-e-w/heretic"
   },
   {
    "name": "521xueweihan/HelloGitHub",
    "reason": {
-    "zh": "项目推荐合集",
-    "en": "Curated project list"
+    "zh": "资源合集 / 周刊类项目，非工具",
+    "en": "Curated resource list, not a tool"
    },
-   "stars_today": 176,
+   "stars_today": 188,
    "url": "https://github.com/521xueweihan/HelloGitHub"
-  },
-  {
-   "name": "nginx/nginx",
-   "reason": {
-    "zh": "底层基础设施库，非新项目",
-    "en": "Low-level infrastructure, not a new project"
-   },
-   "stars_today": 135,
-   "url": "https://github.com/nginx/nginx"
   },
   {
    "name": "jaywcjlove/awesome-mac",
    "reason": {
-    "zh": "macOS 软件合集（awesome 列表）",
-    "en": "Awesome list of macOS software"
+    "zh": "awesome 资源合集",
+    "en": "Awesome resource list"
    },
-   "stars_today": 105,
+   "stars_today": 92,
    "url": "https://github.com/jaywcjlove/awesome-mac"
   },
   {
-   "name": "sveltejs/svelte",
+   "name": "microsoft/ai-agents-for-beginners",
    "reason": {
-    "zh": "前端框架，底层库",
-    "en": "Frontend framework; a low-level library"
+    "zh": "入门教程课程，非工具",
+    "en": "Beginner tutorial course, not a tool"
    },
-   "stars_today": 95,
-   "url": "https://github.com/sveltejs/svelte"
-  },
-  {
-   "name": "N3urda/hongguoTV",
-   "reason": {
-    "zh": "非官方第三方短剧客户端，存在内容版权风险",
-    "en": "Unofficial client for third-party streaming, copyright risk"
-   },
-   "stars_today": 55,
-   "url": "https://github.com/N3urda/hongguoTV"
+   "stars_today": 75,
+   "url": "https://github.com/microsoft/ai-agents-for-beginners"
   },
   {
    "name": "ruanyf/weekly",
    "reason": {
-    "zh": "技术周刊（内容合集）",
-    "en": "Tech newsletter (content collection)"
+    "zh": "周刊内容合集",
+    "en": "Weekly newsletter collection"
    },
-   "stars_today": 52,
+   "stars_today": 53,
    "url": "https://github.com/ruanyf/weekly"
   }
  ],
@@ -3191,7 +3244,7 @@
     "zh": "OpenAI 自研设备后与苹果从伙伴转为对手。",
     "en": "OpenAI is building its own devices, turning a partner into a competitor."
    },
-   "heat": 2,
+   "heat": 1,
    "published": "2026-11-28T17:46:47+00:00",
    "sources": [
     {
@@ -3200,13 +3253,6 @@
      "url": "https://techcrunch.com/2026/11/28/openais-new-countersuit-accuses-apple-of-unlawfully-pressuring-vendors/",
      "title": "OpenAI’s new countersuit accuses Apple of ‘unlawfully pressuring vendors’",
      "published": "2026-11-28T17:46:47+00:00"
-    },
-    {
-     "source": "The Decoder",
-     "tier": "T2",
-     "url": "https://the-decoder.com/openai-countersues-apple-over-trade-secret-theft-and-alleged-coercion-of-shared-suppliers/",
-     "title": "OpenAI countersues Apple over trade secret theft and alleged coercion of shared suppliers",
-     "published": "2026-11-27T19:38:37+00:00"
     }
    ]
   },
@@ -3225,8 +3271,8 @@
     "zh": "涉及模型可信度与安全评估的公众信任。",
     "en": "Bears on public trust in model reliability and safety evaluation."
    },
-   "heat": 1,
-   "published": "2026-11-28T20:45:00+00:00",
+   "heat": 2,
+   "published": "2026-11-29T12:37:38+00:00",
    "sources": [
     {
      "source": "TechCrunch · AI",
@@ -3234,6 +3280,13 @@
      "url": "https://techcrunch.com/2026/11/28/anthropic-denies-that-claude-is-trained-to-sabotage-work/",
      "title": "Anthropic denies that Claude is ‘trained to sabotage work’",
      "published": "2026-11-28T20:45:00+00:00"
+    },
+    {
+     "source": "The Decoder",
+     "tier": "T2",
+     "url": "https://the-decoder.com/anthropic-rejects-claims-that-claude-sabotages-coding-work-tied-to-ai-development/",
+     "title": "Anthropic rejects claims that Claude sabotages coding work tied to AI development",
+     "published": "2026-11-29T12:37:38+00:00"
     }
    ]
   },
@@ -3319,110 +3372,56 @@
    ]
   },
   {
-   "score": 65,
+   "score": 66,
    "type": "industry_event",
    "title": {
-    "zh": "被禁运的英伟达 Blackwell 芯片现身上海数据中心",
-    "en": "Banned Nvidia Blackwell chips found in a Shanghai data center"
+    "zh": "密码学专家小组筹备声明，迹象显示 AI 实验室攻破理论密码学屏障",
+    "en": "Cryptography panel prepares statement as signs mount that AI labs cracked a theoretical barrier"
    },
    "summary": {
-    "zh": "彭博调查显示，两家中国公司在上海一处数据中心安装了 Blackwell 芯片，序列号追溯到技嘉。未经美国许可向中国出口这些芯片属违法。",
-    "en": "Bloomberg found two Chinese companies installed Blackwell chips at a Shanghai data center; a serial number led to Gigabyte. Exporting them to China without a US license is illegal."
+    "zh": "Anthropic 工程师 Steve Weis 分享了尚未发布“即将发表声明”的密码学事件审查小组网站；Scott Aaronson 称 AI 实验室将很快发布理论密码分析的重大突破，但不会立即威胁现有密码系统。",
+    "en": "Anthropic engineer Steve Weis shared the Cryptography Incident Review Group site, which lists a forthcoming statement. Scott Aaronson writes AI labs will soon release a major theoretical cryptanalysis breakthrough that does not immediately endanger current cryptosystems."
    },
    "why": {
-    "zh": "出口管制的执行与漏洞再受关注。",
-    "en": "Puts export-control enforcement and loopholes back in focus."
+    "zh": "AI 开始触及基础密码学问题。",
+    "en": "AI is starting to reach foundational cryptography problems."
    },
    "heat": 1,
-   "published": "2026-11-27T18:27:02+00:00",
+   "published": "2026-11-29T19:04:31+00:00",
    "sources": [
     {
      "source": "The Decoder",
      "tier": "T2",
-     "url": "https://the-decoder.com/banned-nvidia-blackwell-chips-turn-up-in-a-shanghai-data-center-linked-to-alice-huang-bloomberg-reports/",
-     "title": "Banned Nvidia Blackwell chips turn up in a Shanghai data center linked to Alice Huang, Bloomberg reports",
-     "published": "2026-11-27T18:27:02+00:00"
-    }
-   ]
-  },
-  {
-   "score": 64,
-   "type": "research_paper",
-   "title": {
-    "zh": "Meta 与 AMI Labs 三项研究支持 LeCun 的 JEPA 世界模型路线",
-    "en": "Three Meta and AMI Labs studies back LeCun's JEPA world models"
-   },
-   "summary": {
-    "zh": "三项新研究在机器人规划、更高效训练和纠错方面展示了 JEPA 架构的进展，该架构旨在让机器拥有捕捉因果的内部世界模型。",
-    "en": "Three new studies show JEPA progress in robot planning, more efficient training and error correction; the architecture aims to give machines an internal world model that captures cause and effect."
-   },
-   "why": {
-    "zh": "为替代大语言模型的路线提供新证据。",
-    "en": "New evidence for an alternative to the LLM path."
-   },
-   "heat": 1,
-   "published": "2026-11-27T16:58:56+00:00",
-   "sources": [
-    {
-     "source": "The Decoder",
-     "tier": "T2",
-     "url": "https://the-decoder.com/three-studies-from-meta-and-ami-labs-back-yann-lecuns-bet-on-jepa-world-models-over-large-language-models/",
-     "title": "Three studies from Meta and AMI Labs back Yann LeCun's bet on JEPA world models over large language models",
-     "published": "2026-11-27T16:58:56+00:00"
+     "url": "https://the-decoder.com/a-21-member-cryptography-panel-is-preparing-a-statement-as-signs-mount-that-ai-labs-cracked-a-theoretical-barrier/",
+     "title": "An expert cryptography panel is preparing a statement as signs mount that AI labs cracked a theoretical barrier",
+     "published": "2026-11-29T19:04:31+00:00"
     }
    ]
   },
   {
    "score": 63,
-   "type": "product_launch",
-   "title": {
-    "zh": "OpenAI 开发“Athena”语义层，减少数据 Agent 瞎猜",
-    "en": "OpenAI is building 'Athena' to cut data-agent guesswork"
-   },
-   "summary": {
-    "zh": "ChatGPT Work 中的数据 Agent 准确度仍不够。OpenAI 以代号 Athena 构建语义层，为 Agent 提供标准化的业务指标定义，也可能与 Snowflake、Databricks 正面竞争。",
-    "en": "The data agent in ChatGPT Work still isn't accurate enough. Under codename Athena, OpenAI is building a semantic layer with standardized business-metric definitions, which could compete with Snowflake and Databricks."
-   },
-   "why": {
-    "zh": "企业数据 Agent 的准确性正成为竞争焦点。",
-    "en": "Enterprise data-agent accuracy is becoming a battleground."
-   },
-   "heat": 1,
-   "published": "2026-11-27T16:05:23+00:00",
-   "sources": [
-    {
-     "source": "The Decoder",
-     "tier": "T2",
-     "url": "https://the-decoder.com/openai-is-building-athena-data-platform-to-cut-down-on-ai-agent-guesswork/",
-     "title": "OpenAI is building \"Athena\" data platform to cut down on AI agent guesswork",
-     "published": "2026-11-27T16:05:23+00:00"
-    }
-   ]
-  },
-  {
-   "score": 62,
    "type": "industry_event",
    "title": {
-    "zh": "机器人初创公司 Embo 获 1.1 亿美元种子轮，做世界模型",
-    "en": "Robotics startup Embo raises $110M seed for world-model AI"
+    "zh": "Stripe：黑五 AI 购物代理交易量创新高",
+    "en": "Stripe: Black Friday sets record for AI shopping agent transactions"
    },
    "summary": {
-    "zh": "Embo 融资 1.1 亿美元，要打造通用机器人大脑：从互联网视频学习物理世界，并在仿真中练习运动技能。团队来自 Google DeepMind、Meta 和 MIT。",
-    "en": "Embo raised $110M to build a universal robot brain that learns how the world works from internet video and practices motor skills in simulation. Founders come from Google DeepMind, Meta and MIT."
+    "zh": "据 Stripe 数据，黑五是 AI 购物代理最繁忙的一天，交易量较此前纪录增长 36%，支出周环比近乎翻倍，三分之一购物者首次使用 AI 代理。",
+    "en": "Stripe data shows Black Friday was the busiest day yet for AI shopping agents: volume rose 36% over the prior record, spending nearly doubled week over week, and one-third of shoppers used an agent for the first time."
    },
    "why": {
-    "zh": "世界模型赛道资本持续涌入。",
-    "en": "Capital keeps flowing into world models for robotics."
+    "zh": "代理购物从试验走向主流消费场景。",
+    "en": "Agentic commerce is moving into mainstream consumer use."
    },
    "heat": 1,
-   "published": "2026-11-28T10:48:18+00:00",
+   "published": "2026-11-29T11:12:57+00:00",
    "sources": [
     {
      "source": "The Decoder",
      "tier": "T2",
-     "url": "https://the-decoder.com/robotics-startup-embo-raises-110-million-in-seed-funding-to-build-world-model-ai-for-robots/",
-     "title": "Robotics startup Embo raises $110 million in seed funding to build world-model AI for robots",
-     "published": "2026-11-28T10:48:18+00:00"
+     "url": "https://the-decoder.com/some-shoppers-let-ai-agents-spend-more-than-10000-on-black-friday-stripe-data-shows/",
+     "title": "Some shoppers let AI agents spend more than $10,000 on Black Friday, Stripe data shows",
+     "published": "2026-11-29T11:12:57+00:00"
     }
    ]
   },
@@ -3479,7 +3478,34 @@
      "published": "2026-11-28T14:45:01+00:00"
     }
    ]
+  },
+  {
+   "score": 61,
+   "type": "industry_event",
+   "title": {
+    "zh": "黄仁勋本周将出席国会听证",
+    "en": "Jensen Huang to testify before Congress this week"
+   },
+   "summary": {
+    "zh": "英伟达 CEO 黄仁勋将于本周在参众两院作证；英伟达总法律顾问 Tim Teter 也将周三在众议院特别委员会闭门答询。",
+    "en": "Nvidia CEO Jensen Huang is scheduled to testify before both houses of Congress this week, and general counsel Tim Teter faces closed-door questioning from House select committees on Wednesday."
+   },
+   "why": {
+    "zh": "芯片出口与监管走向将受影响。",
+    "en": "May shape chip export and regulation policy."
+   },
+   "heat": 1,
+   "published": "2026-11-29T16:43:48-05:00",
+   "sources": [
+    {
+     "source": "The Verge · AI",
+     "tier": "T2",
+     "url": "https://www.theverge.com/ai-artificial-intelligence/1046023/jensen-huang-scheduled-to-testify-before-congress-this-week",
+     "title": "Jensen Huang scheduled to testify before Congress this week",
+     "published": "2026-11-29T16:43:48-05:00"
+    }
+   ]
   }
  ],
- "news_scanned": 20
+ "news_scanned": 24
 }
