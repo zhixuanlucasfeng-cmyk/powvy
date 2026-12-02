@@ -52,7 +52,7 @@ def build_pages(root, zh_home, en_home, data):
                     body='<p>'+escape(desc)+'</p><h2>'+('Key features' if english else '核心功能')+'</h2><ul>'+''.join('<li>'+escape(f)+'</li>' for f in item['features'])+'</ul><div class="project-links">'+''.join('<a class="btn" href="'+escape(link['url'],quote=True)+'" target="_blank" rel="noopener">'+('Open ' if english else '打开 ')+escape(link['name'])+' →</a>' for link in links)+'</div>'
                     stamp='PROJECT / 项目'
                     if all('github.com/' in link['url'] for link in links):body='<p class="notice">'+('Source code / installation instructions. This project needs installation or setup before use.' if english else '此入口提供源码或安装说明，需要安装或配置后使用。')+'</p>'+body
-                schema={'@context':'https://schema.org','@type':'Article' if kind=='articles' else 'WebPage','name':heading,'headline':heading,'description':desc,'url':url,'inLanguage':'en' if english else 'zh-Hans','author':{'@type':'Person','name':'Lucas Feng'},'isPartOf':{'@type':'WebSite','name':'Powvy','url':ORIGIN}}
+                schema={'@context':'https://schema.org','@type':'Article' if kind=='articles' else 'WebPage','name':heading,'headline':heading,'description':desc,'url':url,'inLanguage':'en' if english else 'zh-Hans','author':{'@type':'Person','name':'Powvy'},'isPartOf':{'@type':'WebSite','name':'Powvy','url':ORIGIN}}
                 if kind=='articles':schema['datePublished']=item['date']
                 alts=alternates(kind,key)
                 other=page_path(kind,key,'zh' if english else 'en')

@@ -6,7 +6,7 @@
 
 I deploy AI support for product businesses: it answers product questions, captures leads, follows price and inventory rules, and hands conversations to a human when needed. English, French and Chinese; a usable first version in seven days.
 
-[Ask about a deployment on WhatsApp](https://wa.me/8618707737002?text=Hi%20Lucas%2C%20I%27m%20interested%20in%20an%20AI%20customer%20service%20deployment.)
+[Ask about a deployment on WhatsApp](https://powvy.org/#contact)
 
 ![AI customer service deployment](assets/social/ai-customer-service.png)
 
