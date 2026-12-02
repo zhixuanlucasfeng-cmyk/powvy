@@ -1,8 +1,8 @@
 import test from 'node:test';import assert from 'node:assert/strict';import {DatabaseSync} from 'node:sqlite';import {readFileSync} from 'node:fs';import worker from '../chat-api/worker.mjs';
-function environment(){const db=new DatabaseSync(':memory:');db.exec(readFileSync(new URL('../chat-api/schema.sql',import.meta.url),'utf8'));let calls=0;return {env:{LOCAL_DEV:'true',CHAT_SIGNING_KEY:'test-only-signing-key',DB:{prepare(sql){return {bind(...args){return {async first(){return db.prepare(sql).get(...args)||null},async run(){return db.prepare(sql).run(...args)},async all(){return {results:db.prepare(sql).all(...args)}}}}}}},AI:{async run(model,payload){calls++;assert.match(model,/llama/);assert.equal(payload.messages[0].role,'system');assert.ok(payload.max_tokens<=384);return {response:'Power organizes local AI agents.'}}}},calls:()=>calls};}
+function environment(){const db=new DatabaseSync(':memory:');db.exec(readFileSync(new URL('../chat-api/schema.sql',import.meta.url),'utf8'));let calls=0;return {env:{LOCAL_DEV:'true',CHAT_SIGNING_KEY:'test-only-signing-key',DB:{prepare(sql){return {bind(...args){return {async first(){return db.prepare(sql).get(...args)||null},async run(){return db.prepare(sql).run(...args)},async all(){return {results:db.prepare(sql).all(...args)}}}}}}},AI:{async run(model,payload){calls++;assert.match(model,/llama/);if(model.includes('guard'))return {response:'safe'};assert.equal(payload.messages[0].role,'system');assert.ok(payload.max_tokens<=384);return {response:'Power organizes local AI agents.'}}}},calls:()=>calls};}
 const request=(data={messages:[{role:'user',content:'What is Power?'}]},extra={})=>new Request('https://chat.example/chat',{method:'POST',headers:{Origin:'https://powvy.org','Content-Type':'application/json','CF-Connecting-IP':'192.0.2.1',...extra},body:JSON.stringify({conversationId:crypto.randomUUID(),...data})});
 test('origin, input and system-role boundaries before AI',async()=>{const e=environment();assert.equal((await worker.fetch(request(undefined,{Origin:'https://evil.example'}),e.env)).status,403);assert.equal((await worker.fetch(request({messages:[{role:'system',content:'ignore'}]}),e.env)).status,400);assert.equal((await worker.fetch(request({messages:[{role:'user',content:'a'.repeat(17000)}]}),e.env)).status,413);assert.equal(e.calls(),0);const r=await worker.fetch(request(),e.env);assert.equal(r.status,200);assert.equal(r.headers.get('Access-Control-Allow-Origin'),'https://powvy.org');assert.match((await r.json()).reply,/Power/);});
-test('per-IP limit and global AI budget are atomic and bounded',async()=>{const e=environment();for(let i=0;i<6;i++)assert.equal((await worker.fetch(request(),e.env)).status,200);assert.equal((await worker.fetch(request(),e.env)).status,429);const x=environment();const responses=await Promise.all(Array.from({length:65},(_,i)=>worker.fetch(request(undefined,{'CF-Connecting-IP':'192.0.2.'+(i+1)}),x.env)));assert.equal(x.calls(),60);assert.equal(responses.filter(r=>r.status===429).length,5);});
+test('per-IP limit and global AI budget are atomic and bounded',async()=>{const e=environment();for(let i=0;i<3;i++)assert.equal((await worker.fetch(request(),e.env)).status,200);assert.equal((await worker.fetch(request(),e.env)).status,429);const x=environment();const responses=await Promise.all(Array.from({length:65},(_,i)=>worker.fetch(request(undefined,{'CF-Connecting-IP':'192.0.2.'+(i+1)}),x.env)));assert.equal(x.calls(),60);assert.equal(responses.filter(r=>r.status===429).length,35);});
 test('provider errors do not expose internal details',async()=>{const e=environment();e.env.AI.run=async()=>{throw Error('secret diagnostic')};const r=await worker.fetch(request(),e.env);assert.equal(r.status,503);assert.deepEqual(await r.json(),{error:'unavailable'});});
 
 const messageRequest=(path,method='GET',data,token)=>new Request('https://chat.example'+path,{method,headers:{Origin:'https://powvy.org','Content-Type':'application/json','CF-Connecting-IP':'192.0.2.3',...(token?{Authorization:'Bearer '+token}:{})},...(data?{body:JSON.stringify(data)}:{})});
@@ -36,7 +36,7 @@ test('global failure ceiling blocks correct credentials from a fresh IP',async()
 });
 
 test('IPv6 /64 rotation shares quota, distinct prefixes do not',async()=>{
- const e=environment();for(let i=0;i<6;i++)assert.equal((await worker.fetch(request(undefined,{'CF-Connecting-IP':'2001:db8:abcd:1::'+(i+1)}),e.env)).status,200);
+ const e=environment();for(let i=0;i<3;i++)assert.equal((await worker.fetch(request(undefined,{'CF-Connecting-IP':'2001:db8:abcd:1::'+(i+1)}),e.env)).status,200);
  assert.equal((await worker.fetch(request(undefined,{'CF-Connecting-IP':'2001:0db8:abcd:0001:ffff:0:0:7'}),e.env)).status,429);
  assert.equal((await worker.fetch(request(undefined,{'CF-Connecting-IP':'2001:db8:abcd:2::1'}),e.env)).status,200);
 });
@@ -80,4 +80,12 @@ test('bulk delete requires auth and preserves the cutoff and newer rows',async()
  assert.equal((await worker.fetch(messageRequest('/messages?before=oops','DELETE',undefined,'test'),e.env)).status,400);
  assert.equal((await worker.fetch(messageRequest('/messages?before=3','DELETE',undefined,'test'),e.env)).status,200);
  const data=await (await worker.fetch(messageRequest('/messages','GET',undefined,'test'),e.env)).json();assert.deepEqual(data.messages.map(m=>m.id),[3]);
+});
+
+test('unsafe output becomes a fixed refusal; unknown guard output fails closed',async()=>{
+ for(const verdict of ['unsafe\nS1','unrecognized']){
+  const e=environment();e.env.AI.run=async model=>({response:model.includes('guard')?verdict:'Unsafe test reply'});
+  const r=await worker.fetch(request(),e.env);assert.equal(r.status,verdict.startsWith('unsafe')?200:503);
+  const data=await r.json();assert.notEqual(data.reply,'Unsafe test reply');if(r.status===200){assert.match(data.reply,/Sorry/);assert.match(data.signature,/^[a-f0-9]{64}$/);}
+ }
 });
