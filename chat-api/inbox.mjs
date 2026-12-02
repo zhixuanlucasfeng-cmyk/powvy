@@ -1,5 +1,5 @@
+import {turnstile} from './security.mjs';
 // Visitors explicitly submit messages; chat is never saved automatically.
-const KEEP_DAYS=180;
 function fail(status,code){throw Object.assign(new Error(code),{status});}
 export function validateMessage(data){
  if(data?.consent!==true)fail(400,'consent_required');
@@ -19,10 +19,10 @@ async function authorized(req,env){
 export async function inbox(req,env,{json,quota,hash,now,reply}){
  const url=new URL(req.url),hour=Math.floor(now/3600000),day=Math.floor(now/86400000);
  if(url.pathname==='/messages'&&req.method==='POST'){
-  const data=validateMessage(await json(req));
-  await quota(env,`message-ip:${day}:${hash}`,5,(day+1)*86400000);
+  const input=await json(req),data=validateMessage(input);
+  await turnstile(req,env,input.turnstileToken,'message');
+  await quota(env,`message-ip:${day}:${hash}`,3,(day+1)*86400000);
   await quota(env,`message-day:${day}`,100,(day+1)*86400000);
-  await env.DB.prepare('DELETE FROM messages WHERE created<?').bind(now-KEEP_DAYS*86400000).run();
   await env.DB.prepare('INSERT INTO messages(submission_id,name,contact,message,transcript,lang,created) VALUES (?,?,?,?,?,?,?) ON CONFLICT(submission_id) DO NOTHING').bind(data.id,data.name,data.contact,data.message,JSON.stringify(data.transcript),data.lang,now).run();
   return reply({ok:true,id:data.id},201);
  }
@@ -38,7 +38,6 @@ export async function inbox(req,env,{json,quota,hash,now,reply}){
  }
  if(url.pathname==='/messages'&&req.method==='GET'){
   const before=url.searchParams.get('before')||String(Number.MAX_SAFE_INTEGER);if(!/^\d{1,16}$/.test(before)||!Number.isSafeInteger(Number(before)))fail(400,'invalid_request');
-  await env.DB.prepare('DELETE FROM messages WHERE created<?').bind(now-KEEP_DAYS*86400000).run();
   const result=await env.DB.prepare('SELECT id,name,contact,message,transcript,lang,created FROM messages WHERE id<? ORDER BY id DESC LIMIT 50').bind(Number(before)).all();
   return reply({messages:result.results.map(m=>({...m,transcript:JSON.parse(m.transcript)})),next:result.results.length===50?result.results.at(-1).id:null});
  }
