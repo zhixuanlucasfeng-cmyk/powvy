@@ -1,5 +1,7 @@
 """Fetch GitHub Trending (all + zh + per-language boards), merge, enrich candidates via GitHub API.
 Usage: python3 fetch_trending.py out.json [readme_dir]  (readme_dir: also save each candidate's README as owner__repo.md)"""
+from validate import REPO
+
 import html, json, os, pathlib, re, subprocess, sys, urllib.request
 
 def get(url, accept="application/vnd.github+json"):
@@ -17,6 +19,8 @@ def parse(page, board):
     out = []
     for row in page.split('<article class="Box-row">')[1:]:
         name = re.search(r'<h2[^>]*>\s*<a[^>]*href="/([^"]+)"', row).group(1)
+        if not REPO.fullmatch(name) or any(part in {".", ".."} for part in name.split("/")):
+            continue
         desc = re.search(r'<p class="col-9[^"]*">(.*?)</p>', row, re.S)
         lang = re.search(r'itemprop="programmingLanguage">([^<]+)', row)
         stars = re.search(r'href="/[^"]+/stargazers"[^>]*>.*?</svg>\s*([\d,]+)', row, re.S)
@@ -38,10 +42,14 @@ T = "https://github.com/trending"
 BOARDS = [("all", T + "?since=daily"), ("zh", T + "?since=daily&spoken_language_code=zh")] + [(l, f"{T}/{l}?since=daily") for l in LANGS]
 
 merged = {}
+partial = False
 for board, url in BOARDS:
     try:
         rows = parse(get(url), board)
+        if not rows:
+            partial = True
     except Exception as e:
+        partial = True
         print(f"skip {board}: {e}", file=sys.stderr); continue
     for r in rows:
         if r["name"] in merged:
@@ -57,6 +65,7 @@ for r in merged.values():
                  license=(m.get("license") or {}).get("spdx_id"), forks=m.get("forks_count"), open_issues=m.get("open_issues_count"),
                  archived=m.get("archived"), homepage=m.get("homepage"))
     except Exception as e:
+        partial = True
         r["api_error"] = str(e)
 if len(sys.argv) > 2:
     d = pathlib.Path(sys.argv[2]); d.mkdir(parents=True, exist_ok=True)
@@ -65,6 +74,9 @@ if len(sys.argv) > 2:
             try:
                 (d / (r["name"].replace("/", "__") + ".md")).write_text(get(f"https://api.github.com/repos/{r['name']}/readme", "application/vnd.github.raw"))
             except Exception as e:
+                partial = True
                 print(f"no README for {r['name']}: {e}", file=sys.stderr)
 json.dump(list(merged.values()), open(sys.argv[1], "w"), ensure_ascii=False, indent=1)
 print(f"{len(merged)} unique repos, {sum(r['stars_today'] >= MIN_TODAY for r in merged.values())} with >= {MIN_TODAY} stars today -> {sys.argv[1]}")
+
+pathlib.Path(sys.argv[1]).with_suffix(".status.json").write_text(json.dumps({"partial": partial}))

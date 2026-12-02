@@ -290,6 +290,7 @@ footer small { display: block; font-weight: 800; margin-top: 10px; }
 <script>
 let DATA = /*__DATA__*/null;
 const DAYS = DATA.days || [DATA.date];
+const FEED_HOSTS = new Map(Object.entries(DATA.feed_hosts));
 let sortKey = "overall", nsortKey = "score", cat = "";
 let mode = "news";
 try { mode = localStorage.getItem("powvy-hot-mode") || mode; } catch {}
@@ -304,7 +305,6 @@ const CATS = {
   data: ["数据 / 爬虫", "Data & scraping"], infra: ["基础设施 / 运维", "Infra & DevOps"], security: ["安全", "Security"], app: ["应用 / 效率", "Apps & productivity"],
 };
 const $ = s => document.querySelector(s);
-const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const fmt = n => n >= 1000 ? (n / 1000).toFixed(n >= 100000 ? 0 : 1) + "k" : String(n);
 let lang = "zh";
 try { lang = localStorage.getItem("powvy-lang") || (navigator.language.startsWith("zh") ? "zh" : "en"); } catch {}
@@ -313,10 +313,10 @@ const T = {
     o1: "综合分排名", o2: "新增 Star 排名", day: "日期", allCats: "全部", allLangs: "全部语言", loadErr: "这一天的数据加载失败", big: "挑一个，开干!", copy: "复制结构化 JSON", copied: "已复制 ✓", selected: "已选中，按 ⌘C 复制",
     today: "今日", stack: "技术栈", usage: "怎么用", hl: "亮点", warn: "注意", meta: "综合分 · 最近提交", pick: "挑这个", empty: "……什么都没有。换个筛选条件试试。",
     lede: (t, n, m) => `扫了全语言榜、中文榜和各语言榜共 ${t} 个项目，今日新增不足 ${m} 星、一年没更新、合集教程类全部砍掉，剩下 ${n} 个，读完 README 打分分类。`,
-    stats: ["入选", "被砍", "单日最高"], excl: n => `被砍掉的 ${n} 个项目`, dims: ["受欢迎", "活跃度", "易用性", "传播性"],
+    stats: ["入选", "未入选", "单日最高"], excl: n => `未入选的 ${n} 个项目`, dims: ["受欢迎", "活跃度", "易用性", "传播性"],
     rule: w => `综合分 = 受欢迎 ×${w.popularity} + 活跃度 ×${w.maintenance} + 易用性 ×${w.usability} + 传播性 ×${w.virality}`, title: "POWVY 热点", toggle: "EN",
     mNews: "AI 热点", mGh: "GitHub 热榜", h1n: "今日 AI<br><em>热点</em>速报", chartN: "今日要闻", s1: "精选分排名", s2: "热度排名", nsearch: "搜索标题、摘要…",
-    ledeN: (s, n) => `扫了官方博客、科技媒体和 Newsletter 共 18 个信源的 ${s} 条资讯，按五个维度打分，把同一件事合并成一个事件，留下 ${n} 个。`,
+    ledeN: (s, n) => `从官方博客、科技媒体和 Newsletter 收到 ${s} 条资讯，按五个维度打分，把同一件事合并成一个事件，留下 ${n} 个。`,
     statsN: ["精选事件", "扫描资讯", "最多来源"], why: "为什么值得看", srcs: "来源", heat: "家来源", official: "官方一手", nmeta: "精选分 · 发布",
     ruleN: "精选分 0–100 = 份量、增量、证据、共振、可用性，按事件类型加权；热度 = 报道它的独立来源数", noNews: "这一天还没有 AI 热点。",
     credit: "AI 热点的信源和评分标准参考了开源项目 ",
@@ -328,12 +328,13 @@ const T = {
     stats: ["picked", "cut", "top day"], excl: n => `${n} repos that got cut`, dims: ["Popular", "Active", "Easy", "Viral"],
     rule: w => `Overall = popularity ×${w.popularity} + activity ×${w.maintenance} + ease ×${w.usability} + virality ×${w.virality}`, title: "POWVY Hot", toggle: "中",
     mNews: "AI news", mGh: "GitHub trending", h1n: "AI<br><em>News</em> Today", chartN: "Top stories", s1: "Score ranking", s2: "Heat ranking", nsearch: "Search titles and summaries…",
-    ledeN: (s, n) => `Scanned ${s} items from 18 sources (official blogs, tech media, newsletters), scored them on five axes and merged coverage of the same story. ${n} events made the cut.`,
+    ledeN: (s, n) => `Scanned ${s} items from official blogs, tech media and newsletters, scored them on five axes and merged coverage of the same story. ${n} events made the cut.`,
     statsN: ["events", "items scanned", "most sources"], why: "Why it matters", srcs: "Sources", heat: "sources", official: "Official", nmeta: "Score · published",
     ruleN: "Score 0–100 = weight, novelty, evidence, resonance and usefulness, weighted by story type; heat = independent sources covering it", noNews: "No AI news for this day yet.",
     credit: "Sources and scoring rubric adapted from the open-source project ",
     how: "How this page is made" },
 };
+if (!Object.hasOwn(T, lang)) lang = "zh";
 const t = k => T[lang][k];
 const f = (p, k) => (lang === "en" && p.en && p.en[k]) || p[k];
 const DIMS = ["popularity", "maintenance", "usability", "virality"];
@@ -341,169 +342,233 @@ let picked = new Set();
 try { picked = new Set(JSON.parse(localStorage.getItem("gta-picked") || "[]")); } catch {}
 const savePicked = () => { try { localStorage.setItem("gta-picked", JSON.stringify([...picked])); } catch {} };
 
-// halftone pattern + four ink bars (scores 1-10)
-function bars(s) {
-  const W = 240, rowH = 26, lab = 54, max = W - lab - 26;
-  const rows = DIMS.map((k, i) => {
-    const label = t("dims")[i];
-    const y = i * rowH + 3, w = Math.max(4, max * s[k] / 10), hot = s[k] >= 9;
-    return `<text x="0" y="${y + 15}" font-size="15" fill="#0d0d0d" font-family="ZCOOL QingKe HuangYou, PingFang SC, sans-serif">${label}</text>
-      <rect x="${lab}" y="${y + 2}" width="${max}" height="16" fill="url(#dots)" stroke="#0d0d0d" stroke-width="2"/>
-      <rect x="${lab}" y="${y + 2}" width="${w}" height="16" fill="${hot ? "#d7261e" : "#0d0d0d"}" stroke="#0d0d0d" stroke-width="2"/>
-      <text x="${lab + max + 6}" y="${y + 16}" font-size="14" fill="#0d0d0d" font-family="Dela Gothic One, sans-serif">${s[k]}</text>`;
-  }).join("");
-  return `<svg viewBox="0 0 ${W} ${rowH * 4 + 4}" role="img" aria-label="四维评分">${rows}</svg>`;
+function element(tag, className, value, ...children) {
+  const node = document.createElement(tag);
+  if (className) node.className = className;
+  if (value != null) node.textContent = value;
+  node.append(...children);
+  return node;
 }
-
-function overview(ps) {
-  const W = 560, H = 250, l = 30, b = 196, top = 24, n = ps.length;
-  const step = (W - l - 10) / Math.max(n, 1), bw = Math.min(30, step * .62), y = v => b - (b - top) * v / 10;
-  let g = `<defs><pattern id="dots" width="6" height="6" patternUnits="userSpaceOnUse"><rect width="6" height="6" fill="#fff"/><circle cx="3" cy="3" r="1.2" fill="#0d0d0d" fill-opacity=".35"/></pattern></defs>`;
-  for (const t of [0, 5, 10]) g += `<line x1="${l}" x2="${W - 6}" y1="${y(t)}" y2="${y(t)}" stroke="#0d0d0d" stroke-opacity="${t ? .2 : 1}" stroke-width="${t ? 1.5 : 3}" ${t ? 'stroke-dasharray="4 5"' : ""}/>
-    <text x="${l - 8}" y="${y(t) + 5}" text-anchor="end" font-size="13" fill="#4a4a4a" font-family="Dela Gothic One, sans-serif">${t}</text>`;
-  ps.forEach((p, i) => {
-    const x = l + step * i + (step - bw) / 2, h = b - y(p.overall), short = p.name.split("/")[1];
-    g += `<rect x="${x + 4}" y="${y(p.overall) + 4}" width="${bw}" height="${h - 4}" fill="#0d0d0d"/>
-      <rect x="${x}" y="${y(p.overall)}" width="${bw}" height="${h}" fill="${i < 3 ? "#d7261e" : "url(#dots)"}" stroke="#0d0d0d" stroke-width="2.5"><title>${esc(p.name)} · ${p.overall}</title></rect>
-      <text x="${x + bw / 2}" y="${y(p.overall) - 7}" text-anchor="middle" font-size="12" fill="#0d0d0d" font-family="Dela Gothic One, sans-serif">${p.overall}</text>
-      <text transform="translate(${x + bw / 2 + 4} ${b + 10}) rotate(-38)" text-anchor="end" font-size="11" font-weight="800" fill="#0d0d0d" font-family="-apple-system, PingFang SC, sans-serif">${esc(short.length > 13 ? short.slice(0, 12) + "…" : short)}</text>`;
+const el = element;
+const group = (tag, cls, ...children) => el(tag, cls, null, ...children);
+function link(url, label, cls, allowedHosts) {
+  const node = el("a", cls, label);
+  try {
+    const parsed = new URL(url);
+    if (parsed.protocol === "https:" && !parsed.username && !parsed.password && !parsed.port
+        && (!allowedHosts || allowedHosts.has(parsed.hostname))) node.href = parsed.href;
+  } catch {}
+  node.target = "_blank";
+  node.rel = "noopener noreferrer";
+  return node;
+}
+const github = new Set(["github.com", "raw.githubusercontent.com"]);
+const newsLink = (source, label) => link(source.url, label, "", new Set([...github, FEED_HOSTS.get(source.source)]));
+function svg(tag, attributes, value) {
+  const node = document.createElementNS("http://www.w3.org/2000/svg", tag);
+  for (const [key, attr] of Object.entries(attributes)) node.setAttribute(key, attr);
+  if (value != null) node.textContent = value;
+  return node;
+}
+function bars(scores) {
+  const chart = svg("svg", {viewBox: "0 0 240 108", role: "img", "aria-label": lang === "zh" ? "四维评分" : "Four scores"});
+  DIMS.forEach((key, i) => {
+    const y = i * 26 + 3, score = Number(scores[key]);
+    chart.append(svg("text", {x: 0, y: y + 15, "font-size": 15}, t("dims")[i]),
+      svg("rect", {x: 54, y: y + 2, width: 160, height: 16, fill: "url(#dots)", stroke: "#0d0d0d", "stroke-width": 2}),
+      svg("rect", {x: 54, y: y + 2, width: Math.max(4, 160 * score / 10), height: 16, fill: score >= 9 ? "#d7261e" : "#0d0d0d"}),
+      svg("text", {x: 220, y: y + 16, "font-size": 14}, score));
   });
-  $("#overview").innerHTML = g;
+  return chart;
 }
-
+function overview(projects) {
+  const step = 520 / Math.max(projects.length, 1), width = Math.min(30, step * .62);
+  const y = score => 196 - 172 * Number(score) / 10;
+  const pattern = svg("pattern", {id: "dots", width: 6, height: 6, patternUnits: "userSpaceOnUse"});
+  pattern.append(svg("rect", {width: 6, height: 6, fill: "#fff"}), svg("circle", {cx: 3, cy: 3, r: 1.2, "fill-opacity": .35}));
+  const defs = svg("defs", {});
+  defs.append(pattern);
+  const chart = $("#overview");
+  chart.replaceChildren(defs);
+  for (const score of [0, 5, 10]) {
+    chart.append(svg("line", {x1: 30, x2: 554, y1: y(score), y2: y(score), stroke: "#0d0d0d", "stroke-opacity": score ? .2 : 1}),
+      svg("text", {x: 22, y: y(score) + 5, "text-anchor": "end", "font-size": 13}, score));
+  }
+  projects.forEach((project, i) => {
+    const x = 30 + step * i + (step - width) / 2;
+    const name = project.name.split("/")[1] || project.name;
+    const rect = svg("rect", {x, y: y(project.overall), width, height: 196 - y(project.overall),
+      fill: i < 3 ? "#d7261e" : "url(#dots)", stroke: "#0d0d0d", "stroke-width": 2.5});
+    rect.append(svg("title", {}, project.name + " · " + project.overall));
+    chart.append(rect, svg("text", {x: x + width / 2, y: y(project.overall) - 7, "text-anchor": "middle", "font-size": 12}, project.overall),
+      svg("text", {transform: `translate(${x + width / 2 + 4} 206) rotate(-38)`, "text-anchor": "end", "font-size": 11},
+        name.length > 13 ? name.slice(0, 12) + "…" : name));
+  });
+}
+const rankBox = rank => group("div", rank <= 3 ? "rankbox top" : "rankbox", el("small", "", "No."), el("b", "", rank));
+const tag = (value, color = "") => el("span", ("tag " + color).trim(), value);
+const scoreBox = (score, label, date) => group("div", "score",
+  group("div", "big", el("b", "", score)), group("div", "", el("small", "", label), el("span", "pushed", date)));
+const list = values => group("ul", "", ...values.map(value => el("li", "", value)));
+function usageText(value) {
+  const node = el("dd");
+  String(value ?? "").split(/`([^`]+)`/).forEach((part, i) => {
+    node.append(i % 2 ? el("code", "", part) : document.createTextNode(part));
+  });
+  return node;
+}
 function card(p, rank) {
   const [owner, repo] = p.name.split("/");
-  const boards = p.boards.includes("zh") ? `<span class="tag orange">${t("zh")}</span>` : "";
-  const cats = (p.cats || []).filter(c => CATS[c]).map(c => `<span class="tag ink">${CATS[c][lang === "en" ? 1 : 0]}</span>`).join("");
-  const li = a => `<ul>${a.map(x => `<li>${esc(x)}</li>`).join("")}</ul>`;
-  const usage = esc(f(p, "usage")).replace(/`([^`]+)`/g, "<code>$1</code>");
-  return `<article class="card ${picked.has(p.name) ? "picked" : ""}">
-    <div class="rankbox ${rank <= 3 ? "top" : ""}"><small>No.</small><b>${rank}</b></div>
-    <div class="main">
-      <div class="title"><a href="${esc(p.url)}" target="_blank" rel="noopener"><span class="owner">${esc(owner)}/</span>${esc(repo)}</a></div>
-      <p class="desc">${esc(p.description)}</p>
-      <div class="tags"><span class="tag red">+${fmt(p.stars_today)} ${t("today")}</span><span class="tag">★ ${fmt(p.stars)}</span>${p.language ? `<span class="tag">${esc(p.language)}</span>` : ""}${cats}<span class="tag">${esc(f(p, "type"))}</span>${boards}${p.license ? `<span class="tag">${esc(p.license)}</span>` : ""}</div>
-      <dl class="facts">
-        <dt>${t("stack")}</dt><dd>${esc(f(p, "stack"))}</dd>
-        <dt>${t("usage")}</dt><dd>${usage}</dd>
-        <dt>${t("hl")}</dt><dd>${li(f(p, "highlights"))}</dd>
-        <dt>${t("warn")}</dt><dd class="warn">${li(f(p, "cautions"))}</dd>
-      </dl>
-    </div>
-    <div class="side">
-      <div class="score"><div class="big"><b>${p.overall.toFixed(1)}</b></div><div><small>${t("meta")}</small><span class="pushed">${esc((p.pushed_at || "").slice(0, 10))}</span></div></div>
-      <div class="bars">${bars(p.scores)}</div>
-      <label class="pick"><input type="checkbox" class="box" data-pick="${esc(p.name)}" ${picked.has(p.name) ? "checked" : ""}> ${t("pick")}</label>
-    </div>
-  </article>`;
+  const title = link(p.url, null, "", github);
+  title.append(el("span", "owner", owner + "/"), document.createTextNode(repo || ""));
+  const tags = group("div", "tags", tag("+" + fmt(p.stars_today) + " " + t("today"), "red"), tag("★ " + fmt(p.stars)));
+  if (p.language) tags.append(tag(p.language));
+  for (const c of p.cats || []) if (Object.hasOwn(CATS, c)) tags.append(tag(CATS[c][lang === "en" ? 1 : 0], "ink"));
+  tags.append(tag(f(p, "type")));
+  if (p.boards.includes("zh")) tags.append(tag(t("zh"), "orange"));
+  if (p.license) tags.append(tag(p.license));
+  const facts = group("dl", "facts", el("dt", "", t("stack")), el("dd", "", f(p, "stack")),
+    el("dt", "", t("usage")), usageText(f(p, "usage")),
+    el("dt", "", t("hl")), group("dd", "", list(f(p, "highlights"))),
+    el("dt", "", t("warn")), group("dd", "warn", list(f(p, "cautions"))));
+  const checkbox = el("input", "box");
+  checkbox.type = "checkbox";
+  checkbox.dataset.pick = p.name;
+  checkbox.checked = picked.has(p.name);
+  return group("article", checkbox.checked ? "card picked" : "card", rankBox(rank),
+    group("div", "main", group("div", "title", title), el("p", "desc", p.description), tags, facts),
+    group("div", "side", scoreBox(Number(p.overall).toFixed(1), t("meta"), (p.pushed_at || "").slice(0, 10)),
+      group("div", "bars", bars(p.scores)), group("label", "pick", checkbox, " " + t("pick"))));
 }
-
-function ncard(e, rank) {
-  const L = lang === "en" ? 1 : 0, x = k => e[k][lang] || e[k].zh;
-  const official = e.sources.some(s => s.tier === "T1") ? `<span class="tag orange">${t("official")}</span>` : "";
-  return `<article class="card">
-    <div class="rankbox ${rank <= 3 ? "top" : ""}"><small>No.</small><b>${rank}</b></div>
-    <div class="main">
-      <div class="title"><a href="${esc(e.sources[0].url)}" target="_blank" rel="noopener">${esc(x("title"))}</a></div>
-      <div class="tags" style="margin-top:8px"><span class="tag red">${e.heat} ${t("heat")}</span><span class="tag ink">${esc((NTYPES[e.type] || [e.type, e.type])[L])}</span>${official}</div>
-      <p class="desc" style="color:var(--ink)">${esc(x("summary"))}</p>
-      <p class="why"><b>${t("why")}</b>${esc(x("why"))}</p>
-      <p class="srcs">${t("srcs")}: ${e.sources.map(s => `<a href="${esc(s.url)}" target="_blank" rel="noopener" title="${esc(s.title)}">${esc(s.source)}</a>`).join(" · ")}</p>
-    </div>
-    <div class="side">
-      <div class="score"><div class="big"><b>${e.score}</b></div><div><small>${t("nmeta")}</small><span class="pushed">${esc(e.published.slice(0, 10))}</span></div></div>
-    </div>
-  </article>`;
+const localized = block => block[lang] || block.zh;
+function exclusionReason(item) {
+  const reason = localized(item.reason);
+  // Prior archives predate the current editorial rules.
+  if (!/^(不推荐：|Not recommended: )/.test(reason) ||
+      /\b(?:star[- ]farm\w*|marketing shell|scam\w*)\b|刷星|营销壳|诈骗|骗局/i.test(reason))
+    return lang === "zh" ? "历史记录：未入选。" : "Archived result: not selected.";
+  return reason;
 }
-
-function renderNews() {
-  const q = $("#q").value.trim().toLowerCase(), ns = DATA.news || [];
-  const sorted = [...ns].sort(nsortKey === "heat" ? (a, b) => b.heat - a.heat || b.score - a.score : (a, b) => b.score - a.score);
-  const es = sorted.filter(e => !q || [e.title.zh, e.title.en, e.summary.zh, e.summary.en, ...e.sources.map(s => s.source)].join(" ").toLowerCase().includes(q));
-  $("#list").innerHTML = !ns.length ? `<div class="empty">${t("noNews")}</div>`
-    : es.length ? es.map(e => ncard(e, sorted.indexOf(e) + 1)).join("") : `<div class="empty">${t("empty")}</div>`;
+function ncard(event, rank) {
+  const kind = Object.hasOwn(NTYPES, event.type) ? NTYPES[event.type][lang === "en" ? 1 : 0] : event.type;
+  const tags = group("div", "tags", tag(event.heat + " " + t("heat"), "red"), tag(kind, "ink"));
+  if (event.sources.some(source => source.tier === "T1")) tags.append(tag(t("official"), "orange"));
+  const sources = el("p", "srcs", t("srcs") + ": ");
+  event.sources.forEach((source, i) => {
+    const node = newsLink(source, source.source);
+    node.title = source.title;
+    if (i) sources.append(" · ");
+    sources.append(node);
+  });
+  return group("article", "card", rankBox(rank),
+    group("div", "main", group("div", "title", newsLink(event.sources[0], localized(event.title))), tags,
+      el("p", "desc", localized(event.summary)), group("p", "why", el("b", "", t("why")), localized(event.why)), sources),
+    group("div", "side", scoreBox(event.score, t("nmeta"), event.published.slice(0, 10))));
 }
-
 function render() {
-  if (mode === "news") return renderNews();
-  const q = $("#q").value.trim().toLowerCase(), key = sortKey, lng = $("#lng").value;
-  const sorted = [...DATA.projects].sort((a, b) => b[key] - a[key] || b.overall - a.overall);
-  const rankOf = new Map(sorted.map((p, i) => [p.name, i + 1]));
-  const ps = sorted
-    .filter(p => !cat || (p.cats || []).includes(cat))
-    .filter(p => !lng || p.language === lng)
-    .filter(p => !$("#f-picked").checked || picked.has(p.name))
-    .filter(p => !q || [p.name, p.description, f(p, "type"), f(p, "stack"), p.language].join(" ").toLowerCase().includes(q));
-  $("#list").innerHTML = ps.length ? ps.map(p => card(p, rankOf.get(p.name))).join("")
-    : `<div class="empty">${t("empty")}</div>`;
+  const q = $("#q").value.trim().toLowerCase(), lng = $("#lng").value;
+  const news = mode === "news";
+  const sorted = news
+    ? [...(DATA.news || [])].sort(nsortKey === "heat" ? (a, b) => b.heat - a.heat || b.score - a.score : (a, b) => b.score - a.score)
+    : [...DATA.projects].sort((a, b) => b[sortKey] - a[sortKey] || b.overall - a.overall);
+  const items = sorted.flatMap((item, i) => {
+    if (news) {
+      const match = [item.title.zh, item.title.en, item.summary.zh, item.summary.en, ...item.sources.map(s => s.source)];
+      return match.join(" ").toLowerCase().includes(q) ? [ncard(item, i + 1)] : [];
+    }
+    if ((cat && !(item.cats || []).includes(cat)) || (lng && item.language !== lng)
+        || ($("#f-picked").checked && !picked.has(item.name))) return [];
+    const match = [item.name, item.description, f(item, "type"), f(item, "stack"), item.language];
+    return match.join(" ").toLowerCase().includes(q) ? [card(item, i + 1)] : [];
+  });
+  $("#list").replaceChildren(...(items.length ? items : [el("div", "empty", t(news && !sorted.length ? "noNews" : "empty"))]));
 }
 
-// "How this page is made", laid out like the Orca README: tagline, then one row per feature (pitch + link | visual)
-const REPO = "https://github.com/zhixuanlucasfeng-cmyk/powvy/blob/main/";
-const SK = REPO + ".claude/skills/github-trending-analyzer/";
-function how(d) {
-  const zh = lang !== "en", w = d.weights, cand = d.projects.length + d.excluded.length;
-  const L = zh ? {
-    tag: "AI 帮我每天读完 GitHub 热榜和 AI 新闻。", sub: "这页全部由我写的 AI 技能自动生成，Claude Code 和 Codex 都能用：抓数据、筛选、读 README、打分、写双语分析、发布，我一行都不用动。", go: "获取这个技能 →",
-    r: [["每天自己跑", "凌晨抓数据，早上九点 Claude 分析并发布。GitHub 的定时任务常常延迟几个小时，所以两步之间留了足够的空档。", "定时任务配置 →"],
-        ["砍掉噪音", `今日新增不足 <b>${d.min_today || 50}</b> 星的不看；一年没提交、已归档的砍掉；合集、教程、翻译、刷星项目砍掉。剩下的按今日新增最多保留 <b>50</b> 个。`, "抓取脚本 →"],
-        ["读完 README 再打分", "每个项目读 README 前 ~150 行，四项各打 1–10 分，只用 README 里写的事实，不编。", "技能说明 →"],
-        ["AI 新闻去重排序", `拉取 18 个信源最近 <b>48 小时</b>的资讯，同一件事合并成一个事件，按事件类型加权打 0–100 分，只留 ≥ <b>60</b> 分的，最多 <b>20</b> 个。`, "信源列表 →"]],
-    v: { fetch: "抓热榜、README、新闻", ana: "Claude 筛选、打分、发布", scan: "扫描", cand: "≥ 50 星", kept: "入选", dims: ["受欢迎", "活跃度", "易用性", "传播性"], ev: "一个事件", src: "家来源", tz: "迪拜时间" }
-  } : {
-    tag: "AI reads GitHub Trending and the AI news for me, every day.", sub: "My AI skill builds this whole page by itself, and it runs in both Claude Code and Codex: fetch, filter, read READMEs, score, write notes in two languages, publish. I don't touch a line.", go: "Get the skill →",
-    r: [["Runs itself daily", "Data is fetched after midnight and Claude analyses and publishes at 9 am. GitHub often runs scheduled jobs hours late, so there's a wide gap between the two.", "Schedule config →"],
-        ["Cuts the noise", `Anything under <b>${d.min_today || 50}</b> stars today is skipped. Repos with no push in a year, archived repos, collections, tutorials, translations and star-farmed shells are cut. At most <b>50</b> stay, ranked by stars today.`, "Fetch script →"],
-        ["Reads the README, then scores", "Claude reads ~150 lines of each README and scores four axes 1–10, using only facts the README states.", "Skill spec →"],
-        ["AI news, deduped and ranked", `The last <b>48 hours</b> from 18 sources. Coverage of the same story is merged into one event and scored 0–100 by story type. Only events at <b>60</b> or above stay, at most <b>20</b>.`, "Source list →"]],
-    v: { fetch: "Fetch boards, READMEs, news", ana: "Claude filters, scores, publishes", scan: "scanned", cand: "≥ 50 stars", kept: "picked", dims: ["Popular", "Active", "Easy", "Viral"], ev: "one event", src: "sources", tz: "Dubai time" }
-  };
-  const links = [REPO + ".github/workflows/trending-fetch.yml", SK + "scripts/fetch_trending.py", SK + "SKILL.md", SK + "news_sources.json"];
-  const colors = ["#d7261e", "#0d0d0d", "#f07a22", "#4a4a4a"], keys = ["popularity", "maintenance", "usability", "virality"];
-  const ns = d.news || [], top = ns.reduce((a, e) => e.heat > (a?.heat || 0) ? e : a, null);
-  const viz = [
-    `<div class="step"><b>00:15</b><span>${L.v.fetch}</span></div><div class="arrow">▼</div><div class="step"><b>09:00</b><span>${L.v.ana}</span></div><div style="text-align:center;color:var(--muted)">${L.v.tz}</div>`,
-    [[L.v.scan, d.total_fetched, 100], [L.v.cand, cand, 78], [L.v.kept, d.projects.length, 56]].map(([k, v, pct]) => `<div class="funnel" style="width:${pct}%"><span>${k}</span><b>${v}</b></div>`).join(""),
-    `<div class="stack">${keys.map((k, i) => `<span style="flex:${w[k]};background:${colors[i]}">${Math.round(w[k] * 100)}%</span>`).join("")}</div><div class="legend">${L.v.dims.map((x, i) => `<span><span style="color:${colors[i]}">■</span> ${x}</span>`).join("")}</div>`,
-    top ? `<div class="srcs-in">${top.sources.slice(0, 5).map(s => `<span>${esc(s.source)}</span>`).join("")}</div><div class="arrow">▼</div><div class="event"><span>${esc(top.title[lang] || top.title.zh)}</span><span class="big">${top.score}</span></div>`
-        : `<div class="srcs-in"><span>18 ${L.v.src}</span></div><div class="arrow">▼</div><div class="event"><span>${L.v.ev}</span><span class="big">≥60</span></div>`,
+function how(data) {
+  const repo = "https://github.com/zhixuanlucasfeng-cmyk/powvy/blob/main/";
+  const skill = ".claude/skills/github-trending-analyzer/";
+  const zh = lang === "zh";
+  const labels = zh ? ["抓取", "隔离分析", "校验与发布", "候选项目", "入选", "查看实现 →"]
+    : ["Fetch", "Isolated analysis", "Validate and publish", "Candidates", "Selected", "View implementation →"];
+  const rows = zh ? [
+    ["收集 GitHub 榜单、README 和最近 48 小时的新闻。缺失来源时标为部分数据。", ".github/workflows/trending-fetch.yml"],
+    ["隔离模型读取当日资料，按四个维度评分，并用中英双语整理。", skill + "SKILL.md"],
+    ["脚本校验结构、来源和分数，然后写入当天档案。", skill + "scripts/validate.py"],
+  ] : [
+    ["Collect GitHub boards, READMEs and 48 hours of news. Missing sources are marked as partial data.", ".github/workflows/trending-fetch.yml"],
+    ["An isolated model reads today's sources, scores projects on four axes and writes in both languages.", skill + "SKILL.md"],
+    ["Scripts check the structure, sources and scores before writing the daily archive.", skill + "scripts/validate.py"],
   ];
-  return `<div class="how-tag"><strong>${L.tag}</strong><p>${L.sub}</p><a class="go" href="${SK}" target="_blank" rel="noopener"><code>github-trending-analyzer</code> ${L.go}</a></div>`
-    + L.r.map(([h, p, a], i) => `<div class="how-row"><div><h3>${h}</h3><p>${p}</p><a class="doc" href="${links[i]}" target="_blank" rel="noopener">${a}</a></div><div class="viz">${viz[i]}</div></div>`).join("");
+  const step = (n, title) => group("div", "step", el("b", "", n), el("span", "", title));
+  const funnel = (label, count, width) => {
+    const node = group("div", "funnel", el("span", "", label), el("b", "", count));
+    node.style.width = width;
+    return node;
+  };
+  const colors = ["#d7261e", "#0d0d0d", "#f07a22", "#4a4a4a"];
+  const stack = group("div", "stack", ...DIMS.map((key, i) => {
+    const weight = Number(data.weights[key]);
+    const node = el("span", "", Math.round(weight * 100) + "%");
+    node.style.flex = String(weight);
+    node.style.backgroundColor = colors[i];
+    return node;
+  }));
+  const visuals = [
+    group("div", "viz", step("01", labels[0]), el("div", "arrow", "▼"), step("02", labels[1])),
+    group("div", "viz", funnel(labels[3], data.projects.length + data.excluded.length, "100%"),
+      funnel(labels[4], data.projects.length, "72%")),
+    group("div", "viz", stack, group("div", "legend", ...t("dims").map(label => el("span", "", label)))),
+  ];
+  return rows.map(([body, path], i) => group("div", "how-row",
+    group("div", "", el("h3", "", labels[i]), el("p", "", body), link(repo + path, labels[5], "doc", github)), visuals[i]));
 }
 
 function applyLang() {
-  const d = DATA, n = d.projects.length;
+  const d = DATA, count = d.projects.length, ns = d.news || [], news = mode === "news";
   document.documentElement.lang = lang === "en" ? "en" : "zh-CN";
   document.title = t("title");
-  document.querySelectorAll("[data-i18n]").forEach(el => el.innerHTML = t(el.dataset.i18n));
-  document.querySelectorAll("[data-i18n-ph]").forEach(el => el.placeholder = t(el.dataset.i18nPh));
+  document.querySelectorAll("[data-i18n]").forEach(node => node.textContent = t(node.dataset.i18n));
   $("#lang").textContent = t("toggle");
   $("#copy").textContent = t("copy");
-  const ns = d.news || [], news = mode === "news";
   document.body.classList.toggle("news", news);
-  $("#modes").querySelectorAll("button").forEach(b => { b.textContent = t(b.dataset.mode === "news" ? "mNews" : "mGh"); b.setAttribute("aria-pressed", b.dataset.mode === mode); });
-  $("#h1").innerHTML = t(news ? "h1n" : "h1");
+  $("#modes").querySelectorAll("button").forEach(button => {
+    button.textContent = t(button.dataset.mode === "news" ? "mNews" : "mGh");
+    button.setAttribute("aria-pressed", button.dataset.mode === mode);
+  });
+  const [before, emphasis, after] = t(news ? "h1n" : "h1").split(/<br><em>|<\/em>/);
+  $("#h1").replaceChildren(before, el("br"), el("em", "", emphasis), after);
   $("#chart").textContent = t(news ? "chartN" : "chart");
   $("#q").placeholder = t(news ? "nsearch" : "search");
-  $("#brief").innerHTML = [...ns].sort((a, b) => b.score - a.score).slice(0, 5)
-    .map(e => `<li><a href="${esc(e.sources[0].url)}" target="_blank" rel="noopener">${esc(e.title[lang] || e.title.zh)}</a><b>${e.score}</b></li>`).join("") || `<li>${t("noNews")}</li>`;
-  $("#credit").innerHTML = `${t("credit")}<a href="https://github.com/KKKKhazix/AIHOT" target="_blank" rel="noopener">AIHOT</a> (MIT).`;
-  $("#lede").textContent = news ? T[lang].ledeN(d.news_scanned || 0, ns.length) : T[lang].lede(d.total_fetched, n, d.min_today || 100);
-  const count = k => d.projects.filter(p => (p.cats || []).includes(k)).length;
-  $("#cats").innerHTML = [["", t("allCats"), n], ...Object.keys(CATS).map(k => [k, CATS[k][lang === "en" ? 1 : 0], count(k)]).filter(c => c[2])]
-    .map(([k, label, c]) => `<button type="button" class="chip" data-cat="${k}" aria-pressed="${k === cat}">${esc(label)}<b>${c}</b></button>`).join("");
-  const langs = {}; d.projects.forEach(p => p.language && (langs[p.language] = (langs[p.language] || 0) + 1));
-  const cur = $("#lng").value;
-  $("#lng").innerHTML = `<option value="">${t("allLangs")}</option>` + Object.entries(langs).sort((a, b) => b[1] - a[1])
-    .map(([l, c]) => `<option value="${esc(l)}" ${l === cur ? "selected" : ""}>${esc(l)} (${c})</option>`).join("");
-  const top = d.projects.reduce((a, p) => p.stars_today > a.stars_today ? p : a, d.projects[0] || { stars_today: 0 });
-  $("#stats").innerHTML = (news ? [ns.length, d.news_scanned || 0, Math.max(0, ...ns.map(e => e.heat))] : [n, d.excluded.length, "+" + fmt(top.stars_today)])
-    .map((v, i) => `<div class="stat"><b>${v}</b><span>${t(news ? "statsN" : "stats")[i]}</span></div>`).join("");
+  const brief = [...ns].sort((a, b) => b.score - a.score).slice(0, 5)
+    .map(event => group("li", "", newsLink(event.sources[0], localized(event.title)), el("b", "", event.score)));
+  $("#brief").replaceChildren(...(brief.length ? brief : [el("li", "", t("noNews"))]));
+  $("#credit").replaceChildren(t("credit"), link("https://github.com/KKKKhazix/AIHOT", "AIHOT", "", github), " (MIT).");
+  const lede = news ? T[lang].ledeN(d.news_scanned || 0, ns.length) : T[lang].lede(d.total_fetched, count, d.min_today || 50);
+  $("#lede").textContent = (d.partial ? (lang === "zh" ? "部分数据 · " : "Partial data · ") : "") + lede;
+  const categories = [["", t("allCats"), count], ...Object.entries(CATS)
+    .map(([key, labels]) => [key, labels[lang === "en" ? 1 : 0], d.projects.filter(p => (p.cats || []).includes(key)).length])
+    .filter(([, , n]) => n)];
+  $("#cats").replaceChildren(...categories.map(([key, label, n]) => {
+    const button = el("button", "chip", label, el("b", "", n));
+    button.type = "button";
+    button.dataset.cat = key;
+    button.setAttribute("aria-pressed", key === cat);
+    return button;
+  }));
+  const langs = new Map();
+  for (const p of d.projects) if (p.language) langs.set(p.language, (langs.get(p.language) || 0) + 1);
+  const select = $("#lng"), current = select.value;
+  select.replaceChildren(new Option(t("allLangs"), ""), ...[...langs].sort((a, b) => b[1] - a[1])
+    .map(([language, n]) => new Option(`${language} (${n})`, language)));
+  select.value = langs.has(current) ? current : "";
+  const values = news ? [ns.length, d.news_scanned || 0, Math.max(0, ...ns.map(e => e.heat))]
+    : [count, d.excluded.length, "+" + fmt(Math.max(0, ...d.projects.map(p => p.stars_today)))];
+  $("#stats").replaceChildren(...values.map((value, i) => group("div", "stat", el("b", "", value), el("span", "", t(news ? "statsN" : "stats")[i]))));
   $("#rule").textContent = news ? t("ruleN") : T[lang].rule(d.weights);
   $("#excl-sum").textContent = T[lang].excl(d.excluded.length);
-  $("#how").innerHTML = how(d);
-  $("#excl").innerHTML = d.excluded.map(e => `<div><a href="${esc(e.url)}" target="_blank" rel="noopener">${esc(e.name)}</a> <span>${esc(e.reason[lang] || e.reason.zh)}</span></div>`).join("");
+  $("#how").replaceChildren(...how(d));
+  $("#excl").replaceChildren(...d.excluded.map(item => group("div", "", link(item.url, item.name, "", github),
+    " ", el("span", "", exclusionReason(item)))));
   render();
 }
 
@@ -515,11 +580,18 @@ function show() {
 }
 
 function init() {
-  $("#day").innerHTML = DAYS.map(x => `<option>${x}</option>`).join("");
+  $("#day").replaceChildren(...DAYS.filter(day => /^\d{4}-\d{2}-\d{2}$/.test(day)).map(day => new Option(day, day)));
   show();
   $("#day").addEventListener("change", async e => {
-    try { DATA = await (await fetch(`data/${e.target.value}.json`)).json(); show(); }
-    catch { e.target.value = DATA.date; $("#list").innerHTML = `<div class="empty">${t("loadErr")}</div>`; }
+    try {
+      const day = e.target.value;
+      if (!DAYS.includes(day) || !/^\d{4}-\d{2}-\d{2}$/.test(day)) return;
+      const response = await fetch(`data/${day}.json`);
+      if (!response.ok) throw new Error("Archive unavailable");
+      DATA = await response.json();
+      show();
+    }
+    catch { e.target.value = DATA.date; $("#list").replaceChildren(el("div", "empty", t("loadErr"))); }
   });
   $("#sort").addEventListener("click", e => {
     const k = e.target.dataset.k; if (!k) return;

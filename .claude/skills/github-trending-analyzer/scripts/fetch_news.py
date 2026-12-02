@@ -5,6 +5,8 @@ import xml.etree.ElementTree as ET
 from datetime import datetime, timedelta, timezone
 from email.utils import parsedate_to_datetime
 
+from validate import feed_link
+
 HOURS = int(sys.argv[2]) if len(sys.argv) > 2 else 48
 SOURCES = json.loads((pathlib.Path(__file__).parent.parent / "news_sources.json").read_text())
 
@@ -38,18 +40,28 @@ def items(xml):
 
 cutoff = datetime.now(timezone.utc) - timedelta(hours=HOURS)
 out = []
+partial = False
 for s in SOURCES:
     try:
         req = urllib.request.Request(s["url"], headers={"User-Agent": "Mozilla/5.0 (powvy news fetcher)"})
         raw = urllib.request.urlopen(req, timeout=30).read()
         got = list(items(gzip.decompress(raw) if raw[:2] == b"\x1f\x8b" else raw))  # some feeds gzip regardless of Accept-Encoding
     except Exception as e:
+        partial = True
         print(f"skip {s['name']}: {e}", file=sys.stderr); continue
     fresh = [i for i in got if (d := when(i["published"])) and d >= cutoff]
     for i in fresh:
         i.update(source=s["name"], tier=s["tier"], published=when(i["published"]).isoformat())
-    out += fresh
+    for item in fresh:
+        try:
+            feed_link(item, {s["name"]: s})
+        except ValueError:
+            partial = True
+        else:
+            out.append(item)
     print(f"{s['name']}: {len(fresh)}/{len(got)}", file=sys.stderr)
 out.sort(key=lambda i: i["published"], reverse=True)
 json.dump(out, open(sys.argv[1], "w"), ensure_ascii=False, indent=1)
 print(f"{len(out)} items from the last {HOURS}h -> {sys.argv[1]}")
+
+pathlib.Path(sys.argv[1]).with_suffix(".status.json").write_text(json.dumps({"partial": partial}))

@@ -1,5 +1,4 @@
-# Fetches GitHub Trending + READMEs and AI news feeds into trending/_raw/ for the daily Claude routine,
-# whose cloud sandbox can only reach this repo.
+# Fetches raw inputs for the isolated trending analysis stage.
 name: trending-fetch
 on:
   schedule:
@@ -11,7 +10,7 @@ jobs:
   fetch:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
       - name: Fetch
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
