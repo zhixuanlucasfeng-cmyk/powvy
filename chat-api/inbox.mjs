@@ -26,8 +26,15 @@ export async function inbox(req,env,{json,quota,hash,now,reply}){
   await env.DB.prepare('INSERT INTO messages(submission_id,name,contact,message,transcript,lang,created) VALUES (?,?,?,?,?,?,?) ON CONFLICT(submission_id) DO NOTHING').bind(data.id,data.name,data.contact,data.message,JSON.stringify(data.transcript),data.lang,now).run();
   return reply({ok:true,id:data.id},201);
  }
+ // Read both ceilings before comparing credentials: even a correct guess is blocked.
+ for(const [key,max] of [[`auth:${hour}:${hash}`,20],[`auth-fail:${day}`,100]]){
+  const row=await env.DB.prepare('SELECT n FROM limits WHERE key=?').bind(key).first();
+  if(row?.n>=max)fail(429,'rate_limited');
+ }
  if(!await authorized(req,env)){
-  await quota(env,`auth:${hour}:${hash}`,20,(hour+1)*3600000);fail(401,'unauthorized');
+  await quota(env,`auth:${hour}:${hash}`,20,(hour+1)*3600000);
+  await quota(env,`auth-fail:${day}`,100,(day+1)*86400000);
+  fail(401,'unauthorized');
  }
  if(url.pathname==='/messages'&&req.method==='GET'){
   const before=url.searchParams.get('before')||String(Number.MAX_SAFE_INTEGER);if(!/^\d{1,16}$/.test(before)||!Number.isSafeInteger(Number(before)))fail(400,'invalid_request');

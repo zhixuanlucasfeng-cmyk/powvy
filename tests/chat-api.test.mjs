@@ -22,3 +22,15 @@ test('submission validation, limits and unconfigured inbox fail safely',async()=
  assert.equal((await worker.fetch(messageRequest('/messages','POST',{...base,id:crypto.randomUUID()}),e.env)).status,429);
  assert.equal((await worker.fetch(messageRequest('/messages'),e.env)).status,503);
 });
+
+test('inbox checks per-IP ceiling before reading even the correct key',async()=>{
+ const e=environment();e.env.INBOX_KEY='test-only-secret';
+ for(let i=0;i<20;i++)assert.equal((await worker.fetch(messageRequest('/messages','GET',undefined,'wrong'),e.env)).status,401);
+ let reads=0;Object.defineProperty(e.env,'INBOX_KEY',{get(){reads++;return 'test-only-secret'}});
+ assert.equal((await worker.fetch(messageRequest('/messages','GET',undefined,'test-only-secret'),e.env)).status,429);assert.equal(reads,0);
+});
+test('global failure ceiling blocks correct credentials from a fresh IP',async()=>{
+ const e=environment();e.env.INBOX_KEY='test-only-secret';
+ for(let i=0;i<100;i++){const req=messageRequest('/messages','GET',undefined,'wrong');req.headers.set('CF-Connecting-IP','192.0.2.'+(10+Math.floor(i/20)));assert.equal((await worker.fetch(req,e.env)).status,401);}
+ const req=messageRequest('/messages','GET',undefined,'test-only-secret');req.headers.set('CF-Connecting-IP','192.0.2.200');assert.equal((await worker.fetch(req,e.env)).status,429);
+});

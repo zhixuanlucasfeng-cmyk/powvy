@@ -30,3 +30,7 @@ Open `/inbox.html` to sign in, read, or delete messages. The password lives only
 
 After schema changes: `npx wrangler d1 execute powvy-site-chat --remote --file chat-api/schema.sql --config chat-api/wrangler.jsonc`.
 Run `node tests/inbox-ui.mjs` with the local site on port 8778; API security checks are included in `npm run test:chat`.
+
+INBOX_KEY must be a random 32-byte value, not a reused password. Generate it with `openssl rand -base64 32`, then set it manually with `npx wrangler secret put INBOX_KEY --config chat-api/wrangler.jsonc` from the repository root. Never commit it. Failed logins are limited to 20 per IP per hour and 100 globally per UTC day; once either ceiling is reached, correct credentials are also blocked for that window. Successful logins do not increment these counters.
+
+收件箱密钥必须随机生成 32 字节，仅由站主手动设置。每 IP 每小时 20 次失败、全站每天 100 次失败后，即使密码正确也会在相应时间窗口内被拒绝。
