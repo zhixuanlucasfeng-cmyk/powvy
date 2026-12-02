@@ -38,9 +38,9 @@ export default {async scheduled(event,env){await env.DB.prepare('DELETE FROM mes
   return new Response(body,{headers:{...privateHeaders,'Content-Type':type+'; charset=utf-8'}});
  }
  const origin=req.headers.get('origin')||'';
- const inboxRead=url.pathname.startsWith('/messages')&&['GET','DELETE','OPTIONS'].includes(req.method);
- const allowed=(inboxRead?origin===url.origin:ORIGINS.has(origin))||(env.LOCAL_DEV==='true'&&/^http:\/\/(localhost|127\.0\.0\.1):\d+$/.test(origin));
- const headers={...privateHeaders,'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store','X-Content-Type-Options':'nosniff','Vary':'Origin',...(allowed?{'Access-Control-Allow-Origin':origin}:{})};
+ const inboxRead=url.pathname.startsWith('/messages')&&(['GET','DELETE'].includes(req.method)||(req.method==='OPTIONS'&&req.headers.get('Access-Control-Request-Method')!=='POST'));
+ const allowed=(inboxRead?(!origin||origin===url.origin):ORIGINS.has(origin))||(env.LOCAL_DEV==='true'&&/^http:\/\/(localhost|127\.0\.0\.1):\d+$/.test(origin));
+ const headers={...privateHeaders,'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store','X-Content-Type-Options':'nosniff','Vary':'Origin',...(allowed&&origin?{'Access-Control-Allow-Origin':origin}:{})};
  const reply=(body,status=200)=>new Response(JSON.stringify(body),{status,headers});
  if(new URL(req.url).pathname==='/health'&&req.method==='GET')return reply({ok:true});
  if(!allowed)return reply({error:'origin_denied'},403);

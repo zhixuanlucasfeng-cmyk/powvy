@@ -10,7 +10,7 @@ When a visitor consents and submits the message form, D1 stores their optional n
 
 访客勾选同意并提交后，D1 保存选填称呼、联系方式、留言、语言、提交编号及时间，以及自愿附上的对话（最多 20 条、8,000 字）。仅经密钥验证的站主收件箱可读取。保留 180 天，每日 UTC 03:00 清理，实际删除可能多等待一天。站主可单条或批量删除；访客可通过同一表单注明原留言并请求删除。提交删除请求不代表已自动删除。
 
-Raw IPs are not stored in D1. Daily salted hashes of IPv4 addresses or IPv6 /64 prefixes are used for limits, with expired counters removed by the same cron. Turnstile receives the client IP and challenge token for verification. No message content is logged by this code; Worker observability is disabled. Do not send passwords or sensitive personal information.
+Raw IPs are not stored in D1. Daily hashes of IPv4 addresses or IPv6 /64 prefixes are used for limits, with expired counters removed by the same cron. Turnstile receives the client IP and challenge token for verification. No message content is logged by this code; Worker observability is disabled. Do not send passwords or sensitive personal information.
 
 D1 不保存原始 IP，只保存用于限流、按天变化的 IP 哈希（IPv6 归并到 /64）。过期限流记录由同一 cron 清理。Turnstile 接收 IP 与验证令牌。代码不记录留言正文日志，Worker 可观测日志已关闭，请勿提交密码或敏感资料。
 

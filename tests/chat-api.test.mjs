@@ -97,3 +97,19 @@ test('inbox assets are isolated, uncached, unframeable and use only local script
  }
  const req=messageRequest('/messages','GET',undefined,'test');req.headers.set('Origin','https://powvy.org');assert.equal((await worker.fetch(req,e.env)).status,403);
 });
+
+test('same-origin inbox GET works without an Origin header',async()=>{
+ const e=environment();e.env.INBOX_KEY='test';const req=messageRequest('/messages','GET',undefined,'test');req.headers.delete('Origin');assert.equal((await worker.fetch(req,e.env)).status,200);
+});
+test('cleanup runs only in scheduled handler',async()=>{
+ const e=environment(),queries=[];const prepare=e.env.DB.prepare;e.env.DB.prepare=sql=>{queries.push(sql);return prepare(sql);};
+ await worker.fetch(request(),e.env);assert.ok(!queries.some(s=>s.startsWith('DELETE')));
+ await worker.scheduled({},e.env);assert.equal(queries.filter(s=>s.startsWith('DELETE')).length,2);
+});
+
+test('public message preflight is allowed while inbox reads remain isolated',async()=>{
+ const e=environment();for(const method of ['POST','GET','DELETE']){
+  const req=new Request('https://chat.example/messages',{method:'OPTIONS',headers:{Origin:'https://powvy.org','Access-Control-Request-Method':method,'Access-Control-Request-Headers':'content-type'}});
+  assert.equal((await worker.fetch(req,e.env)).status,method==='POST'?204:403);
+ }
+});

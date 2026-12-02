@@ -24,4 +24,4 @@ export async function turnstile(req,env,token,action,fetcher=fetch){
  try{const response=await fetcher('https://challenges.cloudflare.com/turnstile/v0/siteverify',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({secret:env.TURNSTILE_SECRET,response:token,remoteip:req.headers.get('CF-Connecting-IP')}),signal:AbortSignal.timeout(10000)});if(!response.ok)fail(503,'unavailable');result=await response.json();}catch{fail(503,'unavailable');}
  if(result.success!==true||!['powvy.org','www.powvy.org'].includes(result.hostname)||result.action!==action)fail(403,'verification_required');
 }
-export function conversationId(data){if(typeof data.conversationId!=='string'||!/^[0-9a-f-]{36}$/i.test(data.conversationId))fail(400,'invalid_request');return data.conversationId;}
+export function conversationId(data){if(typeof data?.conversationId!=='string'||!/^[0-9a-f-]{36}$/i.test(data.conversationId))fail(400,'invalid_request');return data.conversationId;}

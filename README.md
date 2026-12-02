@@ -76,9 +76,9 @@ The Contact section and floating chat button open a bilingual AI assistant using
 
 ### 访客留言 / Visitor messages
 
-聊天窗口的「给 Lucas 留言」可保存联系方式和留言，访客可选择附上对话；需主动同意提交。普通聊天不自动保存。管理员在 `/inbox.html` 输入私人密码查看和删除，密码不在仓库中。留言保留约 180 天，不自动发送回复。
+聊天窗口的「给 Lucas 留言」可保存联系方式和留言，访客可选择附上对话；需主动同意提交。普通聊天不自动保存。管理员在 `https://powvy-site-chat.zhixuanlucasfeng.workers.dev/inbox` 输入私人密码查看和删除，密码不在仓库中。留言保留约 180 天，不自动发送回复。
 
-Use **Leave Lucas a message** in the chat to submit contact details and a message, with an optional conversation attachment and explicit consent. Regular chats are not saved. The password-protected `/inbox.html` lets the owner read and delete submissions. Messages are retained for about 180 days; no automatic replies are sent.
+Use **Leave Lucas a message** in the chat to submit contact details and a message, with an optional conversation attachment and explicit consent. Regular chats are not saved. The password-protected `https://powvy-site-chat.zhixuanlucasfeng.workers.dev/inbox` lets the owner read and delete submissions. Messages are retained for about 180 days; no automatic replies are sent.
 
 ## 搜索与分享 / Search and sharing
 
