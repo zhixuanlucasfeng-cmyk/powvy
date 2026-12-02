@@ -18,7 +18,7 @@ test('translate only exact same-origin requests, never null or foreign origins',
 });
 test('navigation errors stay errors with usable guidance; API and challenges unchanged',async()=>{
  const nav=new Request('https://solar-agent.powvy.org/chat',{headers:{Accept:'text/html'}});
- const busy=await proxy(nav,'rest-solar-agent-cm.onrender.com',async()=>new Response('Too Many Requests',{status:429}));assert.equal(busy.status,429);assert.match(await busy.text(),/Original service/);
+ const busy=await proxy(nav,'rest-solar-agent-cm.onrender.com',async()=>new Response('Too Many Requests',{status:429}));assert.equal(busy.status,429);assert.match(await busy.text(),/Back to Powvy/);
  const challenge=await proxy(nav,'rest-solar-agent-cm.onrender.com',async()=>new Response('challenge',{status:429,headers:{'cf-mitigated':'challenge'}}));assert.equal(await challenge.text(),'challenge');
  const api=await proxy(new Request('https://solar-agent.powvy.org/api/chat',{method:'POST'}),'rest-solar-agent-cm.onrender.com',async()=>new Response('busy',{status:429}));assert.equal(await api.text(),'busy');
 });
@@ -27,7 +27,7 @@ test('Solar serves assets and the stateful backend directly without Render',asyn
  const {default:worker}=await import('../project-gateway/worker.mjs');
  t.mock.method(globalThis,'fetch',async()=>new Response('legacy upstream'));
  const upgrade={status:101};let backendCalls=0;
- const env={
+ const env={GATEWAY_SECRET:'test-secret',
   ASSETS:{fetch:async()=>new Response('image')},
   SOLAR:{getByName(name){
    assert.equal(name,'rest-solar-staging');
@@ -42,4 +42,15 @@ test('Solar serves assets and the stateful backend directly without Render',asyn
  assert.equal(backendCalls,0);
  assert.equal(await worker.fetch(new Request('https://solar-agent.powvy.org/ws/1'),env),upgrade);
  assert.equal(backendCalls,1);
+});
+
+test('gateway replaces spoofed markers, preserves app auth and fills only absent headers',async()=>{
+ const req=new Request('https://jc.powvy.org/',{headers:{'X-Powvy-Gateway':'attacker',Cookie:'session=test',Authorization:'Bearer app-token'}});
+ const r=await proxy(req,'example.invalid',async(_,init)=>{assert.equal(init.headers.get('X-Powvy-Gateway'),'trusted-test-secret');assert.equal(init.headers.get('Cookie'),'session=test');assert.equal(init.headers.get('Authorization'),'Bearer app-token');return new Response('ok',{headers:{'X-Frame-Options':'DENY','Referrer-Policy':'no-referrer'}});},45000,'trusted-test-secret');
+ assert.equal(r.headers.get('X-Frame-Options'),'DENY');assert.equal(r.headers.get('Referrer-Policy'),'no-referrer');assert.equal(r.headers.get('X-Content-Type-Options'),'nosniff');assert.match(r.headers.get('Strict-Transport-Security'),/31536000/);
+ const failed=await proxy(new Request('https://jc.powvy.org/',{headers:{Accept:'text/html'}}),'example.invalid',async()=>new Response('bad',{status:503}));assert.ok(!(await failed.text()).includes('example.invalid'));assert.equal(failed.headers.get('X-Frame-Options'),'SAMEORIGIN');
+});
+test('missing gateway secret refuses traffic without contacting the upstream',async t=>{
+ const {default:worker}=await import('../project-gateway/worker.mjs');let called=false;t.mock.method(globalThis,'fetch',async()=>{called=true;return new Response('bad');});
+ assert.equal((await worker.fetch(new Request('https://jc.powvy.org/'),{UPSTREAM_HOST:'example.invalid'})).status,503);assert.equal(called,false);
 });
