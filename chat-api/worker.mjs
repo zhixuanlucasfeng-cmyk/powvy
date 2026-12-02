@@ -1,3 +1,4 @@
+import {HTML,CSS,JS} from './inbox-page.mjs';
 import {sign,verify,normalizeIP,turnstile,conversationId,sessionValid,issueSession} from './security.mjs';
 import {inbox} from './inbox.mjs';
 import facts from './public-facts.json' with {type:'json'};
@@ -30,9 +31,16 @@ async function quota(env,key,max,expires,units=1){
  if(!row)error(429,'rate_limited');
 }
 export default {async scheduled(event,env){await env.DB.prepare('DELETE FROM messages WHERE created<?').bind(Date.now()-180*86400000).run();await env.DB.prepare('DELETE FROM limits WHERE expires<?').bind(Date.now()).run();},async fetch(req,env){
+ const url=new URL(req.url);
+ const privateHeaders={'Content-Security-Policy':"default-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'",'X-Frame-Options':'DENY','Strict-Transport-Security':'max-age=31536000','Cache-Control':'no-store','X-Content-Type-Options':'nosniff','Referrer-Policy':'no-referrer','X-Robots-Tag':'noindex, nofollow'};
+ if(req.method==='GET'&&['/inbox','/inbox.js','/inbox.css','/robots.txt'].includes(url.pathname)){
+  const [body,type]=url.pathname==='/inbox'?[HTML,'text/html']:url.pathname==='/inbox.js'?[JS,'text/javascript']:url.pathname==='/inbox.css'?[CSS,'text/css']:['User-agent: *\nDisallow: /inbox\nDisallow: /messages\n','text/plain'];
+  return new Response(body,{headers:{...privateHeaders,'Content-Type':type+'; charset=utf-8'}});
+ }
  const origin=req.headers.get('origin')||'';
- const allowed=ORIGINS.has(origin)||(env.LOCAL_DEV==='true'&&/^http:\/\/(localhost|127\.0\.0\.1):\d+$/.test(origin));
- const headers={'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store','X-Content-Type-Options':'nosniff','Vary':'Origin',...(allowed?{'Access-Control-Allow-Origin':origin}:{})};
+ const inboxRead=url.pathname.startsWith('/messages')&&['GET','DELETE','OPTIONS'].includes(req.method);
+ const allowed=(inboxRead?origin===url.origin:ORIGINS.has(origin))||(env.LOCAL_DEV==='true'&&/^http:\/\/(localhost|127\.0\.0\.1):\d+$/.test(origin));
+ const headers={...privateHeaders,'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store','X-Content-Type-Options':'nosniff','Vary':'Origin',...(allowed?{'Access-Control-Allow-Origin':origin}:{})};
  const reply=(body,status=200)=>new Response(JSON.stringify(body),{status,headers});
  if(new URL(req.url).pathname==='/health'&&req.method==='GET')return reply({ok:true});
  if(!allowed)return reply({error:'origin_denied'},403);

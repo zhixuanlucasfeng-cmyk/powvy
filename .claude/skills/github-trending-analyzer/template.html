@@ -305,6 +305,7 @@ const CATS = {
 };
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const safeHref = value => { try { const u = new URL(value); return ['https:', 'http:'].includes(u.protocol) ? esc(u.href) : '#'; } catch { return '#'; } };
 const fmt = n => n >= 1000 ? (n / 1000).toFixed(n >= 100000 ? 0 : 1) + "k" : String(n);
 let lang = "zh";
 try { lang = localStorage.getItem("powvy-lang") || (navigator.language.startsWith("zh") ? "zh" : "en"); } catch {}
@@ -380,7 +381,7 @@ function card(p, rank) {
   return `<article class="card ${picked.has(p.name) ? "picked" : ""}">
     <div class="rankbox ${rank <= 3 ? "top" : ""}"><small>No.</small><b>${rank}</b></div>
     <div class="main">
-      <div class="title"><a href="${esc(p.url)}" target="_blank" rel="noopener"><span class="owner">${esc(owner)}/</span>${esc(repo)}</a></div>
+      <div class="title"><a href="${safeHref(p.url)}" target="_blank" rel="noopener"><span class="owner">${esc(owner)}/</span>${esc(repo)}</a></div>
       <p class="desc">${esc(p.description)}</p>
       <div class="tags"><span class="tag red">+${fmt(p.stars_today)} ${t("today")}</span><span class="tag">★ ${fmt(p.stars)}</span>${p.language ? `<span class="tag">${esc(p.language)}</span>` : ""}${cats}<span class="tag">${esc(f(p, "type"))}</span>${boards}${p.license ? `<span class="tag">${esc(p.license)}</span>` : ""}</div>
       <dl class="facts">
@@ -404,11 +405,11 @@ function ncard(e, rank) {
   return `<article class="card">
     <div class="rankbox ${rank <= 3 ? "top" : ""}"><small>No.</small><b>${rank}</b></div>
     <div class="main">
-      <div class="title"><a href="${esc(e.sources[0].url)}" target="_blank" rel="noopener">${esc(x("title"))}</a></div>
+      <div class="title"><a href="${safeHref(e.sources[0].url)}" target="_blank" rel="noopener">${esc(x("title"))}</a></div>
       <div class="tags" style="margin-top:8px"><span class="tag red">${e.heat} ${t("heat")}</span><span class="tag ink">${esc((NTYPES[e.type] || [e.type, e.type])[L])}</span>${official}</div>
       <p class="desc" style="color:var(--ink)">${esc(x("summary"))}</p>
       <p class="why"><b>${t("why")}</b>${esc(x("why"))}</p>
-      <p class="srcs">${t("srcs")}: ${e.sources.map(s => `<a href="${esc(s.url)}" target="_blank" rel="noopener" title="${esc(s.title)}">${esc(s.source)}</a>`).join(" · ")}</p>
+      <p class="srcs">${t("srcs")}: ${e.sources.map(s => `<a href="${safeHref(s.url)}" target="_blank" rel="noopener" title="${esc(s.title)}">${esc(s.source)}</a>`).join(" · ")}</p>
     </div>
     <div class="side">
       <div class="score"><div class="big"><b>${e.score}</b></div><div><small>${t("nmeta")}</small><span class="pushed">${esc(e.published.slice(0, 10))}</span></div></div>
@@ -487,7 +488,7 @@ function applyLang() {
   $("#chart").textContent = t(news ? "chartN" : "chart");
   $("#q").placeholder = t(news ? "nsearch" : "search");
   $("#brief").innerHTML = [...ns].sort((a, b) => b.score - a.score).slice(0, 5)
-    .map(e => `<li><a href="${esc(e.sources[0].url)}" target="_blank" rel="noopener">${esc(e.title[lang] || e.title.zh)}</a><b>${e.score}</b></li>`).join("") || `<li>${t("noNews")}</li>`;
+    .map(e => `<li><a href="${safeHref(e.sources[0].url)}" target="_blank" rel="noopener">${esc(e.title[lang] || e.title.zh)}</a><b>${e.score}</b></li>`).join("") || `<li>${t("noNews")}</li>`;
   $("#credit").innerHTML = `${t("credit")}<a href="https://github.com/KKKKhazix/AIHOT" target="_blank" rel="noopener">AIHOT</a> (MIT).`;
   $("#lede").textContent = news ? T[lang].ledeN(d.news_scanned || 0, ns.length) : T[lang].lede(d.total_fetched, n, d.min_today || 100);
   const count = k => d.projects.filter(p => (p.cats || []).includes(k)).length;
@@ -503,7 +504,7 @@ function applyLang() {
   $("#rule").textContent = news ? t("ruleN") : T[lang].rule(d.weights);
   $("#excl-sum").textContent = T[lang].excl(d.excluded.length);
   $("#how").innerHTML = how(d);
-  $("#excl").innerHTML = d.excluded.map(e => `<div><a href="${esc(e.url)}" target="_blank" rel="noopener">${esc(e.name)}</a> <span>${esc(e.reason[lang] || e.reason.zh)}</span></div>`).join("");
+  $("#excl").innerHTML = d.excluded.map(e => `<div><a href="${safeHref(e.url)}" target="_blank" rel="noopener">${esc(e.name)}</a> <span>${esc(e.reason[lang] || e.reason.zh)}</span></div>`).join("");
   render();
 }
 

@@ -5,7 +5,7 @@ test('origin, input and system-role boundaries before AI',async()=>{const e=envi
 test('per-IP limit and global AI budget are atomic and bounded',async()=>{const e=environment();for(let i=0;i<3;i++)assert.equal((await worker.fetch(request(),e.env)).status,200);assert.equal((await worker.fetch(request(),e.env)).status,429);const x=environment();const responses=await Promise.all(Array.from({length:65},(_,i)=>worker.fetch(request(undefined,{'CF-Connecting-IP':'192.0.2.'+(i+1)}),x.env)));assert.equal(x.calls(),60);assert.equal(responses.filter(r=>r.status===429).length,35);});
 test('provider errors do not expose internal details',async()=>{const e=environment();e.env.AI.run=async()=>{throw Error('secret diagnostic')};const r=await worker.fetch(request(),e.env);assert.equal(r.status,503);assert.deepEqual(await r.json(),{error:'unavailable'});});
 
-const messageRequest=(path,method='GET',data,token)=>new Request('https://chat.example'+path,{method,headers:{Origin:'https://powvy.org','Content-Type':'application/json','CF-Connecting-IP':'192.0.2.3',...(token?{Authorization:'Bearer '+token}:{})},...(data?{body:JSON.stringify(data)}:{})});
+const messageRequest=(path,method='GET',data,token)=>new Request('https://chat.example'+path,{method,headers:{Origin:method==='POST'?'https://powvy.org':'https://chat.example','Content-Type':'application/json','CF-Connecting-IP':'192.0.2.3',...(token?{Authorization:'Bearer '+token}:{})},...(data?{body:JSON.stringify(data)}:{})});
 test('private inbox requires consent and authentication; supports retry, listing and deletion',async()=>{const e=environment();e.env.INBOX_KEY='test-only-secret';const payload={id:crypto.randomUUID(),contact:'test@example.invalid',message:'Hello <script>bad</script>',consent:true,transcript:[{role:'user',content:'Power?'}]};
  assert.equal((await worker.fetch(messageRequest('/messages','POST',{...payload,consent:false}),e.env)).status,400);
  for(let i=0;i<2;i++)assert.equal((await worker.fetch(messageRequest('/messages','POST',payload),e.env)).status,201);
@@ -88,4 +88,12 @@ test('unsafe output becomes a fixed refusal; unknown guard output fails closed',
   const r=await worker.fetch(request(),e.env);assert.equal(r.status,verdict.startsWith('unsafe')?200:503);
   const data=await r.json();assert.notEqual(data.reply,'Unsafe test reply');if(r.status===200){assert.match(data.reply,/Sorry/);assert.match(data.signature,/^[a-f0-9]{64}$/);}
  }
+});
+
+test('inbox assets are isolated, uncached, unframeable and use only local scripts',async()=>{
+ const e=environment();for(const path of ['/inbox','/inbox.js','/inbox.css']){
+ const r=await worker.fetch(new Request('https://chat.example'+path),e.env);assert.equal(r.status,200);assert.match(r.headers.get('Content-Security-Policy'),/default-src 'self'; frame-ancestors 'none'/);assert.equal(r.headers.get('X-Frame-Options'),'DENY');assert.equal(r.headers.get('Cache-Control'),'no-store');assert.match(r.headers.get('Strict-Transport-Security'),/31536000/);
+ const body=await r.text();if(path==='/inbox.js'){assert.ok(!body.includes('innerHTML'));assert.ok(body.includes('textContent'));assert.ok(body.includes("const api='/messages'"));}
+ }
+ const req=messageRequest('/messages','GET',undefined,'test');req.headers.set('Origin','https://powvy.org');assert.equal((await worker.fetch(req,e.env)).status,403);
 });

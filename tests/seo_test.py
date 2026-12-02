@@ -59,7 +59,8 @@ class SEO(unittest.TestCase):
    self.assertIn('projects/power/',text);self.assertIn('articles/',text)
  def test_robots_and_private_pages(self):
   self.assertIn('Sitemap: https://powvy.org/sitemap.xml',(ROOT/'robots.txt').read_text())
-  for name in ['inbox.html','connection.html']:
+  self.assertFalse((ROOT/'inbox.html').exists())
+  for name in ['connection.html']:
    self.assertIn('noindex',Head((ROOT/name).read_text()).meta['robots'])
   self.assertEqual(Head((ROOT/'index.html').read_text()).meta['google-site-verification'],'1JMtVifQAb0XnGrBBIRrITAheRsJ78Os9gnW_eOlF04')
 if __name__=='__main__':unittest.main()
