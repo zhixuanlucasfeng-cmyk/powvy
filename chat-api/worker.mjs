@@ -1,4 +1,4 @@
-import {normalizeIP,turnstile,conversationId,sessionValid,issueSession} from './security.mjs';
+import {sign,verify,normalizeIP,turnstile,conversationId,sessionValid,issueSession} from './security.mjs';
 import {inbox} from './inbox.mjs';
 import facts from './public-facts.json' with {type:'json'};
 const MODEL='@cf/meta/llama-3.1-8b-instruct-fp8-fast';
@@ -13,11 +13,12 @@ export async function readJson(req,maxBytes=16000){
  let data;try{data=JSON.parse(new TextDecoder().decode(bytes));}catch{error(400,'invalid_request');}
  return data;
 }
-export async function readInput(data){
+export async function readInput(data,env){
  const messages=data?.messages;
  if(!Array.isArray(messages)||!messages.length||messages.length>8)error(400,'invalid_request');
  let chars=0;for(const [index,m] of messages.entries()){
   if(!m||!['user','assistant'].includes(m.role)||typeof m.content!=='string'||!m.content.trim()||m.content.length>1200)error(400,'invalid_request');
+  if(m.role==='assistant'&&!await verify(env,'reply',[data.conversationId,m.content],m.signature))error(400,'unverified_assistant');
   if(index&&m.role===messages[index-1].role)error(400,'invalid_request');chars+=m.content.length;
  }
  if(messages.at(-1).role!=='user'||chars>5000)error(400,'too_long');
@@ -45,7 +46,7 @@ export default {async scheduled(event,env){await env.DB.prepare('DELETE FROM mes
   const digest=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(`${day}:${normalizeIP(ip||'local')}`));
   const hash=Array.from(new Uint8Array(digest),b=>b.toString(16).padStart(2,'0')).join('');
   if(path.startsWith('/messages'))return await inbox(req,env,{json:r=>readJson(r,64000),quota,hash,now,reply});
-  const data=await readJson(req),cid=conversationId(data),messages=await readInput(data);
+  const data=await readJson(req),cid=conversationId(data),messages=await readInput(data,env);
   if(!await sessionValid(env,data.session,cid,hash,now))await turnstile(req,env,data.turnstileToken,'chat');
   const session=await issueSession(env,cid,hash,now);
   await quota(env,`ip:${day}:${hash}`,6,(day+1)*86400000);
@@ -53,6 +54,7 @@ export default {async scheduled(event,env){await env.DB.prepare('DELETE FROM mes
   await quota(env,`day:${day}`,60,(day+1)*86400000);
   const result=await env.AI.run(MODEL,{messages:[{role:'system',content:SYSTEM},...messages],max_tokens:384,temperature:0.25});
   if(typeof result?.response!=='string'||!result.response.trim())error(503,'unavailable');
-  return reply({reply:result.response.trim().slice(0,1200),session,conversationId:cid});
+  const content=result.response.trim().slice(0,1200);
+  return reply({reply:content,signature:await sign(env,'reply',[cid,content]),session,conversationId:cid});
  }catch(e){return reply({error:e.status?e.message:'unavailable'},e.status||503);}
 }};
