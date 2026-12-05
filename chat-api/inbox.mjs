@@ -7,7 +7,7 @@ export async function validateMessage(data,env){
  const field=(key,max,required=false)=>{const value=data[key]??'';if(typeof value!=='string'||value.length>max||(required&&!value.trim()))fail(400,'invalid_request');return value.trim();};
  const name=field('name',80),contact=field('contact',200,true),message=field('message',3000,true);
  const transcript=data.transcript??[];if(!Array.isArray(transcript)||transcript.length>20)fail(400,'invalid_request');let chars=0;
- const clean=await Promise.all(transcript.map(async m=>{if(!m||!['user','assistant'].includes(m.role)||typeof m.content!=='string'||m.content.length>1200)fail(400,'invalid_request');chars+=m.content.length;if(m.role==='assistant'){const verified=typeof data.conversationId==='string'&&await verify(env,'reply',[data.conversationId,m.content],m.signature);return {role:m.role,content:m.content,...(verified?{verified:true}:{unverified:true})};}return {role:m.role,content:m.content};}));
+ const clean=await Promise.all(transcript.map(async (m,index)=>{if(!m||!['user','assistant'].includes(m.role)||typeof m.content!=='string'||m.content.length>1200)fail(400,'invalid_request');chars+=m.content.length;if(m.role==='assistant'){const verified=typeof data.conversationId==='string'&&transcript[index-1]?.role==='user'&&await verify(env,'reply-v2',[data.conversationId,transcript[index-1].content,m.content],m.signature);return {role:m.role,content:m.content,...(verified?{verified:true}:{unverified:true})};}return {role:m.role,content:m.content};}));
  if(chars>8000)fail(413,'too_long');return {id:data.id,name,contact,message,transcript:clean,lang:data.lang==='zh'?'zh':'en'};
 }
 async function authorized(req,env){

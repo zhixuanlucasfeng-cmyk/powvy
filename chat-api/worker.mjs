@@ -20,7 +20,7 @@ export async function readInput(data,env){
  if(!Array.isArray(messages)||!messages.length||messages.length>8)error(400,'invalid_request');
  let chars=0;for(const [index,m] of messages.entries()){
   if(!m||!['user','assistant'].includes(m.role)||typeof m.content!=='string'||!m.content.trim()||m.content.length>1200)error(400,'invalid_request');
-  if(m.role==='assistant'&&!await verify(env,'reply',[data.conversationId,m.content],m.signature))error(400,'unverified_assistant');
+  if(m.role==='assistant'&&(messages[index-1]?.role!=='user'||!await verify(env,'reply-v2',[data.conversationId,messages[index-1].content,m.content],m.signature)))error(400,'unverified_assistant');
   if(index&&m.role===messages[index-1].role)error(400,'invalid_request');chars+=m.content.length;
  }
  if(messages.at(-1).role!=='user'||chars>5000)error(400,'too_long');
@@ -71,6 +71,6 @@ export default {async scheduled(event,env){await env.DB.prepare('DELETE FROM mes
    if(!/^unsafe(?:\s|$)/.test(verdict||''))error(503,'unavailable');
    content=/[\u3400-\u9fff]/.test(messages.at(-1).content)?'抱歉，我无法提供这类内容。可以聊聊 Powvy 的公开项目，或给 Lucas 留言。':"Sorry, I can’t help with that content. I can discuss Powvy’s public projects or help you leave Lucas a message.";
   }
-  return reply({reply:content,signature:await sign(env,'reply',[cid,content]),session,conversationId:cid});
+  return reply({reply:content,signature:await sign(env,'reply-v2',[cid,messages.at(-1).content,content]),session,conversationId:cid});
  }catch(e){return reply({error:e.status?e.message:'unavailable'},e.status||503);}
 }};
