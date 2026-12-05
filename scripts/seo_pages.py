@@ -45,7 +45,7 @@ def build_pages(root, zh_home, en_home, data):
                     cover=re.sub(r'<use href="#dog"[^>]*/>', '',cover)
                 if english and key=='restsolar':cover=cover.replace('转人工客服 →','Talk to an agent →')
                 if kind=='articles':
-                    body=item['body'];stamp=f'<time datetime="{escape(item["date"])}">{escape(item["date"])}</time> · Lucas Feng'
+                    body=item['body'];stamp=f'<time datetime="{escape(item["date"])}">{escape(item["date"])}</time> · Powvy'
                 else:
                     links=item.get('links') or [{'name':item['name'],'url':item['url']}]
                     for link in links:assert not re.match(r'(?!https?:)[a-zA-Z]+:',link['url']),link['url']
@@ -79,7 +79,7 @@ def build_pages(root, zh_home, en_home, data):
 <article><div class="cover">{cover}</div><p class="eyebrow">{escape(item['tag'])} / {stamp}</p><h1>{escape(heading)}</h1><div class="prose">{body}</div></article>
 <p id="share-status" role="status"></p>
 <section class="related"><h2>{'Explore more' if english else '继续阅读'}</h2><ul>{''.join('<li><a href="'+page_path(kind,p['id'],language)+'">'+escape(({**p,**(data['EN'][source_key].get(p['id'],{}) if english else {})}).get('title',data['EN'][source_key].get(p['id'],{}).get('name',p.get('name','')) if english else p.get('name','')))+'</a></li>' for p in data[source_key] if p['id']!=key)}</ul></section>
-</main><footer>Powvy · Lucas Feng / <a href="{'en/' if english else './'}">{'Home' if english else '首页'}</a></footer></body></html>'''
+</main><footer>Powvy / <a href="{'en/' if english else './'}">{'Home' if english else '首页'}</a></footer></body></html>'''
                 target=root/path/'index.html';target.parent.mkdir(parents=True,exist_ok=True);target.write_text('\n'.join(line.rstrip() for line in html.split('\n')))
                 add_url(path,alts)
                 cards.append(f'<a class="card reveal in" href="{path}" data-{"product" if kind=="projects" else "post"}="{key}"><div class="cover">{cover}</div><div class="body"><span class="tag red">{escape(item["tag"])}</span><h3 class="title">{escape(heading)}</h3><p>{escape(desc)}</p></div></a>')

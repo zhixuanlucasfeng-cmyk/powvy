@@ -453,14 +453,14 @@ function how(d) {
         ["砍掉噪音", `今日新增不足 <b>${d.min_today || 50}</b> 星的不看；一年没提交、已归档的砍掉；合集、教程、翻译、刷星项目砍掉。剩下的按今日新增最多保留 <b>50</b> 个。`, "抓取脚本 →"],
         ["读完 README 再打分", "每个项目读 README 前 ~150 行，四项各打 1–10 分，只用 README 里写的事实，不编。", "技能说明 →"],
         ["AI 新闻去重排序", `拉取 18 个信源最近 <b>48 小时</b>的资讯，同一件事合并成一个事件，按事件类型加权打 0–100 分，只留 ≥ <b>60</b> 分的，最多 <b>20</b> 个。`, "信源列表 →"]],
-    v: { fetch: "抓热榜、README、新闻", ana: "Claude 筛选、打分、发布", scan: "扫描", cand: "≥ 50 星", kept: "入选", dims: ["受欢迎", "活跃度", "易用性", "传播性"], ev: "一个事件", src: "家来源", tz: "迪拜时间" }
+    v: { fetch: "抓热榜、README、新闻", ana: "Claude 筛选、打分、发布", scan: "扫描", cand: "≥ 50 星", kept: "入选", dims: ["受欢迎", "活跃度", "易用性", "传播性"], ev: "一个事件", src: "家来源", tz: "UTC+4" }
   } : {
     tag: "AI reads GitHub Trending and the AI news for me, every day.", sub: "My AI skill builds this whole page by itself, and it runs in both Claude Code and Codex: fetch, filter, read READMEs, score, write notes in two languages, publish. I don't touch a line.", go: "Get the skill →",
     r: [["Runs itself daily", "Data is fetched after midnight and Claude analyses and publishes at 9 am. GitHub often runs scheduled jobs hours late, so there's a wide gap between the two.", "Schedule config →"],
         ["Cuts the noise", `Anything under <b>${d.min_today || 50}</b> stars today is skipped. Repos with no push in a year, archived repos, collections, tutorials, translations and star-farmed shells are cut. At most <b>50</b> stay, ranked by stars today.`, "Fetch script →"],
         ["Reads the README, then scores", "Claude reads ~150 lines of each README and scores four axes 1–10, using only facts the README states.", "Skill spec →"],
         ["AI news, deduped and ranked", `The last <b>48 hours</b> from 18 sources. Coverage of the same story is merged into one event and scored 0–100 by story type. Only events at <b>60</b> or above stay, at most <b>20</b>.`, "Source list →"]],
-    v: { fetch: "Fetch boards, READMEs, news", ana: "Claude filters, scores, publishes", scan: "scanned", cand: "≥ 50 stars", kept: "picked", dims: ["Popular", "Active", "Easy", "Viral"], ev: "one event", src: "sources", tz: "Dubai time" }
+    v: { fetch: "Fetch boards, READMEs, news", ana: "Claude filters, scores, publishes", scan: "scanned", cand: "≥ 50 stars", kept: "picked", dims: ["Popular", "Active", "Easy", "Viral"], ev: "one event", src: "sources", tz: "UTC+4" }
   };
   const links = [REPO + ".github/workflows/trending-fetch.yml", SK + "scripts/fetch_trending.py", SK + "SKILL.md", SK + "news_sources.json"];
   const colors = ["#d7261e", "#0d0d0d", "#f07a22", "#4a4a4a"], keys = ["popularity", "maintenance", "usability", "virality"];

@@ -3,11 +3,11 @@
 function updatePowvySEO(language, detail) {
   const en = language === 'en';
   const defaults = en ? {
-    title: 'Powvy · Products, Open Source & Writing by Lucas Feng',
-    description: 'Explore AI tools, open-source projects, badminton and study products by Lucas Feng (Powvy), with project introductions and notes on building them.'
+    title: 'Powvy · Products, Open Source & Writing by Powvy',
+    description: 'Explore AI tools, open-source projects, badminton and study products by Powvy, with project introductions and notes on building them.'
   } : {
-    title: 'Powvy · Lucas Feng 的产品、开源项目与文章',
-    description: 'Lucas Feng（Powvy）的个人网站：探索 AI 工具、开源项目、羽毛球与学习产品，阅读项目介绍和制作笔记。'
+    title: 'Powvy 的产品、开源项目与文章',
+    description: 'Powvy的个人网站：探索 AI 工具、开源项目、羽毛球与学习产品，阅读项目介绍和制作笔记。'
   };
   const {title, description} = detail || defaults;
   document.title = title;
