@@ -47,7 +47,7 @@ def publish(repo, raw_dir, analysis, day):
     staged = {os.fsdecode(path) for path in git(repo, "diff", "--cached", "--no-renames", "--name-only", "-z").split(b"\0") if path}
     require(staged == set(paths) and changed(repo) == set(paths)
             and not git(repo, "diff", "--no-renames", "--name-only", "-z"), "Unexpected staged or unstaged changes")
-    git(repo, "-c", "user.name=zhixuanlucasfeng-cmyk", "-c", "user.email=zhixuanlucasfeng@gmail.com",
+    git(repo, "-c", "user.name=Powvy Trending", "-c", "user.email=trending@powvy.org",
         "commit", "--only", "-m", f"trending: {day}", "--", *paths)
     require(git(repo, "rev-parse", "HEAD^").strip() == local and changed(repo) == set(), "Unexpected local commit state")
     commit = git(repo, "rev-parse", "HEAD").strip().decode()

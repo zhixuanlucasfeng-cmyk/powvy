@@ -17,7 +17,7 @@ def candidates(text):
 def in_scope(p):
     f=p.relative_to(ROOT).as_posix()
     return (p.is_file() and not p.is_symlink() and
-      (f in ('scripts/seo_pages.py','scripts/build-seo.py','.claude/skills/github-trending-analyzer/template.html') or
+      (f in ('scripts/seo_pages.py','scripts/build-seo.py','.claude/skills/github-trending-analyzer/scripts/publish.py','.claude/skills/github-trending-analyzer/template.html') or
        (not any(x.startswith('.') for x in p.relative_to(ROOT).parts) and
         p.relative_to(ROOT).parts[0] not in {'node_modules','tests','scripts','docs','tools','graphify-out'} and
         not f.startswith('trending/_raw/') and p.suffix in {'.html','.js','.mjs','.json','.xml','.txt'})))
