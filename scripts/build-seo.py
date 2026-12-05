@@ -42,7 +42,7 @@ parser = TranslatedContent(source); parser.feed(source)
 assert not parser.targets
 text = source
 for start,end,replacement in sorted(parser.edits,reverse=True):text=text[:start]+replacement+text[end:]
-title = 'Powvy · Products, Open Source & Writing by Powvy'
+title = 'Powvy · Products, Open Source & Writing'
 desc = 'Explore AI tools, open-source projects, badminton and study products by Powvy, with project introductions and notes on building them.'
 text=text.replace('<html lang="zh-CN">','<html lang="en">',1).replace('<head>','<head>\n<base href="../">',1)
 text=text.replace('Powvy 的产品、开源项目与文章',title).replace('Powvy的个人网站：探索 AI 工具、开源项目、羽毛球与学习产品，阅读项目介绍和制作笔记。',desc)

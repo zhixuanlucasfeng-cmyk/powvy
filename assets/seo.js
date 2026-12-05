@@ -3,7 +3,7 @@
 function updatePowvySEO(language, detail) {
   const en = language === 'en';
   const defaults = en ? {
-    title: 'Powvy · Products, Open Source & Writing by Powvy',
+    title: 'Powvy · Products, Open Source & Writing',
     description: 'Explore AI tools, open-source projects, badminton and study products by Powvy, with project introductions and notes on building them.'
   } : {
     title: 'Powvy 的产品、开源项目与文章',
