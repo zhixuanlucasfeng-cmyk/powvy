@@ -89,7 +89,13 @@
       $('total').textContent=compact(total); $('claude').textContent=compact(values[0]); $('codex').textContent=compact(values[1]); $('deepseek').textContent=compact(values[2]);
       $('date').textContent=new Intl.DateTimeFormat(undefined,{month:'short',day:'numeric'}).format(new Date());
       const power=+data.power?.tokens||0, powerShare=total?power/total*100:0;
-      $('sub').textContent=`Claude $${(+t.claude_cost||0).toFixed(2)}  ·  Power ${compact(power)} / ${Math.round(powerShare)}%`;
+      const value=data.codex_api_value, priced=value?.priced_tokens;
+      let codexCost=values[1]>0?'Codex API 等值待更新':'Codex API 等值 · 今日暂无用量';
+      if(Number.isFinite(value?.usd)&&Number.isFinite(priced)&&priced>0){
+        const coverage=priced<values[1]?`（已计 ${compact(priced)} tokens）`:'';
+        codexCost=`Codex API 等值约 $${value.usd.toFixed(2)}${coverage}`;
+      }
+      $('sub').textContent=`Claude $${(+t.claude_cost||0).toFixed(2)}  ·  ${codexCost}  ·  Power ${compact(power)} / ${Math.round(powerShare)}%`;
       const sum=total||1; $('mixClaude').style.width=values[0]/sum*100+'%'; $('mixCodex').style.width=values[1]/sum*100+'%'; $('mixDeepseek').style.width=values[2]/sum*100+'%';
       const cl=data.claude_limit||{}, now=Date.now();
       $('claudeFiveHour').textContent=claudeLimitText('Claude 5 小时',cl.five_hour,cl.saved_at,now);
