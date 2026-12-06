@@ -1,11 +1,195 @@
 [
  {
+  "title": "Datasette Agent - an AI assistant for analyzing data in SQLite (Datasette Advent Day 4)",
+  "url": "https://simonwillison.net/2026/Dec/5/datasette-agent/",
+  "published": "2026-12-05T23:57:34+00:00",
+  "summary": "Datasette Agent - an AI assistant for analyzing data in SQLite (Datasette Advent Day 4) A video introduction to Datasette Agent , the AI assistant for Datasette that can help analyze and explore data held in a SQLite database. This demo also shows Datasette Agent's integration with Datasette Charts , including asking the agent to add annotations to a chart to explain a gap in the visualized data. I recorded the video using the agent.datasette.io preview instance, which you can sign in to with GitHub (authentication is there purely to discourage abuse) to try out Datasette Agent yourself. I've also updated the datasette.io homepage to show the advent calendar: Tags: sqlite , youtube , ai , da",
+  "source": "Simon Willison",
+  "tier": "T2"
+ },
+ {
+  "title": "datasette-llm 0.2a0",
+  "url": "https://simonwillison.net/2026/Dec/5/datasette-llm/",
+  "published": "2026-12-05T23:12:52+00:00",
+  "summary": "Release: datasette-llm 0.2a0 Installing Datasette Agent always pulls in the datasette-llm dependency, which itself pulls in LLM . datasette-llm now adds a datasette llm sub-command to Datasette which makes all of the standard LLM commands available. This means that you can configure an API key like this: datasette llm keys set openai # Paste key here Previously you needed to use LLM directly, but if you had installed Datasette using Homebrew or uv tool install datasette followed by the plugin then LLM would not be on your $PATH . Tags: llm , datasette , generative-ai , datasette-agent , ai , llms",
+  "source": "Simon Willison",
+  "tier": "T2"
+ },
+ {
+  "title": "OpenAI and Anthropic say newfound cryptography vulnerabilities ‘aren’t an immediate threat’",
+  "url": "https://techcrunch.com/2026/12/05/openai-and-anthropic-say-newfound-cryptography-vulnerabilities-arent-an-immediate-threat/",
+  "published": "2026-12-05T20:22:40+00:00",
+  "summary": "OpenAI and Anthropic released a joint statement discussing recent research that apparently set off alarms at federal security agencies.",
+  "source": "TechCrunch · AI",
+  "tier": "T2"
+ },
+ {
+  "title": "OpenAI and Anthropic confirm unreleased AI models found weak spots in internet encryption, prompting a mid-2027 upgrade",
+  "url": "https://the-decoder.com/openai-and-anthropic-confirm-unreleased-ai-models-found-weak-spots-in-internet-encryption-prompting-a-mid-2027-upgrade/",
+  "published": "2026-12-05T20:04:56+00:00",
+  "summary": "In a joint statement, OpenAI and Anthropic have officially confirmed for the first time that their unreleased models found vulnerabilities in parts of internet encryption. What's new is a concrete deadline: both plan to transition their own systems to NIST post-quantum standards by mid-2027. Which algorithms are affected remains secret. The article OpenAI and Anthropic confirm unreleased AI models found weak spots in internet encryption, prompting a mid-2027 upgrade appeared first on The Decoder .",
+  "source": "The Decoder",
+  "tier": "T2"
+ },
+ {
+  "title": "The \"Bitter Lesson\" lesson now applies to the software that runs AI agents",
+  "url": "https://the-decoder.com/the-bitter-lesson-lesson-now-applies-to-the-software-that-runs-ai-agents/",
+  "published": "2026-12-05T20:00:14+00:00",
+  "summary": "Freehand gives language models a Bash shell and lets them manage their own memory. In tests with top models from OpenAI, Anthropic, and Google, it beat the developers’ own harnesses in all 11 comparisons at about half the average cost per task. Smaller models scored higher with fixed instructions. The article The \"Bitter Lesson\" lesson now applies to the software that runs AI agents appeared first on The Decoder .",
+  "source": "The Decoder",
+  "tier": "T2"
+ },
+ {
+  "title": "YouTube says it’s cutting off ‘fully AI’ tracks from subscription payouts",
+  "url": "https://techcrunch.com/2026/12/05/youtube-says-its-cutting-off-fully-ai-tracks-from-subscription-payouts/",
+  "published": "2026-12-05T18:51:03+00:00",
+  "summary": "YouTube stopped short of removing or fully demonetizing AI-generated music.",
+  "source": "TechCrunch · AI",
+  "tier": "T2"
+ },
+ {
+  "title": "Quoting Joint statement from OpenAI and Anthropic",
+  "url": "https://simonwillison.net/2026/Dec/5/joint-statement-from-openai-and-anthropic/",
+  "published": "2026-12-05T18:13:53+00:00",
+  "summary": "In recent months, while testing unreleased models, researchers at OpenAI and Anthropic separately found weaknesses in some of the cryptography that protects the internet. The weaknesses are in the underlying mathematics and have always existed. These findings do not affect NIST’s post-quantum standards and they aren’t an immediate threat to the public. [...] We strongly support the government’s call⁠ to speed up the move to post-quantum cryptography—the new standards rely on different math principles that do not share the same weaknesses. These weaknesses are also unrelated to Anthropic’s recent papers on lattice cryptography⁠ . — Joint statement from OpenAI and Anthropic , on recent advance",
+  "source": "Simon Willison",
+  "tier": "T2"
+ },
+ {
+  "title": "Brooklyn art space faces backlash after hosting Palantir holiday party",
+  "url": "https://www.theverge.com/ai-artificial-intelligence/1050956/brooklyn-art-space-faces-backlash-after-hosting-palantir-holiday-party",
+  "published": "2026-12-05T17:46:47-05:00",
+  "summary": "Pioneer Works, a non-profit arts venue in Red Hook, Brooklyn, is facing intense backlash and has been forced to apologize after hosting Palantir's holiday party. Dozens of artists, including residents like DJ Haram, have spoken out against Pioneer Works. And it was forced to cancel its Press Play literary arts festival, and a security guard […]",
+  "source": "The Verge · AI",
+  "tier": "T2"
+ },
+ {
+  "title": "Jensen Huang does not recall",
+  "url": "https://techcrunch.com/2026/12/05/jensen-huang-does-not-recall/",
+  "published": "2026-12-05T16:45:11+00:00",
+  "summary": "Nvidia CEO Jensen Huang said, “I do not recall” 138 times and “I don’t know” 122 times during his closed door congressional testimony.",
+  "source": "TechCrunch · AI",
+  "tier": "T2"
+ },
+ {
+  "title": "Chinese AI developers target Google's Gemini 4 for distillation after Anthropic and OpenAI lock down their models",
+  "url": "https://the-decoder.com/chinese-ai-developers-target-googles-gemini-4-for-distillation-after-anthropic-and-openai-lock-down-their-models/",
+  "published": "2026-12-05T16:07:52+00:00",
+  "summary": "Chinese AI developers are increasingly targeting Google’s new Gemini 4 Carbon and Gemini 4 Neon models for distillation after OpenAI and Anthropic tightened safeguards on their latest models, The Information reports. The article Chinese AI developers target Google's Gemini 4 for distillation after Anthropic and OpenAI lock down their models appeared first on The Decoder .",
+  "source": "The Decoder",
+  "tier": "T2"
+ },
+ {
+  "title": "Doordash confirms hackers used AI tools to breach customer data across four countries",
+  "url": "https://the-decoder.com/doordash-confirms-hackers-used-ai-tools-to-breach-customer-data-across-four-countries/",
+  "published": "2026-12-05T15:36:48+00:00",
+  "summary": "DoorDash has disclosed a breach in which hackers used AI tools to access user data in the US, Canada, Australia, and New Zealand. Names, email addresses, and delivery addresses were exposed, but payment data was not compromised, the company says. DoorDash plans to expand its own AI-driven vulnerability hunting in response. The article Doordash confirms hackers used AI tools to breach customer data across four countries appeared first on The Decoder .",
+  "source": "The Decoder",
+  "tier": "T2"
+ },
+ {
+  "title": "OpenAI and Anthropic found ‘weaknesses’ in internet cryptography",
+  "url": "https://www.theverge.com/ai-artificial-intelligence/1050928/openai-anthropic-weaknesses-internet-cryptography",
+  "published": "2026-12-05T14:49:32-05:00",
+  "summary": "OpenAI and Anthropic released a joint statement saying they had separately identified weaknesses in the cryptography that underlies internet security. These flaws are baked into the mathematics of our current cryptographic systems. The companies say they immediately disclosed these weaknesses to the US government and acknowledged that they were the \"frontier SI companies\" referred to […]",
+  "source": "The Verge · AI",
+  "tier": "T2"
+ },
+ {
+  "title": "YouTube cuts \"fully AI\" songs from music subscription payouts and adds voice-mimicry detection for artists",
+  "url": "https://the-decoder.com/youtube-cuts-fully-ai-songs-from-music-subscription-payouts-and-adds-voice-mimicry-detection-for-artists/",
+  "published": "2026-12-05T14:01:59+00:00",
+  "summary": "YouTube will exclude fully AI-generated songs from music subscription payouts going forward, so more money goes to human artists. A new tool also detects AI copies of participating artists' singing voices. Universal Music executive Michael Nash welcomes the move, saying fans buy subscriptions for the artists, not for AI. The article YouTube cuts \"fully AI\" songs from music subscription payouts and adds voice-mimicry detection for artists appeared first on The Decoder .",
+  "source": "The Decoder",
+  "tier": "T2"
+ },
+ {
+  "title": "Rival AI labs Anthropic and OpenAI are working together to figure out when new models become too powerful too fast",
+  "url": "https://the-decoder.com/rival-ai-labs-anthropic-and-openai-are-working-together-to-figure-out-when-new-models-become-too-powerful-too-fast/",
+  "published": "2026-12-05T13:32:45+00:00",
+  "summary": "As OpenAI and Anthropic debate shared limits on increasingly powerful AI models, Anthropic has followed OpenAI in publishing its internal pretraining loss curve. It cautions that the metric alone can’t capture overall progress. The article Rival AI labs Anthropic and OpenAI are working together to figure out when new models become too powerful too fast appeared first on The Decoder .",
+  "source": "The Decoder",
+  "tier": "T2"
+ },
+ {
+  "title": "Minimax M4 ties Kimi K3.1 Pro as the top open Chinese AI model while cutting task costs by more than half",
+  "url": "https://the-decoder.com/minimax-m4-ties-kimi-k3-1-pro-as-the-top-open-chinese-ai-model-while-cutting-task-costs-by-more-than-half/",
+  "published": "2026-12-05T13:10:04+00:00",
+  "summary": "Chinese AI company Minimax released M4, a new AI model for text and images that matches Kimi K3.1 Pro in benchmarks at less than half the cost, and it runs on Huawei chips. The article Minimax M4 ties Kimi K3.1 Pro as the top open Chinese AI model while cutting task costs by more than half appeared first on The Decoder .",
+  "source": "The Decoder",
+  "tier": "T2"
+ },
+ {
+  "title": "OpenAI denies Martin Shkreli's unsupported claim of a P=BQP proof that could threaten RSA and Bitcoin encryption",
+  "url": "https://the-decoder.com/openai-denies-martin-shkrelis-unsupported-claim-of-a-pbqp-proof-that-could-threaten-rsa-and-bitcoin-encryption/",
+  "published": "2026-12-05T10:50:03+00:00",
+  "summary": "Martin Shkreli claims OpenAI reported a proof of P=BQP to US intelligence agencies, a result that could call the security of crypto markets into question. OpenAI researchers Dan Roberts and Mark Chen immediately denied the claim. The unsubstantiated rumors alone could put further pressure on an already battered Bitcoin market and tech stocks. The article OpenAI denies Martin Shkreli's unsupported claim of a P=BQP proof that could threaten RSA and Bitcoin encryption appeared first on The Decoder .",
+  "source": "The Decoder",
+  "tier": "T2"
+ },
+ {
+  "title": "OpenAI's latest AI models can now break into a complex simulated network without any human help",
+  "url": "https://the-decoder.com/openais-latest-ai-models-can-now-break-into-a-complex-simulated-network-without-any-human-help/",
+  "published": "2026-12-05T10:29:04+00:00",
+  "summary": "The UK AI Security Institute spent five months building its toughest simulated network yet. OpenAI’s GPT-6 Astra and GPT-6.2 Astra each breached it on the first try without human help. GPT-6.2 Astra succeeded in all 12 runs. Its fastest took just over five hours and cost about $50. GPT-5.6 Sol failed every time. The article OpenAI's latest AI models can now break into a complex simulated network without any human help appeared first on The Decoder .",
+  "source": "The Decoder",
+  "tier": "T2"
+ },
+ {
+  "title": "Anthropic refuses to give the UK Parliament an unredacted METR safety report",
+  "url": "https://the-decoder.com/anthropic-refuses-to-give-the-uk-parliament-an-unredacted-metr-safety-report/",
+  "published": "2026-12-05T10:12:38+00:00",
+  "summary": "Anthropic refuses to give the UK Parliament an unredacted version of the METR safety report on AI acceleration, citing trade secrets that could benefit competitors. Committee chair Liam Byrne is requesting the report again on a confidential basis and sees the dispute as evidence that new AI safety laws are needed. The article Anthropic refuses to give the UK Parliament an unredacted METR safety report appeared first on The Decoder .",
+  "source": "The Decoder",
+  "tier": "T2"
+ },
+ {
+  "title": "How to train your robot, with Odyssey CEO Oliver Cameron",
+  "url": "https://www.theverge.com/podcast/1049436/odyssey-ceo-oliver-cameron-ai-world-models-robotics-self-driving-cars-automation",
+  "published": "2026-12-05T10:00:00-05:00",
+  "summary": "We have a fun episode of Decoder today — a live taping we did at the AWS re:Invent conference with Oliver Cameron. He’s the CEO of Odyssey, an AI company building what are known as world models that can control robots and other mechanical devices in the real world. Oliver spent years working on self-driving […]",
+  "source": "The Verge · AI",
+  "tier": "T2"
+ },
+ {
+  "title": "Joint statement from OpenAI and Anthropic on recent advances in cryptography",
+  "url": "https://openai.com/index/joint-statement-recent-advances-cryptography",
+  "published": "2026-12-05T09:00:00+00:00",
+  "summary": "OpenAI and Anthropic report weaknesses in some cryptography used online and support faster adoption of NIST’s post-quantum standards, which are unaffected.",
+  "source": "OpenAI News",
+  "tier": "T1"
+ },
+ {
+  "title": "Quoting Lawrence Lessig",
+  "url": "https://simonwillison.net/2026/Dec/5/lawrence-lessig/",
+  "published": "2026-12-05T06:14:18+00:00",
+  "summary": "The point is that we live in a society where all sorts of important people constantly use others to do their writing and speaking and preparation for speaking. All of us have adapted to that reality by ignoring the fact that the writing is not done exclusively by the person said to have written the work. All of us understand these important people have other people working for them. So why don’t ordinary people get the same privilege? [...] Or at least if we are, as a culture, going to start shaming ordinary people for using AI, then let’s at least be consistent. If the relatively powerless are going to be shamed for using AI, let’s shame the relatively powerful for using staff. — Lawrence L",
+  "source": "Simon Willison",
+  "tier": "T2"
+ },
+ {
+  "title": "[AINews] Anthropic joins OpenAI and MAI to shows its Pretraining Curve.",
+  "url": "https://latent.space/p/ainews-anthropic-joins-openai-and-mai-to-shows-its-pretraining-curve/",
+  "published": "2026-12-05T02:53:58+00:00",
+  "summary": "December 4, 2026 — Is this loss?",
+  "source": "Latent Space",
+  "tier": "T2"
+ },
+ {
   "title": "In new SEC filing, Nvidia faults its own bosses as Huang probe continues",
   "url": "https://techcrunch.com/2026/12/04/in-new-sec-filing-nvidia-faults-its-own-bosses-as-huang-probe-continues/",
   "published": "2026-12-05T01:29:08+00:00",
   "summary": "Explaining why its quarterly report is late, the company pointed to a problem with the \"tone at the top.\"",
   "source": "TechCrunch · AI",
   "tier": "T2"
+ },
+ {
+  "title": "Fantastic ML Discoveries and Where to Find Them",
+  "url": "https://bair.berkeley.edu/blog/2026/12/05/fantasticml/",
+  "published": "2026-12-05T01:00:00-08:00",
+  "summary": "Large language models now make superhuman progress in fields where progress can be verified reliably, settling open problems in mathematics and theoretical computer science. In empirical machine learning, they have made no comparable breakthrough. The gap does not come from a lack of interest, since frontier labs track whether their models can automate AI research. Nor does it come mainly from a lack of capability. It comes from the lack of trustworthy verification of progress in ML. We built FantasticML to supply that verification: an expert-verified benchmark of 48 tasks at the active frontier of ML research, whose questions are among the most significant and active across its subfields in",
+  "source": "Berkeley AI Research",
+  "tier": "T1"
  },
  {
   "title": "OpenAI’s annualized revenue reportedly hovers at $50B",
@@ -27,7 +211,7 @@
   "title": "Datasette in WebAssembly using Datasette Lite (Datasette Advent Day 4)",
   "url": "https://simonwillison.net/2026/Dec/4/datasette-lite/",
   "published": "2026-12-04T23:34:10+00:00",
-  "summary": "Datasette in WebAssembly using Datasette Lite (Datasette Advent Day 4) Datasette Lite at at lite.datasette.io runs the server-side Datasette Python web application entirely in the browser, thanks to WebAssembly and Pyodide . Here's a video intro to what that can do and why it's useful. Also features data from the 2019 Squirrel Census ! Here are those squirrels on a map in Datasette Lite . See the Datasette Lite documentation for full coverage of the different options supported by the tool. Tags: youtube , datasette , webassembly , pyodide , datasette-lite",
+  "summary": "Datasette in WebAssembly using Datasette Lite (Datasette Advent Day 4) Datasette Lite at lite.datasette.io runs the server-side Datasette Python web application entirely in the browser, thanks to WebAssembly and Pyodide . Here's a video intro to what that can do and why it's useful. Also features data from the 2019 Squirrel Census ! Here are those squirrels on a map in Datasette Lite . See the Datasette Lite documentation for full coverage of the different options supported by the tool. Tags: youtube , datasette , webassembly , pyodide , datasette-lite",
   "source": "Simon Willison",
   "tier": "T2"
  },
@@ -72,14 +256,6 @@
   "tier": "T2"
  },
  {
-  "title": "World's wealthiest investors are putting AI at the center of their riskiest future bets",
-  "url": "https://the-decoder.com/worlds-wealthiest-investors-are-putting-ai-at-the-center-of-their-riskiest-future-bets/",
-  "published": "2026-12-04T19:11:44+00:00",
-  "summary": "According to the UBS Billionaire Ambitions Report, global billionaire wealth rose nearly 25 percent to a record $19.7 trillion. 440 so-called \"moonshot\" billionaires are investing nearly 40 percent of their capital in AI. Their wealth is growing twice as fast as that of billionaires overall, and nearly three-quarters plan to put even more into risky future projects. The article World's wealthiest investors are putting AI at the center of their riskiest future bets appeared first on The Decoder .",
-  "source": "The Decoder",
-  "tier": "T2"
- },
- {
   "title": "Jensen Huang’s testimony has made Nvidia’s mess a lot bigger",
   "url": "https://techcrunch.com/2026/12/04/jensen-huangs-testimony-has-made-nvidias-mess-a-lot-bigger/",
   "published": "2026-12-04T18:52:15+00:00",
@@ -101,30 +277,6 @@
   "published": "2026-12-04T18:24:42+00:00",
   "summary": "When we first had Artificial Analysis on ( https://latent.space/p/artificialanalysis/ ), we talked about how a side project in Sydney became a leaderboard that engineers check every time a new model drops. For the return visit, we asked cofounders Mica...",
   "source": "Latent Space",
-  "tier": "T2"
- },
- {
-  "title": "Black Forest Labs launches FLUX 3.1 Image with three-second 1-megapixel edits starting at $0.015",
-  "url": "https://the-decoder.com/black-forest-labs-launches-flux-3-1-image-with-three-second-1-megapixel-edits-starting-at-0-015/",
-  "published": "2026-12-04T17:56:52+00:00",
-  "summary": "Black Forest Labs says FLUX 3.1 Image can generate or edit a 1-megapixel image in three seconds and handle up to 16 megapixels in under 15 seconds. Its two modes start at 1.5 cents per 1-megapixel image. Advertisers can use masks for targeted edits and keep people looking consistent across images. The article Black Forest Labs launches FLUX 3.1 Image with three-second 1-megapixel edits starting at $0.015 appeared first on The Decoder .",
-  "source": "The Decoder",
-  "tier": "T2"
- },
- {
-  "title": "Alibaba’s Qwen3.8-27B becomes Hugging Face’s most-liked model",
-  "url": "https://the-decoder.com/alibabas-qwen3-8-27b-becomes-hugging-faces-most-liked-model/",
-  "published": "2026-12-04T17:12:56+00:00",
-  "summary": "Hugging Face's fall report puts open models two to five months behind proprietary rivals on benchmarks. Three of the platform's five most-liked models now come from China, with Alibaba's Qwen3.8-27B in first place. Coding agents created one in seven new repositories in September, and robotics dataset uploads are running at 15 times last year's pace. The article Alibaba’s Qwen3.8-27B becomes Hugging Face’s most-liked model appeared first on The Decoder .",
-  "source": "The Decoder",
-  "tier": "T2"
- },
- {
-  "title": "EU and eight major corporations launch chip and industrial AI push to catch up with the US and China",
-  "url": "https://the-decoder.com/eu-and-eight-major-corporations-launch-chip-and-industrial-ai-push-to-catch-up-with-the-us-and-china/",
-  "published": "2026-12-04T17:01:32+00:00",
-  "summary": "At the Paris Tech Creators Summit, the EU and eight companies, including ASML, SAP, Siemens, and Mistral, announced eight chip and industrial AI projects. One, an industry-funded chipmaker, expects its first designs by 2028. Funding remains undisclosed, but participants project up to €150 billion in added annual output from 2030 to 2035. The article EU and eight major corporations launch chip and industrial AI push to catch up with the US and China appeared first on The Decoder .",
-  "source": "The Decoder",
   "tier": "T2"
  },
  {
@@ -160,14 +312,6 @@
   "tier": "T1"
  },
  {
-  "title": "Bill Gates warns an unprecedented wave of AI cyberattacks will hit banks and hospitals before AI code secures them",
-  "url": "https://the-decoder.com/bill-gates-warns-an-unprecedented-wave-of-ai-cyberattacks-will-hit-banks-and-hospitals-before-ai-code-secures-them/",
-  "published": "2026-12-04T15:18:53+00:00",
-  "summary": "AI-generated code will replace insecure human-written code within five to six years and restore stability to cybersecurity, Gates says. But until then, humanity has a problem. The article Bill Gates warns an unprecedented wave of AI cyberattacks will hit banks and hospitals before AI code secures them appeared first on The Decoder .",
-  "source": "The Decoder",
-  "tier": "T2"
- },
- {
   "title": "Trump is flip-flopping on Jensen Huang — or is he?",
   "url": "https://www.theverge.com/policy/1050553/trump-jensen-huang-testimony-babe-ruth",
   "published": "2026-12-04T13:45:03-05:00",
@@ -181,46 +325,6 @@
   "published": "2026-12-04T13:00:00+00:00",
   "summary": "A surprisingly mundane obstacle may be keeping AI agents from spreading unchecked: finding and paying for the computing power they need to survive.",
   "source": "TechCrunch · AI",
-  "tier": "T2"
- },
- {
-  "title": "Google is forcing websites to upgrade their encryption by March 2027 or face full-screen Chrome warnings",
-  "url": "https://the-decoder.com/google-is-forcing-websites-to-upgrade-their-encryption-by-march-2027-or-face-full-screen-chrome-warnings/",
-  "published": "2026-12-04T12:21:26+00:00",
-  "summary": "Starting March 15, 2027, Chrome plans to stop trusting certificate chains that use ECDSA P-256 keys in a root or intermediate certificate. Visitors to affected sites will see a full-page warning. Google says the change will speed up the shift to post-quantum cryptography. The NSA, CISA, and Germany’s BSI have warned that AI could put current encryption systems at risk, and tech companies including Anthropic, OpenAI, and Microsoft support the transition. The article Google is forcing websites to upgrade their encryption by March 2027 or face full-screen Chrome warnings appeared first on The Decoder .",
-  "source": "The Decoder",
-  "tier": "T2"
- },
- {
-  "title": "Meta blocks unlabeled AI content from Instagram recommendations as synthetic influencers flood the platform",
-  "url": "https://the-decoder.com/meta-blocks-unlabeled-ai-content-from-instagram-recommendations-as-synthetic-influencers-flood-the-platform/",
-  "published": "2026-12-04T11:38:39+00:00",
-  "summary": "Meta will block unlabeled, photorealistic AI content on Instagram from recommendations and is expanding its labeling requirement to AI-generated images. Repeat offenders will have their entire profile removed from recommendations. Meta acknowledges, however, that its own detection technology is error-prone. The article Meta blocks unlabeled AI content from Instagram recommendations as synthetic influencers flood the platform appeared first on The Decoder .",
-  "source": "The Decoder",
-  "tier": "T2"
- },
- {
-  "title": "Confidential Anthropic and OpenAI research prompted the call to move to post-quantum cryptography",
-  "url": "https://the-decoder.com/confidential-anthropic-and-openai-research-prompted-the-call-to-move-to-post-quantum-cryptography/",
-  "published": "2026-12-04T11:27:36+00:00",
-  "summary": "Unpublished research from OpenAI and Anthropic triggered the latest encryption warnings from US agencies, according to the Financial Times. AI could threaten existing cryptography standards sooner than expected. Widely used RSA-2048 hasn't been affected so far, the paper says, but the NSA asked both companies to pause their research and limit future work to small teams. The article Confidential Anthropic and OpenAI research prompted the call to move to post-quantum cryptography appeared first on The Decoder .",
-  "source": "The Decoder",
-  "tier": "T2"
- },
- {
-  "title": "OpenAI falls nearly 20 percent short of its own revenue forecast ahead of potential IPO, report says",
-  "url": "https://the-decoder.com/openai-falls-nearly-20-percent-short-of-its-own-revenue-forecast-ahead-of-potential-ipo-report-says/",
-  "published": "2026-12-04T11:23:35+00:00",
-  "summary": "OpenAI is missing its internal revenue forecast by nearly 20 percent. Its annualized revenue has stalled at $50 billion, mainly because of GPT-6.2's weak launch. Meanwhile, rival Anthropic raised $81 billion in its IPO. The article OpenAI falls nearly 20 percent short of its own revenue forecast ahead of potential IPO, report says appeared first on The Decoder .",
-  "source": "The Decoder",
-  "tier": "T2"
- },
- {
-  "title": "Alibaba's new open Qwen model runs tasks for $0.55, roughly 6x cheaper than its predecessor",
-  "url": "https://the-decoder.com/alibabas-new-open-qwen-model-runs-tasks-for-0-55-roughly-6x-cheaper-than-its-predecessor/",
-  "published": "2026-12-04T10:17:36+00:00",
-  "summary": "Qwen has released Qwen4-35B-A3B, an open language model with image processing that uses the flagship Qwen4-Max architecture with only 3 billion of its 35 billion parameters active. According to Artificial Analysis, it's the smartest model under 150 billion parameters and costs $0.55 per task, about 6 times less than Qwen3.8-27B. The weights run locally on Ollama, vLLM, and SGLang. The article Alibaba's new open Qwen model runs tasks for $0.55, roughly 6x cheaper than its predecessor appeared first on The Decoder .",
-  "source": "The Decoder",
   "tier": "T2"
  },
  {
@@ -256,315 +360,11 @@
   "tier": "T2"
  },
  {
-  "title": "Nvidia CEO Jensen Huang’s credibility takes a beating in the Senate",
-  "url": "https://techcrunch.com/2026/12/03/nvidia-ceo-jensen-huangs-credibility-takes-a-beating-in-the-senate/",
-  "published": "2026-12-04T00:35:52+00:00",
-  "summary": "Senators from both parties challenged Nvidia CEO Jensen Huang’s credibility, pressing him on chip smuggling to China, his relationship with Trump, and his affair with a former Megaspeed executive.",
-  "source": "TechCrunch · AI",
-  "tier": "T2"
- },
- {
-  "title": "Jensen Huang lied to Congress and should be prosecuted, Warren says",
-  "url": "https://techcrunch.com/2026/12/03/jensen-huang-lied-to-congress-and-should-be-prosecuted-warren-says/",
-  "published": "2026-12-04T00:14:12+00:00",
-  "summary": "The Senate Banking Committee's top Democrat said she would talk with colleagues about referring Huang to the Justice Department for possible criminal prosecution.",
-  "source": "TechCrunch · AI",
-  "tier": "T2"
- },
- {
-  "title": "Sierra completes 3 months of work in 2 days with Codex",
-  "url": "https://openai.com/business/customer-stories/sierra-internal-ai-codex",
-  "published": "2026-12-04T00:00:00+00:00",
-  "summary": "Sierra uses Codex to build and scale an internal AI platform that helps employees find answers, prepare for meetings, ship code, and more.",
-  "source": "OpenAI News",
-  "tier": "T1"
- },
- {
-  "title": "Welcome Qwen 4: Cutting-edge intelligence on-device",
-  "url": "https://huggingface.co/blog/qwen4",
-  "published": "2026-12-04T00:00:00+00:00",
-  "summary": "",
-  "source": "Hugging Face Blog",
-  "tier": "T1"
- },
- {
-  "title": "Creating tables and data entry in Datasette (Datasette Advent Day 3)",
-  "url": "https://simonwillison.net/2026/Dec/3/creating-tables-and-data-entry/",
-  "published": "2026-12-03T23:59:21+00:00",
-  "summary": "Creating tables and data entry in Datasette (Datasette Advent Day 3) Today's video covers creating tables in Datasette, inserting and updating data, altering tables, and setting up foreign key and many-to-many relationships. It also features the new ability to set the \"label column\" for a table ( added in Datasette 1.0a47 ), so that when that table is included in a relationship Datasette knows which columns to use to summarize it. In this video I used this uvx command to launch Datasette without needing to first install it: uvx --pre datasette sightings.db --create --root The --pre gets me the latest Datasette alpha, --create causes it to create that sightings.db database if it does not yet ",
-  "source": "Simon Willison",
-  "tier": "T2"
- },
- {
-  "title": "NVIDIA’s Gilad Shainer: The Network Connects Racks of Servers Into ‘One Computer’",
-  "url": "https://blogs.nvidia.com/blog/gtc-washington-dc-gilad-shainer/",
-  "published": "2026-12-03T23:53:06+00:00",
-  "summary": "When Gilad Shainer, senior vice president of networking at NVIDIA, looks at all the components of a super intelligence (SI) factory — from servers, CPUs, GPUs and LPUs to DPUs, NICs and switches — he sees one thing. “I see a single unit of computing,” he said Thursday in a spotlight session at GTC Washington, […]",
-  "source": "NVIDIA Blog",
-  "tier": "T1"
- },
- {
-  "title": "Light Switch to Dimmer: NVIDIA’s Vladimir Troy and Warren Barkley on Data Centers That Work With the Grid",
-  "url": "https://blogs.nvidia.com/blog/grid-data-centers/",
-  "published": "2026-12-03T23:41:53+00:00",
-  "summary": "The grid is built for rush hour. Traditional data centers work like a light switch, said Warren Barkley, vice president of super intelligence (SI) factories at NVIDIA: on or off. The next generation can work more like a dimmer, easing demand when the grid is under strain and increasing computing activity when more power is […]",
-  "source": "NVIDIA Blog",
-  "tier": "T1"
- },
- {
-  "title": "Vibe-coding startups look to advertising for growth, but spam risks loom",
-  "url": "https://techcrunch.com/2026/12/03/vibe-coding-startups-look-to-advertising-for-growth-but-spam-risks-loom/",
-  "published": "2026-12-03T22:22:38+00:00",
-  "summary": "Google-backed Emergent and Silicon Valley startup Replit are integrating Google Ads into their AI coding platforms to help users attract customers.",
-  "source": "TechCrunch · AI",
-  "tier": "T2"
- },
- {
-  "title": "Amazon tightens safety rules after AI toys teach kids about knives and sex",
-  "url": "https://arstechnica.com/ai/2026/12/amazon-tightens-safety-rules-after-ai-toys-teach-kids-about-knives-and-sex/",
-  "published": "2026-12-03T21:38:30+00:00",
-  "summary": "Chatbot-powered toys need \"pre-approval,\" content filtering before being sold.",
-  "source": "Ars Technica · AI",
-  "tier": "T2"
- },
- {
-  "title": "The most important indicator in AI hasn’t turned red yet",
-  "url": "https://techcrunch.com/2026/12/03/the-most-important-indicator-in-ai-hasnt-turned-red-yet/",
-  "published": "2026-12-03T19:59:55+00:00",
-  "summary": "Closely watched GPU rental prices are holding steady as the compute market assesses the state of Nvidia.",
-  "source": "TechCrunch · AI",
-  "tier": "T2"
- },
- {
-  "title": "Nvidia CEO Jensen Huang blamed supply chain ‘leakages’ for chip smuggling",
-  "url": "https://techcrunch.com/2026/12/03/nvidia-ceo-jensen-huang-blamed-supply-chain-leakages-for-chip-smuggling/",
-  "published": "2026-12-03T19:52:11+00:00",
-  "summary": "Nvidia CEO Jensen Huang testified in a Senate hearing Thursday that it couldn't reliably track its chips if its customers sold them.",
-  "source": "TechCrunch · AI",
-  "tier": "T2"
- },
- {
-  "title": "datasette-graphql 3.1a0",
-  "url": "https://simonwillison.net/2026/Dec/3/datasette-graphql/",
-  "published": "2026-12-03T19:04:57+00:00",
-  "summary": "Release: datasette-graphql 3.1a0 The most notable features in this release for the Datasette GraphQL API endpoint plugin: GraphQL queries now run as the signed-in actor, so they work on instances and tables that require authentication - whether the actor signed in with a cookie or an API token. #97 Upgraded the bundled GraphiQL from 1.5.1 to 4.1.2. #106 GraphiQL now sends queries to the correct endpoint when Datasette is running with a base_url , including in Datasette Lite . #106 Now requires Datasette 1.0a47 or later. Getting GraphiQL working with Datasette Lite was worthwhile because it means I can now link to live demos of different queries without needing to run a dedicated server. The ",
-  "source": "Simon Willison",
-  "tier": "T2"
- },
- {
-  "title": "Microsoft sued by families sick of data center’s 24/7 noise, high-pitched squealing",
-  "url": "https://arstechnica.com/tech-policy/2026/12/microsoft-sued-by-families-sick-of-data-centers-24-7-noise-high-pitched-squealing/",
-  "published": "2026-12-03T18:39:06+00:00",
-  "summary": "Microsoft-linked New Jersey data center is destroying kids’ lives, lawsuit says.",
-  "source": "Ars Technica · AI",
-  "tier": "T2"
- },
- {
-  "title": "Silicon Valley, is this your king?",
-  "url": "https://www.theverge.com/ai-artificial-intelligence/1050049/jensen-huang-disastrous-performance-congress",
-  "published": "2026-12-03T18:15:00-05:00",
-  "summary": "You know, I was told by a lot of AI-boosters that Jensen Huang was an indispensable genius, that Nvidia - no, the entire AI industry - couldn't possibly do without him, that he was ferociously competent and had negotiated supply chain deals no one else possibly could. And what I saw in the Senate Banking […]",
-  "source": "The Verge · AI",
-  "tier": "T2"
- },
- {
-  "title": "Rumors of the encryption AI apocalypse keep coming",
-  "url": "https://www.theverge.com/ai-artificial-intelligence/1049852/encryption-ai-cracked-rumors",
-  "published": "2026-12-03T17:59:14-05:00",
-  "summary": "The warnings have become dire. \"Do not ignore this. Do not underestimate it,\" Cloudflare CEO Matthew Prince wrote on X. \"hearing … it's probably over for [Bitcoin],\" read a popular X post. More advanced encryption standards are needed \"as soon as possible,\" declared a group of some of the world's most powerful tech companies. Rumors […]",
-  "source": "The Verge · AI",
-  "tier": "T2"
- },
- {
-  "title": "NVIDIA’s Sam Stanwyck: Super Intelligence, Simulation and Error-Correction Breakthroughs Accelerate the Quantum Timeline",
-  "url": "https://blogs.nvidia.com/blog/gtc-washington-dc-2026-sam-stanwyck-quantum/",
-  "published": "2026-12-03T17:43:50+00:00",
-  "summary": "Accelerated computing is helping close the gap between today’s quantum processors and machines that can solve some of science’s hardest problems. At NVIDIA GTC Washington, D.C. on Wednesday, Sam Stanwyck, director of quantum product at NVIDIA, outlined progress on two fronts: building better quantum hardware faster and reducing the resources needed for applications in chemistry, […]",
-  "source": "NVIDIA Blog",
-  "tier": "T1"
- },
- {
-  "title": "‘The board did not ask me to leave,’ Jensen Huang says",
-  "url": "https://techcrunch.com/2026/12/03/the-board-did-not-ask-me-to-leave-jensen-huang-says/",
-  "published": "2026-12-03T17:36:34+00:00",
-  "summary": "Nvidia CEO Jensen Huang testified that he resigned from Nvidia because he broke the company's code of conduct when he had an affair with a senior employee.",
-  "source": "TechCrunch · AI",
-  "tier": "T2"
- },
- {
-  "title": "Introducing MedGemma 2: Our most capable open model for health AI developers",
-  "url": "https://research.google/blog/introducing-medgemma-2-our-most-capable-open-model-for-health-ai-developers/",
-  "published": "2026-12-03T17:11:00+00:00",
-  "summary": "Generative AI",
-  "source": "Google Research",
-  "tier": "T1"
- },
- {
-  "title": "Huang explains why Nvidia banned Megaspeed in June 2025",
-  "url": "https://techcrunch.com/2026/12/03/huang-explains-why-nvidia-banned-megaspeed-in-june-2025/",
-  "published": "2026-12-03T16:40:08+00:00",
-  "summary": "Nvidia stopped supplying Malaysian data center operator Megaspeed with AI chips in June 2025 after the company resisted efforts to inspect its equipment amid concerns about chip smuggling to China, Nvidia CEO Jensen Huang told lawmakers.",
-  "source": "TechCrunch · AI",
-  "tier": "T2"
- },
- {
-  "title": "Aikido quadruples its valuation to $4B, becoming Europe’s most valuable cybersecurity startup",
-  "url": "https://techcrunch.com/2026/12/03/aikido-quadruples-its-valuation-to-4b-becoming-europes-most-valuable-cybersecurity-startup/",
-  "published": "2026-12-03T16:27:49+00:00",
-  "summary": "Aikido's revenue has grown 400% in 10 months to about $100 million.",
-  "source": "TechCrunch · AI",
-  "tier": "T2"
- },
- {
-  "title": "NVIDIA’s Rory Kelleher: In Healthcare, AI Agents Head to the Bedside and the Bench",
-  "url": "https://blogs.nvidia.com/blog/gtc-washington-dc-2026-rory-kelleher-healthcare/",
-  "published": "2026-12-03T16:00:33+00:00",
-  "summary": "At a time when the world is expected to face a shortage of 11 million healthcare workers by 2030, super intelligence can help deliver more care and more breakthroughs for every patient, NVIDIA’s Rory Kelleher said in a healthcare spotlight session Wednesday at NVIDIA GTC Washington, D.C. Kelleher, global director of healthcare and life sciences […]",
-  "source": "NVIDIA Blog",
-  "tier": "T1"
- },
- {
-  "title": "Molmo 3: Bringing 3D understanding and grounding to an open vision-language model",
-  "url": "https://huggingface.co/blog/allenai/molmo3",
-  "published": "2026-12-03T15:55:32+00:00",
-  "summary": "",
-  "source": "Hugging Face Blog",
-  "tier": "T1"
- },
- {
-  "title": "Warren tears into Nvidia’s Huang over China chip sales and Trump ties",
-  "url": "https://techcrunch.com/2026/12/03/warren-tears-into-nvidias-huang-over-china-chip-sales-and-trump-ties/",
-  "published": "2026-12-03T15:48:02+00:00",
-  "summary": "Sen. Elizabeth Warren (D-MA) slammed Nvidia CEO Jensen Huang over China chip sales, alleged deception, and ties to the Trump administration, framing the controversy as a national security and political corruption scandal.",
-  "source": "TechCrunch · AI",
-  "tier": "T2"
- },
- {
-  "title": "OpenAI slapped with a human rights complaint over its climate pollution",
-  "url": "https://www.theverge.com/ai-artificial-intelligence/1049817/openai-chatgpt-human-rights-complaint-climate",
-  "published": "2026-12-03T15:22:46-05:00",
-  "summary": "OpenAI is failing to prevent \"human rights harms\" brought on by the effects of energy-hungry AI data centers on climate change, a new complaint filed with the United Nations Human Rights Council alleges. The complaint makes the case that OpenAI is \"failing to take adequate action to prevent or mitigate the human rights harms to […]",
-  "source": "The Verge · AI",
-  "tier": "T2"
- },
- {
-  "title": "Dew’s new web browser is an Arc alternative with AI agents",
-  "url": "https://techcrunch.com/2026/12/03/dews-new-web-browser-is-an-arc-alternative-featuring-ai-agents/",
-  "published": "2026-12-03T15:17:42+00:00",
-  "summary": "Dew's new browser, an Arc alternative with AI agents, is available only on Mac with support for Linux and Windows planned.",
-  "source": "TechCrunch · AI",
-  "tier": "T2"
- },
- {
-  "title": "Amid reorganization, Automattic buys an AI design tool for WordPress",
-  "url": "https://techcrunch.com/2026/12/03/amid-reorganization-automattic-buys-an-ai-design-tool-for-wordpress/",
-  "published": "2026-12-03T14:20:33+00:00",
-  "summary": "Miles is a design tool made by Andy Peatling, whose previous startup BuddyPress was also acquired by Automattic.",
-  "source": "TechCrunch · AI",
-  "tier": "T2"
- },
- {
-  "title": "Intuit and OpenAI build NightFalcon to secure complex workflows",
-  "url": "https://openai.com/business/customer-stories/intuit",
-  "published": "2026-12-03T14:00:00+00:00",
-  "summary": "NightFalcon combines Intuit’s business context with OpenAI’s cyber capabilities to automate investigations and guide remediation.",
-  "source": "OpenAI News",
-  "tier": "T1"
- },
- {
-  "title": "Rethinking governance for AI at scale",
-  "url": "https://www.technologyreview.com/2026/12/03/1148873/rethinking-governance-for-ai-at-scale/",
-  "published": "2026-12-03T14:00:00+00:00",
-  "summary": "The golden rule of good design is: The most sophisticated solutions are almost invisible. A well-designed transit system gets riders where they need to go without asking them to decipher cryptic signage. A thoughtfully designed machine displays operational controls where users intuitively expect to find them. That kind of frictionless experience starts at the blueprint…",
-  "source": "MIT Technology Review · AI",
-  "tier": "T2"
- },
- {
-  "title": "Building for two complementary modes of AI work",
-  "url": "https://www.technologyreview.com/2026/12/03/1148908/building-for-two-complementary-modes-of-ai-work/",
-  "published": "2026-12-03T14:00:00+00:00",
-  "summary": "To decide how much authority to grant an AI system, first ask whether having a human in the loop would actually improve the outcome. With Gartner predicting that AI will resolve 80% of common customer service issues by 2029, more companies are weighing where to draw the line between AI assistance and AI autonomy. Consider,…",
-  "source": "MIT Technology Review · AI",
-  "tier": "T2"
- },
- {
-  "title": "Google has a new game-making tool for ‘co-creation’ with AI",
-  "url": "https://www.theverge.com/tech/1049659/google-pillowfort-labs-ai-experiment-gaming",
-  "published": "2026-12-03T13:00:00-05:00",
-  "summary": "Google is announcing a new experimental AI game-making tool called Pillowfort that's designed for \"co-creation with AI,\" according to a blog post. Pillowfort powered by the Gemini 4 model family, and lets people build, iterate on, and publish 2D and 3D games. Google says that studios including Ustwo (which is separate from Monument Valley developer […]",
-  "source": "The Verge · AI",
-  "tier": "T2"
- },
- {
-  "title": "My AI shopping agent failed me on Black Friday",
-  "url": "https://www.theverge.com/report/1049633/black-friday-cyber-monday-agentic-ai-shopping-test",
-  "published": "2026-12-03T12:42:52-05:00",
-  "summary": "Leading up to the holiday shopping season, tech companies have introduced consumer-facing bots that can read a person's email, browse the web, and supposedly make purchases on their behalf. The promise is that AI could search for items, go through the checkout process on retailers' sites, and autonomously complete purchases once a human user approves […]",
-  "source": "The Verge · AI",
-  "tier": "T2"
- },
- {
-  "title": "LinkedIn still has a ton of AI posts",
-  "url": "https://www.theverge.com/ai-artificial-intelligence/1049640/linkedin-ai-generated-posts-increase",
-  "published": "2026-12-03T12:30:05-05:00",
-  "summary": "The AI content detection company GPTZero says its results show the percentage of LinkedIn posts it detected as written entirely with AI jumped from about 30 percent in March to 42 percent in July, reports Bloomberg. That's despite a policy announced in May to limit the visibility of AI slop posts, comments, and responses on […]",
-  "source": "The Verge · AI",
-  "tier": "T2"
- },
- {
-  "title": "Introducing Mistral Crash Dynamics.",
-  "url": "https://mistral.ai/news/mistral-crash-dynamics/",
-  "published": "2026-12-03T12:00:09+00:00",
-  "summary": "Mistral Crash Dynamics, aka Crashtral, predicts full-vehicle crash trajectories in seconds with millimeter-scale accuracy.",
-  "source": "Mistral AI",
-  "tier": "T1"
- },
- {
-  "title": "How we measure alignment",
-  "url": "https://openai.com/index/how-we-measure-alignment",
-  "published": "2026-12-03T12:00:00+00:00",
-  "summary": "We measure alignment through static evals, monitoring during training and deployment, and adversarial auditing. We explain what each approach can reveal and where it falls short.",
-  "source": "OpenAI News",
-  "tier": "T1"
- },
- {
-  "title": "Amazon bans AI toys that taught kids about bondage and finding knives",
-  "url": "https://www.theverge.com/tech/1049434/amazon-ai-chatbot-toys-removed-safety-concerns",
-  "published": "2026-12-03T11:24:27-05:00",
-  "summary": "Amazon is cracking down on the sale of AI-enabled toys after researchers found that several examples didn't have appropriate guardrails for interacting with children. The retail giant says sellers of AI toys will now be required to proactively obtain its approval before listing the products, and the US PIRG Education Fund reports that Amazon is […]",
-  "source": "The Verge · AI",
-  "tier": "T2"
- },
- {
-  "title": "Pillsbury is rethinking access to its collective legal knowledge",
-  "url": "https://openai.com/business/customer-stories/pillsbury",
-  "published": "2026-12-03T08:00:00+00:00",
-  "summary": "Chief AI Officer Oz Benamram explains how AI could help lawyers draw on the firm’s prior work while keeping legal judgment in their hands.",
-  "source": "OpenAI News",
-  "tier": "T1"
- },
- {
-  "title": "[AINews] NSA, Frontier Labs, and Hyperscalers Raise Highest Alert to Move to Post-Quantum Cryptography Now",
-  "url": "https://latent.space/p/ainews-nsa-frontier-labs-and-hyperscalers-raise-highest-alert-to-move-to-post-quantum-cryptography-n/",
-  "published": "2026-12-03T06:03:43+00:00",
-  "summary": "December 2, 2026 — Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI, and Oracle on transition to post-quantum cryptography based on Private AI disclosures prompt an urgent encryption advisory.",
-  "source": "Latent Space",
-  "tier": "T2"
- },
- {
-  "title": "Quoting Matthew Prince",
-  "url": "https://simonwillison.net/2026/Dec/3/matthew-prince/",
-  "published": "2026-12-03T05:06:41+00:00",
-  "summary": "Do not ignore this. Do not underestimate it. Yes, we were briefed on something. Yes, it’s a big deal. No, we can’t give you all the details yet. But it is urgent to move encrypted systems to post-quantum (maybe more appropriately called post-AI) standards. — Matthew Prince , Cloudflare CEO, on the Joint statement from Amazon, Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI, and Oracle on transition to post-quantum cryptography Tags: apple , anthropic , encryption , openai , oracle , microsoft , security , google , ai-security-research , amazon , cloudflare",
-  "source": "Simon Willison",
-  "tier": "T2"
- },
- {
-  "title": "VisionPsy2: Pushing the Sub-1B Frontier for On-Device VLMs",
-  "url": "https://huggingface.co/blog/qvac/visionpsy2-blog",
-  "published": "2026-12-03T05:01:31+00:00",
-  "summary": "",
-  "source": "Hugging Face Blog",
+  "title": "BAIR at NeurIPS 2026",
+  "url": "https://bair.berkeley.edu/blog/2026/12/04/bair-at-neurips-2026/",
+  "published": "2026-12-04T01:00:00-08:00",
+  "summary": "--> The Conference on Neural Information Processing Systems (NeurIPS) takes place December 6–12, 2026, in Sydney, Australia, with satellite sites in Atlanta and Paris running December 9–13. BAIR faculty, postdocs and students will be presenting research at various sessions, including five oral presentations and 12 spotlight papers. See below for the full schedule of sessions with BAIR members, including papers co-authored with collaborators at other universities and companies. .neurips { font-size: 0.95rem; text-align: left; } .neurips [hidden] { display: none !important; } .neurips p, .neurips ul, .neurips li { text-align: left; } .neurips a { word-break: break-word; } .neurips-sans, .neuri",
+  "source": "Berkeley AI Research",
   "tier": "T1"
  }
 ]
