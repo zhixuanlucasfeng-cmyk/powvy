@@ -13,22 +13,33 @@
 ![Android 9+](https://img.shields.io/badge/Android-9%2B-3ddc84)
 ![No root](https://img.shields.io/badge/root-not%20needed-00e5ff)
 
-**[Website](https://homedroid.seltiv.com/) · [Video guides](https://homedroid.seltiv.com/guides/) · [Download 0.9.8.2 beta](https://github.com/sudiptacmd/homedroid/releases/tag/v0.9.8.2-beta) · [Desktop companion](#homedroid-desktop) · [Send feedback](https://github.com/sudiptacmd/homedroid/issues/new/choose)**
+**[Website](https://homedroid.seltiv.com/) · [Video guides](https://homedroid.seltiv.com/guides/) · [Download 1.0.0](https://github.com/sudiptacmd/homedroid/releases/tag/v1.0.0) · [Desktop companion](#homedroid-desktop) · [Send feedback](https://github.com/sudiptacmd/homedroid/issues/new/choose)**
 
 That phone in your drawer still has a CPU, a camera, Wi-Fi and storage. It can do more than
 hold a charge badly. **Homedroid turns an old Android phone into a self-hosted home server**:
 Jellyfin, a NAS for USB drives and microSD cards, photo backup, web apps, local AI and home
 automation. Install one APK, start the server, open the web dashboard. **No root or Termux.**
 
-In **0.9.6 beta**, it also earns its place on the desk: a standby clock, a MacroPads button
+Since **0.9.6**, it also earns its place on the desk: a standby clock, a MacroPads button
 deck and a wireless webcam through Homedroid Desktop. Free software, built by Sudipta Goswami.
+
+## Who Homedroid is for
+
+- **A personal file server without a PC running 24/7.** Turn an old Android phone into a home NAS for documents, photos, and backups. Access your files on your home network without paying to keep a desktop PC powered on around the clock.
+- **A second life for spare Android phones.** Give the phone collecting dust in a drawer a new job as a home server for file sharing, Jellyfin, or photo backups.
+- **Self-hosted tools for small teams.** Run lightweight internal web apps, team dashboards, and intranet pages for your small business on a spare Android phone. Your team can open them in a browser on the office network.
 
 <img src="docs/screenshots/dashboard-overview-dark.png" width="1000" alt="Homedroid 0.9.6 web dashboard: an old Android phone home server, Forest theme, server health and live vitals">
 
 *Phone screenshots are from an emulator. Dashboard screenshots use the actual dashboard with
-mock API data, not hardware benchmarks. Last updated: 5 December 2026.*
+mock API data, not hardware benchmarks. Last updated: 7 December 2026.*
 
 ## What’s new
+
+**1.0.0** is the first stable release. Minecraft (Paper) lets you pick the Paper version, with the
+matching Java runtime and one-tap EULA acceptance. It also fixes Immich's Valkey crash-loop on some
+ARM64 kernels and Syncthing's hanging web UI, and adds Arabic to the phone app. See the
+[release notes](docs/releases/v1.0.0.md).
 
 **0.9.8.2 beta** adds Android 9 support, filex, Minecraft (Paper), and batch transfers in Direct
 Share. Safari can receive large files over trusted HTTPS. This beta also fixes Jellyfin artwork
@@ -70,24 +81,24 @@ release.
 
 ## Download
 
-Homedroid is **0.9.8.2 beta**. Android 9+ is required. Use ARM64 for most modern phones;
+Homedroid is **1.0.0**. Android 9+ is required. Use ARM64 for most modern phones;
 Immich and local llama.cpp need 64-bit. Per-ABI APKs are about 50 to 60 MB and the universal
 APK is larger. Apps and AI models download separately.
 
 | Phone | APK |
 |---|---|
-| Most phones, 64-bit ARM | [homedroid-0.9.8.2-beta-arm64-v8a.apk](https://github.com/sudiptacmd/homedroid/releases/download/v0.9.8.2-beta/homedroid-0.9.8.2-beta-arm64-v8a.apk) |
-| Older 32-bit ARM phones | [homedroid-0.9.8.2-beta-armeabi-v7a.apk](https://github.com/sudiptacmd/homedroid/releases/download/v0.9.8.2-beta/homedroid-0.9.8.2-beta-armeabi-v7a.apk) |
-| x86_64 emulators / compatible Chromebooks | [homedroid-0.9.8.2-beta-x86_64.apk](https://github.com/sudiptacmd/homedroid/releases/download/v0.9.8.2-beta/homedroid-0.9.8.2-beta-x86_64.apk) |
-| Not sure; larger download | [homedroid-0.9.8.2-beta-universal.apk](https://github.com/sudiptacmd/homedroid/releases/download/v0.9.8.2-beta/homedroid-0.9.8.2-beta-universal.apk) |
+| Most phones, 64-bit ARM | [homedroid-1.0.0-arm64-v8a.apk](https://github.com/sudiptacmd/homedroid/releases/download/v1.0.0/homedroid-1.0.0-arm64-v8a.apk) |
+| Older 32-bit ARM phones | [homedroid-1.0.0-armeabi-v7a.apk](https://github.com/sudiptacmd/homedroid/releases/download/v1.0.0/homedroid-1.0.0-armeabi-v7a.apk) |
+| x86_64 emulators / compatible Chromebooks | [homedroid-1.0.0-x86_64.apk](https://github.com/sudiptacmd/homedroid/releases/download/v1.0.0/homedroid-1.0.0-x86_64.apk) |
+| Not sure; larger download | [homedroid-1.0.0-universal.apk](https://github.com/sudiptacmd/homedroid/releases/download/v1.0.0/homedroid-1.0.0-universal.apk) |
 
 Open the APK on the phone and allow installation from your browser or file manager, or run:
 
 ```sh
-adb install homedroid-0.9.8.2-beta-arm64-v8a.apk
+adb install homedroid-1.0.0-arm64-v8a.apk
 ```
 
-Check APK downloads against [SHA256SUMS](https://github.com/sudiptacmd/homedroid/releases/download/v0.9.8.2-beta/SHA256SUMS).
+Check APK downloads against [SHA256SUMS](https://github.com/sudiptacmd/homedroid/releases/download/v1.0.0/SHA256SUMS).
 Signed releases install over earlier signed releases and keep your apps and data.
 **Updating Homedroid:** dashboard → Settings → App updates. Android may ask for confirmation
 on the phone. **Updating installed server apps:** use their Update button in Apps or Modules.
@@ -98,12 +109,12 @@ The companion is a small Rust binary, about 1 MB on Linux, with no separate lang
 Unpack it and run `homedroid-desktop` (`homedroid-desktop.exe` on Windows). With no arguments,
 it opens a local control page at `http://127.0.0.1:8891`.
 
-| Computer | 0.9.6 beta download |
+| Computer | 0.9.6 or newer download |
 |---|---|
-| Linux x86_64 | [homedroid-desktop-v0.9.8.2-beta-linux-x86_64.tar.gz](https://github.com/sudiptacmd/homedroid/releases/download/v0.9.8.2-beta/homedroid-desktop-v0.9.8.2-beta-linux-x86_64.tar.gz) |
-| Linux ARM64 | [homedroid-desktop-v0.9.8.2-beta-linux-aarch64.tar.gz](https://github.com/sudiptacmd/homedroid/releases/download/v0.9.8.2-beta/homedroid-desktop-v0.9.8.2-beta-linux-aarch64.tar.gz) |
-| Windows x86_64 | [homedroid-desktop-v0.9.8.2-beta-windows-x86_64.zip](https://github.com/sudiptacmd/homedroid/releases/download/v0.9.8.2-beta/homedroid-desktop-v0.9.8.2-beta-windows-x86_64.zip) |
-| macOS Intel + Apple Silicon | [homedroid-desktop-v0.9.8.2-beta-macos-universal.tar.gz](https://github.com/sudiptacmd/homedroid/releases/download/v0.9.8.2-beta/homedroid-desktop-v0.9.8.2-beta-macos-universal.tar.gz) |
+| Linux x86_64 | [homedroid-desktop-v1.0.0-linux-x86_64.tar.gz](https://github.com/sudiptacmd/homedroid/releases/download/v1.0.0/homedroid-desktop-v1.0.0-linux-x86_64.tar.gz) |
+| Linux ARM64 | [homedroid-desktop-v1.0.0-linux-aarch64.tar.gz](https://github.com/sudiptacmd/homedroid/releases/download/v1.0.0/homedroid-desktop-v1.0.0-linux-aarch64.tar.gz) |
+| Windows x86_64 | [homedroid-desktop-v1.0.0-windows-x86_64.zip](https://github.com/sudiptacmd/homedroid/releases/download/v1.0.0/homedroid-desktop-v1.0.0-windows-x86_64.zip) |
+| macOS Intel + Apple Silicon | [homedroid-desktop-v1.0.0-macos-universal.tar.gz](https://github.com/sudiptacmd/homedroid/releases/download/v1.0.0/homedroid-desktop-v1.0.0-macos-universal.tar.gz) |
 
 [All releases](https://github.com/sudiptacmd/homedroid/releases) ·
 [Desktop setup and permissions](desktop/README.md) ·
@@ -209,7 +220,7 @@ each module card, and the phone app on each app.
 | Syncthing | 40–150 MB | medium | Grows with the number of files it keeps in sync. Scanning and hashing new or changed files keeps a core busy for a while. |
 | Vaultwarden | 30–90 MB | low | About 32 MB idle; rises briefly during Argon2 logins or vault sync. |
 | filex | 70–200 MB | medium | About 70 MB idle. After large uploads, indexing for search and making thumbnails keep a core busy for a while. |
-| Minecraft (Paper) | up to 1 GB heap + Java overhead | high | World generation raises CPU use. The Java heap is limited to 1 GB by default. |
+| Minecraft (Paper) | up to 1 GB heap + Java overhead | high | World generation raises CPU use. The Java heap is 1 GB by default; change it in the server settings. |
 
 Homedroid itself takes about 75 MB. As a rule of thumb, a phone with 3 GB of RAM runs the file
 server, Jellyfin, qBittorrent and a few small services comfortably. Add the whole media
@@ -234,8 +245,8 @@ also available in Brazilian Portuguese and Arabic. Arabic uses a right-to-left l
 and fallback. Direct Share, module search and module connection details follow the browser language
 in English, Brazilian Portuguese and Arabic. Most of the dashboard, app library, widget content
 and in-app help remain in English.
-The website homepage and FAQ have English and PT-BR routes with a
-visible language selector.
+The website homepage, FAQ, and community gallery are available in English and
+Brazilian Portuguese through the language selector.
 Coverage and the translation rules are in [docs/i18n.md](docs/i18n.md).
 
 The dashboard ships inside the APK, so it works on your LAN without internet access. Pick
@@ -369,12 +380,13 @@ folder can be moved to an SD card or USB drive. WebDAV sends the password with e
 so use it on a trusted network or through an encrypted tunnel.
 ## Minecraft Java Edition
 
-Install **Minecraft (Paper)** on a 64-bit phone for a Java Edition 1.21.4 server. Read
-[Minecraft’s EULA](https://aka.ms/MinecraftEULA), download `eula.txt` from the **Minecraft**
-folder under Files, change it to `eula=true` if you agree, and upload it back. Once the server
-starts, join the phone's address on TCP port 25565 from a Java Edition 1.21.4 client. Worlds
-and `server.properties` stay in that folder. The default Java heap is 1 GB and the server is
-configured for five players with online authentication.
+Install **Minecraft (Paper)** on a 64-bit phone for a Java Edition server. Pick any Paper
+release (`1.17.1` or newer; Homedroid installs Java 17, 21 or 25 automatically), accept
+[Minecraft’s EULA](https://aka.ms/MinecraftEULA) from the module card (or set `eula=true` in the
+**Minecraft** folder under Files), and join the phone's address on TCP port 25565 from a matching
+Java Edition client. Worlds and `server.properties` stay intact across version changes. Memory,
+player limit, online authentication and server name are settings on the module card; the default
+Java heap is 1 GB.
 
 ## Jellyfin, Immich and home automation
 
@@ -583,24 +595,24 @@ adb install app/build/outputs/apk/release/app-arm64-v8a-release.apk
 On Windows, `tools/dev.ps1` selects already-installed project-local tools. Native build scripts accept ABI
 arguments, for example `native/build-ffmpeg.sh arm64-v8a`. To sign with your own key, copy
 `keystore.properties.example` to `keystore.properties`; otherwise local builds use the debug
-key and cannot update an official signed release. CI tags such as `v0.9.8.2-beta` publish signed
+key and cannot update an official signed release. CI tags such as `v1.0.0` publish signed
 APKs and runtime archives; the Desktop workflow publishes the companion archives.
 
 **Releasing:** download links must never point at files that don't exist yet, so the docs move
 to a release only after it is complete (four APKs, `SHA256SUMS` and the four desktop archives).
 
-1. In the release PR, run `node tools/release-docs.mjs 0.9.6.6-beta --app`. It changes only the
-   app version, not a single download link. Write `docs/releases/v0.9.6.6-beta.md`, the
+1. In the release PR, run `node tools/release-docs.mjs 1.0.1 --app`. It changes only the
+   app version, not a single download link. Write `docs/releases/v1.0.1.md`, the
    changelog entry and the README's "What's new" (the README's download section still shows the
-   previous release). Merge, then push the tag `v0.9.6.6-beta`.
+   previous release). Merge, then push the tag `v1.0.1`.
 2. The Release and Desktop workflows build and upload the files. Each starts the Website and
    Release docs workflows when it is done; the website then links to the newest release that
    has all its files (`release-docs.mjs --releases ... --any` on the copy it deploys, nothing
    committed), and stays on the previous release until then.
-3. When the last file is uploaded, Release docs pushes the branch `docs/release-v0.9.6.6-beta`
+3. When the last file is uploaded, Release docs pushes the branch `docs/release-v1.0.1`
    and prints a link to open its pull request (see the run's summary). Review and merge it: it
    moves the README's and the website's links, labels and dates. A workflow can't open that pull
-   request or push to `main` itself. Locally, `node tools/release-docs.mjs 0.9.6.6-beta` does the
+   request or push to `main` itself. Locally, `node tools/release-docs.mjs 1.0.1` does the
    same; it refuses (exit code 3) and changes nothing while GitHub's release is incomplete.
 
 ```sh
