@@ -46,7 +46,7 @@ The gameplay pictures are from the game's own attract demos, drawn by Rebirth at
 - **Assets anyone can open.** The assets made from your ROM are plain text, images and sound in neutral formats,
   meant to be read and changed.
 
-The goals and rules in full are in [the v1.0.0 manifesto](docs/v1.0.0-manifesto.md).
+What the project is and the principles of its design are in [the manifesto](docs/manifesto.md).
 
 ## Features
 
@@ -57,6 +57,8 @@ All optional, except the map tiles.
 - 3D effects
 - [Mods](docs/mods.md) ([Español](docs/mods.es.md)): music packs, shader filters, sprite sets, languages and physics, installed from the title screen's MODS page
 - [Making mods](docs/modding.md) ([Español](docs/modding.es.md)): a guide to making, testing and publishing mods, with options, tags and previews
+- [Adding to the game](docs/modding-new-things.md) ([Español](docs/modding-new-things.es.md)): new enemies, items, rooms, rules, bosses and ways to play, as data or as code, with [the reference](docs/mod-api/reference.md) of what code is offered
+- Randomizer, as a mod on the MODS page: items, the doors between areas, or a whole new map (from 2.0.0)
 - [RetroArch shader filters](docs/retroarch-shaders.md) ([Español](docs/retroarch-shaders.es.md))
 - [Custom music (MSU-1 packs)](docs/custom-music.md) ([Español](docs/custom-music.es.md))
 - [Samus sprite sets](docs/samus-sprites.md) ([Español](docs/samus-sprites.es.md)): SpriteSomething sheets imported as mods, or sprite sets made by hand
@@ -70,6 +72,8 @@ All optional, except the map tiles.
 - Map tiles (VARIA)
 - Super Metroid Redux's physics, Heavy Physics and weapon cooldowns, as a mod on the MODS page, each an option of it
 - [Classic, GBA and Modern controls](#control-styles)
+- Languages: English, Japanese and Brazilian Portuguese, with Spanish and French from 2.0.0; mods can add more
+- Saved games imported from a cartridge's or an emulator's `.srm` or `.sav` file (from 2.0.0)
 - Auto run
 - Charge saw: the charge at the arm cannon strikes what it touches
 - Clear time to the second
@@ -91,15 +95,19 @@ Each [release](https://github.com/MrJackSpade/SuperMetroidDecomp/releases) carri
 | File | What it is |
 | --- | --- |
 | `SuperMetroid-Rebirth-windows-x64.zip` | Windows |
-| `SuperMetroid-Rebirth-linux-x86_64.tar.gz` | Linux (x86_64) |
+| `SuperMetroid-Rebirth-linux-x86_64.AppImage` | Linux (x86_64), one file to run |
+| `SuperMetroid-Rebirth-linux-x86_64.tar.gz` | Linux (x86_64), an archive |
+| `SuperMetroid-Rebirth-linux-arm64.AppImage` | Linux (ARM64), one file to run |
+| `SuperMetroid-Rebirth-linux-arm64.tar.gz` | Linux (ARM64), an archive |
 | `SuperMetroid-Rebirth-android-arm64.apk` | Android (ARM64), signed |
+| `SuperMetroid-Rebirth-android-diagnostic.apk` | Android, the [performance diagnostic](docs/reporting-issues/README.md#performance-the-diagnostic), for reporting slowness |
 
-Releases named `-test.N` are test builds for playtesting.
+Releases named `-unstable.N` are test builds for playtesting.
 
 ## How to set up and play
 
 You need your own **Super Metroid Japan/USA NTSC v1.0 ROM** (`.smc` or `.sfc`), unheadered or with a 512-byte copier
-header. ZIP archives, PAL images, other revisions and patched ROMs are not supported.
+header, or a ZIP that holds that one ROM. PAL images, other revisions and patched ROMs are not supported.
 
 ### Windows
 
@@ -111,11 +119,14 @@ Keep `SuperMetroidRebirthAssets.exe`, which makes the assets, beside the game.
 
 ### Linux
 
-1. Unpack the archive into a folder of its own: `tar -xzf SuperMetroid-Rebirth-linux-x86_64.tar.gz`.
-2. Start `SuperMetroidRebirth.x86_64`. The first time, choose your ROM.
+1. Put the AppImage in a folder you can write to, let it run (`chmod +x`, or its properties in your file manager) and
+   start it. It makes a folder `SuperMetroidRebirth` beside itself, which holds the game and your saves.
+2. The first time, choose your ROM.
 3. Wait while the game makes its assets from the ROM; a bar shows the progress. The game then begins.
 
-Keep `SuperMetroidRebirthAssets`, which makes the assets, beside the game.
+Or unpack the archive instead (`tar -xzf SuperMetroid-Rebirth-linux-x86_64.tar.gz`), and start
+`SuperMetroidRebirth.x86_64`. Keep `SuperMetroidRebirthAssets`, which makes the assets, beside it. On an ARM64 computer
+take the files named `arm64`.
 
 ### Android
 
@@ -129,12 +140,13 @@ More detail, and what happens after an update, is in [Rebirth setup](godot/REBIR
 
 For help, release announcements and playtesting, [join Discord](https://discord.gg/N2W9pE7qWM). Report bugs through
 [GitHub Issues](https://github.com/MrJackSpade/SuperMetroidDecomp/issues) with the version you
-played, your platform, and how to make the problem happen.
+played, your platform, and how to make the problem happen. For a crash or a slow game, attach the files that
+[Reporting an issue](docs/reporting-issues/README.md) says how to find.
 
 ## Development
 
 - [Setting up the Godot project](godot/README.md): from a fresh clone to the game running in the Godot editor.
-- Rebirth lives in [`godot/`](godot/). Start with [the v1.0.0 manifesto](docs/v1.0.0-manifesto.md),
+- Rebirth lives in [`godot/`](godot/). Start with [the manifesto](docs/manifesto.md),
   [the architecture guide](docs/godot-architecture.md) and [the type system](docs/godot-types.md).
 - The asset extractor, which makes the game's assets from the ROM, lives in [`extractor/`](extractor/).
 - The test fixtures (`glitch-demos/`, `csharp/test-fixtures/`, the Godot glitch fixtures) are kept in Git LFS, and a
