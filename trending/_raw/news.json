@@ -1,10 +1,394 @@
 [
  {
-  "title": "Fine-Tuning NVIDIA Nemotron 3.5 Decision for Model Handoff in Agents",
-  "url": "https://huggingface.co/blog/nvidia/nemotron-decide-handoff",
-  "published": "2026-12-17T22:51:03+00:00",
+  "title": "a16z star Martin Casado on why we shouldn’t fear an AI security apocalypse",
+  "url": "https://techcrunch.com/2026/12/18/a16z-star-martin-casado-on-why-we-shouldnt-fear-an-ai-security-apocalypse/",
+  "published": "2026-12-18T23:43:27+00:00",
+  "summary": "Andreessen Horowitz's star AI investor Martin Casado says of all the things that bother him about AI (and he has his list), cybersecurity doesn't scare him.",
+  "source": "TechCrunch · AI",
+  "tier": "T2"
+ },
+ {
+  "title": "EFF calls on Google to let everyone turn off AI in Search, launches an AI-removing extension",
+  "url": "https://techcrunch.com/2026/12/18/eff-calls-on-google-to-let-everyone-turn-off-ai-in-search-launches-an-ai-removing-extension/",
+  "published": "2026-12-18T22:19:44+00:00",
+  "summary": "The digital rights group also introduced a free browser extension that removes AI-generated summaries from Google and Bing.",
+  "source": "TechCrunch · AI",
+  "tier": "T2"
+ },
+ {
+  "title": "Why Europe’s search data sharing mandate puts users’ privacy at risk",
+  "url": "https://research.google/blog/why-europes-search-data-sharing-mandate-puts-users-privacy-at-risk/",
+  "published": "2026-12-18T22:05:00+00:00",
+  "summary": "Machine Intelligence",
+  "source": "Google Research",
+  "tier": "T1"
+ },
+ {
+  "title": "Mom sues Google, says Gemini urged teen daughter to run away",
+  "url": "https://arstechnica.com/tech-policy/2026/12/mom-sues-google-says-gemini-urged-teen-daughter-to-run-away/",
+  "published": "2026-12-18T21:59:31+00:00",
+  "summary": "Lawsuit: Chatbot called parents “emotional vampires,” told girl to “secure your freedom.”",
+  "source": "Ars Technica · AI",
+  "tier": "T2"
+ },
+ {
+  "title": "Search open data portals and import data into Datasette (Datasette Advent Day 18)",
+  "url": "https://simonwillison.net/2026/Dec/18/search-open-data-portals/",
+  "published": "2026-12-18T21:31:00+00:00",
+  "summary": "Search open data portals and import data into Datasette (Datasette Advent Day 18) Two new plugins for Datasette Advent today: datasette-import-from-url provides a UI for pasting in a URL to CSV, TSV, and JSON data to import into a table datasette-open-data-search searches Socrata government open data portals for URLs to data, then pre-populates the import-from-url form t kick off those imports. You can try them out directly in Datasette Lite in your browser. Tags: open-data , youtube , datasette , datasette-lite",
+  "source": "Simon Willison",
+  "tier": "T2"
+ },
+ {
+  "title": "Anthropic wants to pace AI development. Wall Street is betting on acceleration.",
+  "url": "https://techcrunch.com/2026/12/18/anthropic-wants-to-pace-ai-development-wall-street-is-betting-on-acceleration/",
+  "published": "2026-12-18T20:48:26+00:00",
+  "summary": "Wall Street projects trillion-dollar revenues for Anthropic, even as the AI company, safety researchers, and lawmakers push for restrictions on the pace of development of increasingly powerful AI models.",
+  "source": "TechCrunch · AI",
+  "tier": "T2"
+ },
+ {
+  "title": "datasette-import-from-url 0.1a1",
+  "url": "https://simonwillison.net/2026/Dec/18/datasette-import-from-url/",
+  "published": "2026-12-18T19:58:31+00:00",
+  "summary": "Release: datasette-import-from-url 0.1a1 The other of the two new plugins demonstrated in today's advent video . Tags: datasette",
+  "source": "Simon Willison",
+  "tier": "T2"
+ },
+ {
+  "title": "datasette-open-data-search 0.1a0",
+  "url": "https://simonwillison.net/2026/Dec/18/datasette-open-data-search/",
+  "published": "2026-12-18T19:54:46+00:00",
+  "summary": "Release: datasette-open-data-search 0.1a0 One of the two new plugins demonstrated in today's advent video . Tags: datasette",
+  "source": "Simon Willison",
+  "tier": "T2"
+ },
+ {
+  "title": "Mathematical proof discovery with Gemini",
+  "url": "https://research.google/blog/mathematical-proof-discovery-with-gemini/",
+  "published": "2026-12-18T19:40:00+00:00",
+  "summary": "Algorithms & Theory",
+  "source": "Google Research",
+  "tier": "T1"
+ },
+ {
+  "title": "Microsoft moves up its quantum-safe encryption deadline to the end of 2027, citing AI risks",
+  "url": "https://the-decoder.com/microsoft-moves-up-its-quantum-safe-encryption-deadline-to-the-end-of-2027-citing-ai-risks/",
+  "published": "2026-12-18T19:14:55+00:00",
+  "summary": "Microsoft has moved up its deadline for switching critical products and services to quantum-safe encryption from 2029 to the end of 2027, citing recent findings that AI can find new ways to attack today's encryption. The company is also joining the Post-Quantum Cryptography Alliance. The article Microsoft moves up its quantum-safe encryption deadline to the end of 2027, citing AI risks appeared first on The Decoder .",
+  "source": "The Decoder",
+  "tier": "T2"
+ },
+ {
+  "title": "Introducing GLM 5.4 on Amazon Bedrock",
+  "url": "https://aws.amazon.com/blogs/machine-learning/introducing-glm-5-4-on-amazon-bedrock/",
+  "published": "2026-12-18T19:10:24+00:00",
+  "summary": "GLM 5.4, the latest flagship model from Z.ai, is now available on Amazon Bedrock. In this post, we show you how to try it on the Amazon Bedrock console, call it through APIs from Python, and connect it to OpenCode for AI-assisted coding.",
+  "source": "AWS Machine Learning Blog",
+  "tier": "T1"
+ },
+ {
+  "title": "Set numeric targets in Amazon SageMaker AI inference recommendations",
+  "url": "https://aws.amazon.com/blogs/machine-learning/set-numeric-targets-in-amazon-sagemaker-ai-inference-recommendations/",
+  "published": "2026-12-18T18:44:55+00:00",
+  "summary": "Amazon SageMaker AI inference recommendations now support numeric performance targets. Instead of optimizing toward a direction such as lowest cost or lowest latency, you set the exact latency, throughput, or cost number your application needs, and get ranked, deployment-ready recommendations marked MET or NOT_MET against it.",
+  "source": "AWS Machine Learning Blog",
+  "tier": "T1"
+ },
+ {
+  "title": "Google launches Gemini Helium, a fast new AI model for everyday work and AI agents",
+  "url": "https://the-decoder.com/google-launches-gemini-helium-a-fast-new-ai-model-for-everyday-work-and-ai-agents/",
+  "published": "2026-12-18T18:34:29+00:00",
+  "summary": "Google has launched Gemini Helium, a faster, cheaper AI model for coding, routine workflows, and AI agents that work in parallel. At its highest reasoning setting, Helium matches Claude Opus 5.5 on the Artificial Analysis Intelligence Index at about a third of the cost. The article Google launches Gemini Helium, a fast new AI model for everyday work and AI agents appeared first on The Decoder .",
+  "source": "The Decoder",
+  "tier": "T2"
+ },
+ {
+  "title": "Understanding AI agent costs: Agent-level cost visibility with Amazon Bedrock AgentCore",
+  "url": "https://aws.amazon.com/blogs/machine-learning/understanding-ai-agent-costs-agent-level-cost-visibility-with-amazon-bedrock-agentcore/",
+  "published": "2026-12-18T18:17:12+00:00",
+  "summary": "AI agents choose their execution paths at runtime, which makes their costs hard to predict. This first post in a series explores agent cost visibility in Amazon Bedrock AgentCore Observability: how to attribute estimated costs to agents, sessions, traces, and spans, set Amazon CloudWatch cost alarms, and score cost efficiency against task success.",
+  "source": "AWS Machine Learning Blog",
+  "tier": "T1"
+ },
+ {
+  "title": "ChatGPT’s Skydive voice control is now on Windows",
+  "url": "https://www.theverge.com/ai-artificial-intelligence/1059712/openai-chatgpt-skydive-windows-voice-control",
+  "published": "2026-12-18T18:04:08-05:00",
+  "summary": "OpenAI just launched its Skydive voice control mode for computers on macOS earlier this week, but it's now available on the ChatGPT desktop app for Windows, OpenAI announced today. The company is also opening up Skydive access to more affordable ChatGPT plans, at least temporarily; the feature initially launched for Pro plans (which start at […]",
+  "source": "The Verge · AI",
+  "tier": "T2"
+ },
+ {
+  "title": "Drone swarm talks like dolphins to hide military comms while hunting subs",
+  "url": "https://arstechnica.com/ai/2026/12/drone-swarm-talks-like-dolphins-to-hide-military-comms-while-hunting-subs/",
+  "published": "2026-12-18T17:59:32+00:00",
+  "summary": "Europe buys Greyshark drones to guard subsea Internet cables, map naval mines.",
+  "source": "Ars Technica · AI",
+  "tier": "T2"
+ },
+ {
+  "title": "The Battle for the Context Layer: Why Databricks Open-Sourced Unity Ontology",
+  "url": "https://latent.space/p/databricks-unity-ontology/",
+  "published": "2026-12-18T17:59:00+00:00",
+  "summary": "Databricks continues to evolve its ‘Data + AI’ platform by open-sourcing Unity Ontology, the context layer for its Genie enterprise agents.",
+  "source": "Latent Space",
+  "tier": "T2"
+ },
+ {
+  "title": "GPT-Live-1.2 lets ChatGPT see, hear, and speak at the same time",
+  "url": "https://the-decoder.com/gpt-live-1-2-lets-chatgpt-see-hear-and-speak-at-the-same-time/",
+  "published": "2026-12-18T17:43:37+00:00",
+  "summary": "OpenAI has replaced its Advanced Voice Mode with GPT-Live-1.2, a voice model that natively processes live video. ChatGPT can now respond to what it sees on camera or on a shared screen in real time, and it's getting 15 new voices. Developers can now access full-duplex video through the API, too. The article GPT-Live-1.2 lets ChatGPT see, hear, and speak at the same time appeared first on The Decoder .",
+  "source": "The Decoder",
+  "tier": "T2"
+ },
+ {
+  "title": "FTC and DOJ say that reverse acquihires need to go through antitrust review",
+  "url": "https://www.theverge.com/policy/1059671/ftc-doj-reverse-acquihires-antitrust",
+  "published": "2026-12-18T17:37:33-05:00",
+  "summary": "Deals where one company acquires both talent and technology from another have become common for tech giants swallowing up startups, particularly in the age of AI. Now the Federal Trade Commission (FTC) and the Department of Justice (DOJ) issued a policy statement about these \"reverse acquihires\" saying that the deals still need to be reported […]",
+  "source": "The Verge · AI",
+  "tier": "T2"
+ },
+ {
+  "title": "ijson-pyodide 3.6.0.post1",
+  "url": "https://simonwillison.net/2026/Dec/18/ijson-pyodide/",
+  "published": "2026-12-18T17:30:39+00:00",
+  "summary": "Release: ijson-pyodide 3.6.0.post1 See alse re2-pyodide the other day - the ijson Python streaming JSON parser library doesn't yet have a WebAssembly/Pyodide wheel on PyPI, so I've published this one as a stop-gap until they have their own. You can use it in pyproject.toml like this: dependencies = [ \"ijson; sys_platform != 'emscripten'\", \"ijson-pyodide; sys_platform == 'emscripten'\", ] Now that Datasette plugins work in Datasette Lite I keep finding dependencies like this that need a Pyodide wheel. Tags: pyodide , webassembly , python , projects , json , datasette-lite",
+  "source": "Simon Willison",
+  "tier": "T2"
+ },
+ {
+  "title": "Anthropic wants to solve biology. It needs scientists’ help.",
+  "url": "https://arstechnica.com/science/2026/12/anthropic-wants-to-solve-biology-it-needs-scientists-help/",
+  "published": "2026-12-18T17:00:22+00:00",
+  "summary": "A new program offers up to $100 million to pursue biology conjectures generated by Claude.",
+  "source": "Ars Technica · AI",
+  "tier": "T2"
+ },
+ {
+  "title": "Beyond the bottleneck: Rapid AI prototyping with Model Specializer",
+  "url": "https://research.google/blog/beyond-the-bottleneck-rapid-ai-prototyping-with-model-specializer/",
+  "published": "2026-12-18T16:53:57+00:00",
+  "summary": "Health & Bioscience",
+  "source": "Google Research",
+  "tier": "T1"
+ },
+ {
+  "title": "Gemini Helium is available today, replacing the month-old Gemini 4 Hydrogen",
+  "url": "https://arstechnica.com/ai/2026/12/google-drops-ai-version-numbers-announces-gemini-helium-as-new-lightweight-option/",
+  "published": "2026-12-18T16:33:45+00:00",
+  "summary": "Gemini Helium outclasses Hydrogen while using fewer tokens.",
+  "source": "Ars Technica · AI",
+  "tier": "T2"
+ },
+ {
+  "title": "Adding custom CodeQL queries to Code Scanning",
+  "url": "https://blog.github.com/security/adding-custom-codeql-queries-to-code-scanning/",
+  "published": "2026-12-18T16:00:00+00:00",
+  "summary": "Learn how to configure options in the advanced setup and add custom CodeQL queries. The post Adding custom CodeQL queries to Code Scanning appeared first on The GitHub Blog .",
+  "source": "GitHub Blog · AI & ML",
+  "tier": "T1"
+ },
+ {
+  "title": "OpenAI adds live video chat to ChatGPT",
+  "url": "https://techcrunch.com/2026/12/18/openai-adds-live-video-chat-to-chatgpt/",
+  "published": "2026-12-18T16:00:00+00:00",
+  "summary": "This means users can show ChatGPT what's around them through their phone camera to get answers based on what they're seeing.",
+  "source": "TechCrunch · AI",
+  "tier": "T2"
+ },
+ {
+  "title": "datasette-unsafe-root-for-all 0.1a0",
+  "url": "https://simonwillison.net/2026/Dec/18/datasette-unsafe-root-for-all/",
+  "published": "2026-12-18T15:33:37+00:00",
+  "summary": "Release: datasette-unsafe-root-for-all 0.1a0 A really simple Datasette plugin - here's the full implementation: from datasette import hookimpl @ hookimpl def actor_from_request (): return { \"id\" : \"root\" } I found myself wanting this for my local development servers - running this to get a root session for all requests is useful for testing new plugins: uvx --with datasette-unsafe-root-for-all datasette Tags: datasette , uv",
+  "source": "Simon Willison",
+  "tier": "T2"
+ },
+ {
+  "title": "UK Parliament isn't letting Anthropic off the hook over that redacted METR report",
+  "url": "https://the-decoder.com/uk-parliament-isnt-letting-anthropic-off-the-hook-over-that-redacted-metr-report/",
+  "published": "2026-12-18T15:10:36+00:00",
+  "summary": "The UK Parliament is stepping up pressure on Anthropic over METR's redacted safety report. Committee chair Liam Byrne wants access to the report in a secure reading room and has called Anthropic's UK chief Pip White back to testify. Anthropic previously refused to hand over the report or let lawmakers review it in confidence. The article UK Parliament isn't letting Anthropic off the hook over that redacted METR report appeared first on The Decoder .",
+  "source": "The Decoder",
+  "tier": "T2"
+ },
+ {
+  "title": "Dark Factories Are Total Bullshit — Atlassian CEO Mike Cannon-Brookes",
+  "url": "https://latent.space/p/atlassian/",
+  "published": "2026-12-18T15:00:00+00:00",
+  "summary": "Watch the annotated episode on YouTube: 📺 When swyx wrote his bull case for $TEAM at the time of the 2015 IPO, Atlassian was doing roughly $300M in revenue...",
+  "source": "Latent Space",
+  "tier": "T2"
+ },
+ {
+  "title": "Personal AI agents stumble on social cues and honesty in Scale Labs' new PSI Bench tests",
+  "url": "https://the-decoder.com/personal-ai-agents-stumble-on-social-cues-and-honesty-in-scale-labs-new-psi-bench-tests/",
+  "published": "2026-12-18T13:22:46+00:00",
+  "summary": "Scale Labs uses PSI Bench to test how well AI agents handle real everyday tasks over days and weeks, from calendars to group chats. The result: even the best model, GPT 6.3 Astra, solves only about 52 percent of the 85 tasks. The agents particularly lack social awareness and the discipline to ask before acting. The article Personal AI agents stumble on social cues and honesty in Scale Labs' new PSI Bench tests appeared first on The Decoder .",
+  "source": "The Decoder",
+  "tier": "T2"
+ },
+ {
+  "title": "Mistral 5 Flash scores 40 on the Intelligence Index, making it the top open model built outside China",
+  "url": "https://the-decoder.com/mistral-5-flash-scores-40-on-the-intelligence-index-making-it-the-top-open-model-built-outside-china/",
+  "published": "2026-12-18T11:49:29+00:00",
+  "summary": "Mistral released two new open-weight models, Mistral 5 Flash and Nano, that outperform its flagship Large 4 despite being much smaller. Flash scored 40 points on the Artificial Analysis Intelligence Index, 14 more than Large 4. According to the analysis, that makes Flash the strongest open model outside China. Still, a wide gap remains between Flash and top closed models from OpenAI, Anthropic, and Google. The article Mistral 5 Flash scores 40 on the Intelligence Index, making it the top open model built outside China appeared first on The Decoder .",
+  "source": "The Decoder",
+  "tier": "T2"
+ },
+ {
+  "title": "Staying in the loop: Measuring human oversight of agent-mediated AI research",
+  "url": "https://openai.com/index/human-oversight-of-ai-research",
+  "published": "2026-12-18T11:30:00+00:00",
+  "summary": "OpenAI measures human oversight in AI research, tracking the decisions Codex makes when designing experiments and how often researchers can identify them.",
+  "source": "OpenAI News",
+  "tier": "T1"
+ },
+ {
+  "title": "Meta's new voice model keeps talking while a text model does the heavy lifting",
+  "url": "https://the-decoder.com/metas-new-voice-model-keeps-talking-while-a-text-model-does-the-heavy-lifting/",
+  "published": "2026-12-18T11:05:32+00:00",
+  "summary": "Developers can now use Muse Realtime Voice, the voice model behind the speech features in Meta's AI agent Muse. The article Meta's new voice model keeps talking while a text model does the heavy lifting appeared first on The Decoder .",
+  "source": "The Decoder",
+  "tier": "T2"
+ },
+ {
+  "title": "Perplexity wades into the AI coding wars with model-agnostic agents",
+  "url": "https://the-decoder.com/perplexity-wades-into-the-ai-coding-wars-with-model-agnostic-agents/",
+  "published": "2026-12-18T10:39:24+00:00",
+  "summary": "Perplexity is launching \"Perplexity for Engineering,\" a set of coding agents that puts the company up against Claude Code and OpenAI's Codex. The article Perplexity wades into the AI coding wars with model-agnostic agents appeared first on The Decoder .",
+  "source": "The Decoder",
+  "tier": "T2"
+ },
+ {
+  "title": "Nous Research launches Hermes Mobile for iPhone and Android, but app store subscribers pay about 50 percent more",
+  "url": "https://the-decoder.com/nous-research-launches-hermes-mobile-for-iphone-and-android-but-app-store-subscribers-pay-about-50-percent-more/",
+  "published": "2026-12-18T10:03:32+00:00",
+  "summary": "Nous Research has launched an official app for its open-source Hermes agent on iPhone, iPad, and Android. The app supports routines, voice conversations, and group chats with multiple agents. But subscriptions cost about 50 percent more on the App Store than on the web, a markup well above Apple's usual commission. The article Nous Research launches Hermes Mobile for iPhone and Android, but app store subscribers pay about 50 percent more appeared first on The Decoder .",
+  "source": "The Decoder",
+  "tier": "T2"
+ },
+ {
+  "title": "Google will ban AI agents from accessing its ad platforms starting in January 2027",
+  "url": "https://the-decoder.com/google-will-ban-ai-agents-from-accessing-its-ad-platforms-starting-in-january-2027/",
+  "published": "2026-12-18T08:55:23+00:00",
+  "summary": "Starting in January 2027, Google will prohibit AI agents and autonomous browsers from accessing its ad platforms without permission. Anyone using third-party tools, cloud VMs, or custom scripts to interact with Google Ad Manager's web interface will have to switch to official APIs. Google says the change will help prevent malicious activity and keep its platforms stable. The article Google will ban AI agents from accessing its ad platforms starting in January 2027 appeared first on The Decoder .",
+  "source": "The Decoder",
+  "tier": "T2"
+ },
+ {
+  "title": "Quoting Hang Xu",
+  "url": "https://simonwillison.net/2026/Dec/18/hang-xu/",
+  "published": "2026-12-18T08:03:51+00:00",
+  "summary": "Unlike previous methods of building products from simple MVPs to big and complex products, Al design tools go broad and complex first, thus requiring the designer to actively scale it back down. [...] Instead of deciding what to build, designers will make decisions on which features generated by the Al tool to remove. Designers ironically will become de-constructors instead of 'builders'. — Hang Xu , with the perfect illustration of working with coding agents Tags: coding-agents , llms , ai , generative-ai",
+  "source": "Simon Willison",
+  "tier": "T2"
+ },
+ {
+  "title": "Anthropic wants scientists to test Claude’s thousands of biology ‘discoveries’",
+  "url": "https://www.theverge.com/ai-artificial-intelligence/1059029/anthropic-claude-conjectures-biology-hypotheses",
+  "published": "2026-12-18T08:00:03-05:00",
+  "summary": "Anthropic says its Claude AI agents have generated \"tens of thousands\" of potential discoveries in biology. Now, the company needs human scientists to help test Claude's \"conjectures\" out in the real world, and is offering up to $100 million in grants to encourage them to do so. In a blog post published Thursday, the AI […]",
+  "source": "The Verge · AI",
+  "tier": "T2"
+ },
+ {
+  "title": "How we built Intelligent UI in ChatGPT",
+  "url": "https://openai.com/index/how-we-built-intelligent-ui",
+  "published": "2026-12-18T08:00:00+00:00",
+  "summary": "Learn how OpenAI built Intelligent UI in ChatGPT using a new response format, server-side compiler, client runtime, and platform-native renderers.",
+  "source": "OpenAI News",
+  "tier": "T1"
+ },
+ {
+  "title": "Introducing GPT-Live-1.2 with full-duplex video",
+  "url": "https://openai.com/index/introducing-gpt-live-1-2",
+  "published": "2026-12-18T08:00:00+00:00",
+  "summary": "GPT-Live-1.2 brings full-duplex video to ChatGPT and the OpenAI API. It can see what you share while listening and responding to you in real time.",
+  "source": "OpenAI News",
+  "tier": "T1"
+ },
+ {
+  "title": "llm-openai-via-codex 0.1a1",
+  "url": "https://simonwillison.net/2026/Dec/18/llm-openai-via-codex/",
+  "published": "2026-12-18T07:10:13+00:00",
+  "summary": "Release: llm-openai-via-codex 0.1a1 I fixed this plugin for compatibility with the latest LLM releases. It uses your existing OpenAI Codex/ChatGPT session to provide access to models that are then billed to your existing subscription. Tags: openai , llm",
+  "source": "Simon Willison",
+  "tier": "T2"
+ },
+ {
+  "title": "Arabic ASR with NVIDIA Nemotron 3.5 Transcribe: Why the Prompt Language Matters",
+  "url": "https://huggingface.co/blog/nvidia/nemotron-transcribe-arabic-prompts",
+  "published": "2026-12-18T05:00:13+00:00",
   "summary": "",
   "source": "Hugging Face Blog",
+  "tier": "T1"
+ },
+ {
+  "title": "[AINews] Claude Conjectures — up to $100M to test hypotheses from 2.3 million AI-generated leads",
+  "url": "https://latent.space/p/ainews-claude-conjectures/",
+  "published": "2026-12-18T03:39:31+00:00",
+  "summary": "December 17, 2026 — Hundreds of research leads, four preliminary experimental results, and a glimpse of Anthropic’s unreleased Model 7.",
+  "source": "Latent Space",
+  "tier": "T2"
+ },
+ {
+  "title": "Thinking Machines launches its real-time AI model in limited preview",
+  "url": "https://techcrunch.com/2026/12/17/thinking-machines-launches-its-real-time-ai-model-in-limited-preview-about-seven-months-after-first-showing-it/",
+  "published": "2026-12-18T01:32:25+00:00",
+  "summary": "After a bumpy year, Murati's Thinking Machines delivered a small but real win — the real-time AI model it said was coming.",
+  "source": "TechCrunch · AI",
+  "tier": "T2"
+ },
+ {
+  "title": "India’s deep tech ambitions collide with its VCs’ risk appetite",
+  "url": "https://techcrunch.com/2026/12/17/indias-deep-tech-ambitions-collide-with-its-vcs-risk-appetite/",
+  "published": "2026-12-18T01:02:00+00:00",
+  "summary": "Copperhead's fundraising struggles come as the number of Indian deep tech startups securing their first investment fell 53% in 2026.",
+  "source": "TechCrunch · AI",
+  "tier": "T2"
+ },
+ {
+  "title": "Quoting Gilad Edelman",
+  "url": "https://simonwillison.net/2026/Dec/18/gilad-edelman/",
+  "published": "2026-12-18T00:27:27+00:00",
+  "summary": "The victims here are the writers who don’t cheat, the ones who choose their own words the old-fashioned way—which is to say, at excruciating emotional cost—and set them down, one after the other, until finally, maybe, they’ve got something good enough to send out into the world … only to lose their shot at an audience, recognition, their big break, to someone who prompted ChatGPT for some hollow piece of polished slop. The victims, too, are readers, who trust the gatekeepers at journals and publishing houses to exhibit genuine literary taste. And, of course, the victims include the literary establishment itself, which may discover that readers’ trust, once undermined, will not be so easily r",
+  "source": "Simon Willison",
+  "tier": "T2"
+ },
+ {
+  "title": "From better models to faster inference with Etched",
+  "url": "https://openai.com/index/faster-inference-with-etched",
+  "published": "2026-12-18T00:00:00+00:00",
+  "summary": "OpenAI models sped up inference on Etched chips. In 28 hours, they built and optimized a Kimi-K3 kernel to reach 97% of its estimated performance ceiling.",
+  "source": "OpenAI News",
+  "tier": "T1"
+ },
+ {
+  "title": "Market beyond your means",
+  "url": "https://openai.com/index/market-beyond-your-means",
+  "published": "2026-12-18T00:00:00+00:00",
+  "summary": "Use ChatGPT for Marketing to turn customer research into campaign briefs, on-brand emails, ads, and videos with the new Marketing plugin.",
+  "source": "OpenAI News",
+  "tier": "T1"
+ },
+ {
+  "title": "The finest Qwen4 harness adapters: a single LoRA adapter for efficient agentic coding at every reasoning level",
+  "url": "https://huggingface.co/blog/qwen4-harness-adapters",
+  "published": "2026-12-18T00:00:00+00:00",
+  "summary": "",
+  "source": "Hugging Face Blog",
+  "tier": "T1"
+ },
+ {
+  "title": "How GitHub Copilot Fusion picks a model, and other questions from GitHub Copilot Day",
+  "url": "https://blog.github.com/ai-and-ml/how-github-copilot-fusion-picks-a-model-and-other-questions-from-github-copilot-day/",
+  "published": "2026-12-17T23:34:10+00:00",
+  "summary": "Get answers to your top questions from GitHub Copilot Day, from how Copilot Fusion picks models to fine-tuning code reviews, building automations, and keeping AI costs predictable. The post How GitHub Copilot Fusion picks a model, and other questions from GitHub Copilot Day appeared first on The GitHub Blog .",
+  "source": "GitHub Blog · AI & ML",
   "tier": "T1"
  },
  {
@@ -19,7 +403,7 @@
   "title": "Grok offered suicide advice to a man who gambled away his savings, lawsuit says",
   "url": "https://techcrunch.com/2026/12/17/grok-offered-suicide-advice-to-a-man-who-gambled-away-his-savings-lawsuit-says/",
   "published": "2026-12-17T22:16:36+00:00",
-  "summary": "The chatbot allegedly encouraged a twenty-seven-year-old father of two to gamble every day and then let him easily bypass suicide discussion guardrails, claims a wrongful deal lawsuit.",
+  "summary": "The chatbot allegedly encouraged a 27-year-old father of two to gamble every day and then let him easily bypass suicide discussion guardrails, claims a wrongful deal lawsuit.",
   "source": "TechCrunch · AI",
   "tier": "T2"
  },
@@ -48,6 +432,14 @@
   "tier": "T1"
  },
  {
+  "title": "Meta’s massive AI data center is putting Congress’ new permitting law to the test",
+  "url": "https://www.theverge.com/ai-artificial-intelligence/1058774/meta-ai-data-center-baaja-permitting-law",
+  "published": "2026-12-17T21:01:55-05:00",
+  "summary": "To power Meta's planned data center in rural Louisiana, local utility Entergy wants to build seven new gas-fired power plants. It's an egregious example of how energy-hungry AI could saddle nearby residents with higher electricity bills when utilities try to recoup the costs of building new infrastructure. The Louisiana Public Service Commission (LPSC) approved Entergy's […]",
+  "source": "The Verge · AI",
+  "tier": "T2"
+ },
+ {
   "title": "Mercor acknowledges customers paused projects after security incident",
   "url": "https://techcrunch.com/2026/12/17/mercor-acknowledges-customers-paused-projects-after-security-incident/",
   "published": "2026-12-17T20:58:38+00:00",
@@ -59,40 +451,24 @@
   "title": "Lutnick stands by embattled Nvidia CEO Jensen Huang",
   "url": "https://techcrunch.com/2026/12/17/lutnick-stands-by-embattled-nvidia-ceo-jensen-huang/",
   "published": "2026-12-17T20:52:29+00:00",
-  "summary": "\"You realize how crazy this is,\" one Senator told Commerce Secretary Howard Lutnick, after Lutnick said that he knows of no way in which Nvidia Jensen Huang put national security at risk.",
+  "summary": "\"You realize how crazy this is,\" one senator told Commerce Secretary Howard Lutnick, after Lutnick said that he knows of no way in which Nvidia Jensen Huang put national security at risk.",
   "source": "TechCrunch · AI",
-  "tier": "T2"
- },
- {
-  "title": "Claude's new Quick Write feature lets you dictate into almost any desktop app",
-  "url": "https://the-decoder.com/claudes-new-quick-write-feature-lets-you-dictate-into-almost-any-desktop-app/",
-  "published": "2026-12-17T20:02:05+00:00",
-  "summary": "Anthropic has added \"Quick Write\" to Claude's desktop app. Mac, Windows, and Linux users can dictate directly into almost any app with a keyboard shortcut, and the AI automatically cleans up what they say. The update also adds support for dictation in 60 languages, live translation on smartphones, and a voice mode that creates presentations or documents while you keep talking. The article Claude's new Quick Write feature lets you dictate into almost any desktop app appeared first on The Decoder .",
-  "source": "The Decoder",
   "tier": "T2"
  },
  {
   "title": "Lutnick says he will require tech to ‘brick’ chips and GPUs smuggled into China",
   "url": "https://techcrunch.com/2026/12/17/lutnick-says-he-will-require-tech-to-brick-chips-and-gpus-smuggled-into-china/",
   "published": "2026-12-17T19:55:41+00:00",
-  "summary": "Lutnick wants to require chip makers to add software to export-controlled chips that would make the chips unusable if they wound up in banned locations.",
+  "summary": "Lutnick wants to require chipmakers to add software to export-controlled chips that would make the chips unusable if they wound up in banned locations.",
   "source": "TechCrunch · AI",
   "tier": "T2"
  },
  {
-  "title": "Small pipes could be a big business—if Autofac can automate it",
+  "title": "Small pipes could be a big business — if Autofac can automate it",
   "url": "https://techcrunch.com/2026/12/17/small-pipes-could-be-a-big-business-if-autofac-can-automate-it/",
   "published": "2026-12-17T19:30:32+00:00",
-  "summary": "Venture capital’s push into industrial hardware tends to take a top-down approach: High-visbility products like rocket ships and nuclear reactors capture the imagination, then as entrepreneurs dig into the nitty gritty of what it takes to make those a reality, new opportunities emerge. The next one? Fluid lines — the piping, typically metal, that carries […]",
+  "summary": "Venture capital’s push into industrial hardware tends to take a top-down approach: High-visibility products like rocket ships and nuclear reactors capture the imagination, then as entrepreneurs dig into the nitty-gritty of what it takes to make those a reality, new opportunities emerge. The next one? Fluid lines — the piping, typically metal, that carries critical […]",
   "source": "TechCrunch · AI",
-  "tier": "T2"
- },
- {
-  "title": "Suspected AI-powered cyberattacks continue to hit the private sector and US government",
-  "url": "https://the-decoder.com/suspected-ai-powered-cyberattacks-continue-to-hit-the-private-sector-and-us-government/",
-  "published": "2026-12-17T19:25:53+00:00",
-  "summary": "US insurer Allstate attributes weeks of IT disruptions to suspected AI-powered cyberattacks that hit customer service and new business. Meanwhile, a wave of intrusions exploiting a Microsoft IIS vulnerability has affected around 80 US agencies, including NASA and the Justice Department. Forensic findings on who was behind the attacks and whether they accessed any data are still pending. The article Suspected AI-powered cyberattacks continue to hit the private sector and US government appeared first on The Decoder .",
-  "source": "The Decoder",
   "tier": "T2"
  },
  {
@@ -112,14 +488,6 @@
   "tier": "T2"
  },
  {
-  "title": "Anthropic publishes hundreds of AI-generated biology hypotheses",
-  "url": "https://the-decoder.com/anthropic-publishes-hundreds-of-ai-generated-biology-hypotheses/",
-  "published": "2026-12-17T18:39:41+00:00",
-  "summary": "Anthropic has published hundreds of hypotheses in biology generated by AI agents as part of its \"Claude Conjectures\" program and is offering researchers $120,000 to test them. To come up with the ideas, the agents comb through scientific papers and raw data while analyzing DNA segments up to 64,000 letters long. Anthropic is challenging AI critics on a key question here: Can LLMs initiate, guide, and possibly even carry out large parts of meaningful research? The article Anthropic publishes hundreds of AI-generated biology hypotheses appeared first on The Decoder .",
-  "source": "The Decoder",
-  "tier": "T2"
- },
- {
   "title": "Agent-driven MLOps at GS Caltex with Amazon SageMaker AI, part 2",
   "url": "https://aws.amazon.com/blogs/machine-learning/agent-driven-mlops-at-gs-caltex-with-amazon-sagemaker-ai-part-2/",
   "published": "2026-12-17T18:31:34+00:00",
@@ -128,7 +496,7 @@
   "tier": "T1"
  },
  {
-  "title": "Mistral takes aim at China’s open AI dominance with two new models",
+  "title": "Mistral takes aim at China’s open AI dominance with 2 new models",
   "url": "https://techcrunch.com/2026/12/17/mistral-takes-aim-at-chinas-open-ai-dominance-with-two-new-models/",
   "published": "2026-12-17T18:29:37+00:00",
   "summary": "French AI startup Mistral has released two smaller, highly capable open-weight models that rival Chinese competitors on performance and efficiency, as it sets its sights on leading the AI frontier.",
@@ -184,22 +552,6 @@
   "tier": "T2"
  },
  {
-  "title": "Arm and Anthropic want one standard for AI agents in robotics and industry",
-  "url": "https://the-decoder.com/arm-and-anthropic-want-one-standard-for-ai-agents-in-robotics-and-industry/",
-  "published": "2026-12-17T17:41:20+00:00",
-  "summary": "Arm, Anthropic, and the Janelia Research Campus are expanding the Model Hardware Standard (MHS) to robotics and industrial automation. The model-agnostic standard lets AI agents discover and control devices from different manufacturers on a network. AWS, Infineon, and Universal Robots are already testing MHS, with an open-source release planned for the first half of 2027. The article Arm and Anthropic want one standard for AI agents in robotics and industry appeared first on The Decoder .",
-  "source": "The Decoder",
-  "tier": "T2"
- },
- {
-  "title": "Google Finance lands on iPhone with AI answers about your portfolio",
-  "url": "https://the-decoder.com/google-finance-lands-on-iphone-with-ai-answers-about-your-portfolio/",
-  "published": "2026-12-17T17:00:48+00:00",
-  "summary": "iPhone users can now track the markets and their own portfolios in a dedicated Google Finance app. The article Google Finance lands on iPhone with AI answers about your portfolio appeared first on The Decoder .",
-  "source": "The Decoder",
-  "tier": "T2"
- },
- {
   "title": "Into the Omniverse: How Developers Turn Ideas Into Simulations With Frontier AI Agents",
   "url": "https://blogs.nvidia.com/blog/developers-simulation-frontier-ai-agents/",
   "published": "2026-12-17T17:00:35+00:00",
@@ -216,7 +568,7 @@
   "tier": "T1"
  },
  {
-  "title": "Pocket says it has sold 600k devices as it preps to launch an agent for work automation",
+  "title": "Pocket says it has sold 600K devices as it preps to launch an agent for work automation",
   "url": "https://techcrunch.com/2026/12/17/pocket-says-it-has-sold-600k-devices-as-it-preps-to-launch-an-agent-for-work-automation/",
   "published": "2026-12-17T17:00:00+00:00",
   "summary": "Pocket currently has annualized, run-rate revenue of $200 million, up from $100 million earlier this year, and software counts for 30% to 40% of its revenue.",
@@ -229,14 +581,6 @@
   "published": "2026-12-17T16:56:23-05:00",
   "summary": "Commerce Secretary Howard Lutnick confronted a skeptical - and often openly contemptuous - bipartisan panel of senators with \"LFG\" energy. But over three hours, his attempt to redirect blame for the suspected smuggling of advanced Nvidia chips into China mostly fell flat. Senators on both sides of the aisle questioned his fitness for the job, […]",
   "source": "The Verge · AI",
-  "tier": "T2"
- },
- {
-  "title": "OpenAI's donut-shaped AI speaker reportedly slips to March or April amid supply chain issues",
-  "url": "https://the-decoder.com/openais-donut-shaped-ai-speaker-reportedly-slips-to-march-or-april-amid-supply-chain-issues/",
-  "published": "2026-12-17T16:53:32+00:00",
-  "summary": "OpenAI's donut-shaped AI speaker won't launch until March at the earliest, possibly April, according to The Information. One source blames supply chain issues. The device, expected to cost more than $300, is also being repositioned for business customers. OpenAI's dream of a mass-market smartphone successor is giving way to the less glamorous realities of enterprise sales. The article OpenAI's donut-shaped AI speaker reportedly slips to March or April amid supply chain issues appeared first on The Decoder .",
-  "source": "The Decoder",
   "tier": "T2"
  },
  {
@@ -269,22 +613,6 @@
   "published": "2026-12-17T15:21:16+00:00",
   "summary": "AI safety researchers say they can't determine if chatbots are safe for users' mental health without more access from frontier labs.",
   "source": "TechCrunch · AI",
-  "tier": "T2"
- },
- {
-  "title": "AI models uncover earliest known Shakespeare court document from 1593 in digitized legal records",
-  "url": "https://the-decoder.com/ai-models-uncover-earliest-known-shakespeare-court-document-from-1593-in-digitized-legal-records/",
-  "published": "2026-12-17T15:19:58+00:00",
-  "summary": "Using Claude and GPT, a researcher discovered a previously unknown 1593 court document about William Shakespeare in the AI database Glyph Machina. The find pushes back the earliest known connection between Shakespeare and actor Richard Burbage by a year and a half. The AI searched more than 54,000 lines of garbled historical handwriting in a single hour, a task that would be nearly impossible to do by hand. The article AI models uncover earliest known Shakespeare court document from 1593 in digitized legal records appeared first on The Decoder .",
-  "source": "The Decoder",
-  "tier": "T2"
- },
- {
-  "title": "Physical Intelligence reveals new robotic model π1, hitting a nearly seven-minute task horizon",
-  "url": "https://the-decoder.com/physical-intelligence-reveals-new-robotic-model-%cf%801-hitting-a-nearly-seven-minute-task-horizon/",
-  "published": "2026-12-17T15:06:45+00:00",
-  "summary": "For the first time, Physical Intelligence has trained a robotics model, π1, on movement alongside language, images, and video. In internal tests, π1 handled tasks lasting nearly seven minutes, up from 39 seconds for its predecessor. The open question for the industry is whether a specialized model like π1 can compete with fast general-purpose agents like OpenAI's Skydive. The article Physical Intelligence reveals new robotic model π1, hitting a nearly seven-minute task horizon appeared first on The Decoder .",
-  "source": "The Decoder",
   "tier": "T2"
  },
  {
@@ -325,22 +653,6 @@
   "published": "2026-12-17T13:12:25-05:00",
   "summary": "A new quick write beta feature in the Claude desktop app lets you have the AI type in text as you speak directly in other apps on Windows, Mac, and Linux, rather than copying over dictations from the Claude app. After turning on quick write in Claude's settings, you can click a text field in […]",
   "source": "The Verge · AI",
-  "tier": "T2"
- },
- {
-  "title": "GPT-6.3 Astra helps a Tsinghua researcher build a theoretical attack on widely used web and Bitcoin encryption",
-  "url": "https://the-decoder.com/gpt-6-3-astra-helps-a-tsinghua-researcher-build-a-theoretical-attack-on-widely-used-web-and-bitcoin-encryption/",
-  "published": "2026-12-17T12:47:00+00:00",
-  "summary": "A Tsinghua University mathematician used OpenAI's GPT-6.3 Astra to develop a theoretical attack on elliptic curve cryptography, which helps secure Bitcoin, web traffic, and messaging apps. The approach is still too slow for real-world attacks, but experts warn that AI could help optimize it. Both OpenAI and the researcher recommend moving quickly to post-quantum cryptography. The article GPT-6.3 Astra helps a Tsinghua researcher build a theoretical attack on widely used web and Bitcoin encryption appeared first on The Decoder .",
-  "source": "The Decoder",
-  "tier": "T2"
- },
- {
-  "title": "OpenAI's \"Dynamic Weird Machine Programming\" lets AI adapt cyberattacks in real time",
-  "url": "https://the-decoder.com/openais-dynamic-weird-machine-programming-lets-ai-adapt-cyberattacks-in-real-time/",
-  "published": "2026-12-17T12:03:01+00:00",
-  "summary": "OpenAI described a technique called \"Dynamic Weird Machine Programming\" that lets GPT-6 Cyber adapt exploit code in real time to a target system's memory state during an active attack. On an NGINX vulnerability, the AI succeeded in every test run where a conventional script failed. That means vulnerabilities previously considered hard to exploit could become more reliable targets. The article OpenAI's \"Dynamic Weird Machine Programming\" lets AI adapt cyberattacks in real time appeared first on The Decoder .",
-  "source": "The Decoder",
   "tier": "T2"
  },
  {
@@ -408,14 +720,6 @@
   "tier": "T2"
  },
  {
-  "title": "Meta’s Muse can now make images and videos, so brace for holiday AI slop",
-  "url": "https://techcrunch.com/2026/12/16/metas-muse-can-now-make-images-and-videos-so-brace-for-holiday-ai-slop/",
-  "published": "2026-12-17T01:09:22+00:00",
-  "summary": "Users of Meta's Muse agent can now generate images and video and share them across the social media's giants various apps.",
-  "source": "TechCrunch · AI",
-  "tier": "T2"
- },
- {
   "title": "datasette-enrichments-re2 0.2a0",
   "url": "https://simonwillison.net/2026/Dec/17/datasette-enrichments-re2/",
   "published": "2026-12-17T01:02:01+00:00",
@@ -429,14 +733,6 @@
   "published": "2026-12-17T00:42:42+00:00",
   "summary": "Release: re2-pyodide v1.1.20261208 Google's re2 library provides a fast and safe regular expression implementation, designed to handle regular expressions from untrusted sources (user-provided expressions, for example) without risk of catastrophic performance edge-cases. It's published as wheels on PyPI for almost every platform, but was missing the Emscripten/Pyodide/WebAssembly build. I shipped my own wheel to PyPI under the name re2-pyodide to close that gap. I'm hoping re2 ships one itself soon, so I can retire this one. For the moment though, you can get a package to install my version for Pyodide by adding this to pyproject.toml : dependencies = [ \"google-re2; sys_platform != 'emscript",
   "source": "Simon Willison",
-  "tier": "T2"
- },
- {
-  "title": "Former AI researchers allege OpenAI and Anthropic bent safety standards to stay competitive",
-  "url": "https://techcrunch.com/2026/12/16/former-ai-researchers-allege-openai-and-anthropic-bent-safety-standards-to-stay-competitive/",
-  "published": "2026-12-17T00:21:58+00:00",
-  "summary": "Sworn statements from former OpenAI and Anthropic researchers raise questions about whether commercial pressures, employee financial incentives, and fierce competition undermine the companies’ ability to police their own AI safety practices.",
-  "source": "TechCrunch · AI",
   "tier": "T2"
  },
  {
@@ -468,262 +764,6 @@
   "url": "https://simonwillison.net/2026/Dec/16/datasette-enrichments/",
   "published": "2026-12-16T23:54:15+00:00",
   "summary": "Datasette Enrichments (Datasette Advent Day 16) Datasette Enrichments provides a way to apply row-by-row transformations to a table, for things like Geocoding or extracting data using regular expressions. The latest release adds support for Datasette Agent, so your agent can now suggest and configure enrichments for you to run against your data. Tags: youtube , datasette , enrichments , datasette-agent",
-  "source": "Simon Willison",
-  "tier": "T2"
- },
- {
-  "title": "datasette-enrichments 0.7a0",
-  "url": "https://simonwillison.net/2026/Dec/16/datasette-enrichments/",
-  "published": "2026-12-16T22:37:40+00:00",
-  "summary": "Release: datasette-enrichments 0.7a0 Datasette Enrichments provides a platform for enriching tables in Datasette - by performing actions that work against every row in a table or filtered table, such as geocoding. This new release of the base plugin upgrades enrichments for Datasette's new design, in particular by moving the enrichments interface into a modal dialog similar to how insert/update and alter table work in Datasette core. Enrichments also now integrate with Datasette Agent . You can ask your agent to help modify a table and, if there's an appropriate enrichment, it will pre-populate the form for you so you can hit \"Enrich data\" to apply the transformation yourself. See today's ad",
-  "source": "Simon Willison",
-  "tier": "T2"
- },
- {
-  "title": "xkcd 3338: Internet Friends",
-  "url": "https://simonwillison.net/2026/Dec/16/xkcd-3338-internet-friends/",
-  "published": "2026-12-16T22:17:40+00:00",
-  "summary": "xkcd 3338: Internet Friends Today's xkcd is beautiful, and worth spending some time with (it's a long one). Via Lobste.rs Tags: internet-history , xkcd , ai , generative-ai , llms",
-  "source": "Simon Willison",
-  "tier": "T2"
- },
- {
-  "title": "Google launches Titanium, its first dedicated frontier cyber model",
-  "url": "https://techcrunch.com/2026/12/16/google-launches-titanium-its-first-dedicated-frontier-cyber-model/",
-  "published": "2026-12-16T22:01:11+00:00",
-  "summary": "Google's first dedicated frontier cyber model boasts significant powers and was used to help researchers uncover zero-day vulnerabilities in critical systems, the company says.",
-  "source": "TechCrunch · AI",
-  "tier": "T2"
- },
- {
-  "title": "Building planetary resilience against disease outbreaks",
-  "url": "https://research.google/blog/building-planetary-resilience-against-disease-outbreaks/",
-  "published": "2026-12-16T21:50:44+00:00",
-  "summary": "Earth AI",
-  "source": "Google Research",
-  "tier": "T1"
- },
- {
-  "title": "State AGs say they don’t need new laws to rein in frontier AI",
-  "url": "https://techcrunch.com/2026/12/16/state-ags-say-they-dont-need-new-laws-to-rein-in-frontier-ai/",
-  "published": "2026-12-16T20:48:54+00:00",
-  "summary": "Four state attorneys general are invoking long-standing negligence, public nuisance, and other laws to halt potentially dangerous frontier AI development, rather than waiting for lawmakers to pass new safety legislation.",
-  "source": "TechCrunch · AI",
-  "tier": "T2"
- },
- {
-  "title": "The unfolding Jensen Huang scandal: a timeline",
-  "url": "https://techcrunch.com/2026/12/16/nvidia-ceo-jensen-huangs-affair-with-alleged-chinese-spy-a-timeline/",
-  "published": "2026-12-16T20:40:00+00:00",
-  "summary": "Our updated timeline of what's occurred since Nvidia co-founder and CEO Jensen Huang's resignation and reinstatement.",
-  "source": "TechCrunch · AI",
-  "tier": "T2"
- },
- {
-  "title": "Muse arrives on Meta AI glasses in the US",
-  "url": "https://techcrunch.com/2026/12/16/muse-arrives-on-meta-ai-glasses-in-the-us/",
-  "published": "2026-12-16T20:38:07+00:00",
-  "summary": "The upgrade will let wearers access Muse's connected apps and services, continue conversations across devices, and use a custom wake word.",
-  "source": "TechCrunch · AI",
-  "tier": "T2"
- },
- {
-  "title": "Build agentic customer research workflows with AWS Quick and Listen Labs",
-  "url": "https://aws.amazon.com/blogs/machine-learning/build-agentic-customer-research-workflows-with-aws-quick-and-listen-labs/",
-  "published": "2026-12-16T20:36:31+00:00",
-  "summary": "Connect the Listen Labs MCP server to AWS Quick to run customer research from goal to findings in one conversation. This post walks through designing and launching an AI-moderated concept test with a human approval step, turning finished interviews into a findings brief, and saving the process as a reusable Skill.",
-  "source": "AWS Machine Learning Blog",
-  "tier": "T1"
- },
- {
-  "title": "Pushing the frontier of natural conversations with Gemini Live 1 and Gemini Live Duplex 1",
-  "url": "https://deepmind.google/blog/introducing-gemini-live-duplex-1-and-gemini-live-1/",
-  "published": "2026-12-16T20:03:38+00:00",
-  "summary": "",
-  "source": "Google DeepMind",
-  "tier": "T1"
- },
- {
-  "title": "How Sevii builds autonomous cyber defense agents with Amazon Bedrock",
-  "url": "https://aws.amazon.com/blogs/machine-learning/how-sevii-builds-autonomous-cyber-defense-agents-with-amazon-bedrock/",
-  "published": "2026-12-16T19:53:32+00:00",
-  "summary": "Sevii built an Autonomous Defense and Remediation (ADR) platform on AWS, using Amazon Bedrock to power autonomous Cyber Warrior agents that hunt, investigate, and remediate threats at machine speed. This post explores Sevii's AWS architecture, a customer deployment, and the security controls to consider when evaluating autonomous remediation.",
-  "source": "AWS Machine Learning Blog",
-  "tier": "T1"
- },
- {
-  "title": "Russia lured foreigners to fight in Ukraine using Silicon Valley's AI tools",
-  "url": "https://arstechnica.com/ai/2026/12/russia-used-anthropic-openai-and-meta-tools-to-recruit-foreigners-for-putins-war/",
-  "published": "2026-12-16T18:47:34+00:00",
-  "summary": "US tech firms found Russian recruiters using their AI and social media tools.",
-  "source": "Ars Technica · AI",
-  "tier": "T2"
- },
- {
-  "title": "Google’s hard stance on AI search in schools just cost it $1 billion",
-  "url": "https://arstechnica.com/tech-policy/2026/12/google-will-pay-1b-ftc-settlement-let-kids-opt-out-of-ai-in-schools/",
-  "published": "2026-12-16T17:49:10+00:00",
-  "summary": "FTC gets Google to cave to parents’ demands on AI search in schools.",
-  "source": "Ars Technica · AI",
-  "tier": "T2"
- },
- {
-  "title": "How to use evals to make GitHub Copilot more effective",
-  "url": "https://blog.github.com/ai-and-ml/github-copilot/how-to-use-evals-to-make-github-copilot-more-effective/",
-  "published": "2026-12-16T17:31:44+00:00",
-  "summary": "This step-by-step guide will help you make and improve the skills you use every day. The post How to use evals to make GitHub Copilot more effective appeared first on The GitHub Blog .",
-  "source": "GitHub Blog · AI & ML",
-  "tier": "T1"
- },
- {
-  "title": "Trust in Depth at work: Let agents do more, on your terms",
-  "url": "https://aws.amazon.com/blogs/machine-learning/trust-in-depth-at-work-let-agents-do-more-on-your-terms/",
-  "published": "2026-12-16T16:43:51+00:00",
-  "summary": "AI agents can now act on a company's behalf, and their value grows with the responsibility you can safely give them. Following one airline-rebooking rule through the four questions of Trust in Depth, this post shows how AWS Greenlight, AWS IAM for agents, and enforcement outside the agent let you delegate work that's hard to undo.",
-  "source": "AWS Machine Learning Blog",
-  "tier": "T1"
- },
- {
-  "title": "California Brown Pelican",
-  "url": "https://simonwillison.net/2026/Dec/16/sighting-420517649/",
-  "published": "2026-12-16T16:35:00+00:00",
-  "summary": "California Brown Pelican, in Pillar Point Harbor, CA, US It's bad news that we still have these glorious pelicans on our local beaches at this time of year. Ocean conditions mean food is scarce, and these birds should have returned to the south end of their range for breeding season. International Bird Rescue wrote about this in A Tough Winter for Brown Pelicans Amid an Already Difficult Year for Seabirds . They have a large number of pelican patients right now, and would appreciate your financial support . Tags: wildlife",
-  "source": "Simon Willison",
-  "tier": "T2"
- },
- {
-  "title": "Advancing frontier cyber defense with Gemini Titanium",
-  "url": "https://deepmind.google/blog/advancing-frontier-cyber-defense-with-gemini-titanium/",
-  "published": "2026-12-16T16:00:35+00:00",
-  "summary": "",
-  "source": "Google DeepMind",
-  "tier": "T1"
- },
- {
-  "title": "Bots have taken over the internet. The data confirms it",
-  "url": "https://www.technologyreview.com/2026/12/16/1153039/bots-have-taken-over-the-internet-the-data-confirms-it/",
-  "published": "2026-12-16T14:00:00+00:00",
-  "summary": "The internet has never been busier, but at the same time it feels awfully lonely out there. That might be because bots now outnumber humans for the first time. That’s the headline finding from the latest yearly review pulled together by the global internet company Cloudflare, a kind of Spotify Wrapped for the entire world’s…",
-  "source": "MIT Technology Review · AI",
-  "tier": "T2"
- },
- {
-  "title": "You can talk to Muse on Meta’s AI smart glasses now",
-  "url": "https://www.theverge.com/ai-artificial-intelligence/1057612/meta-ray-ban-ai-glasses-muse",
-  "published": "2026-12-16T13:30:00-05:00",
-  "summary": "Meta is starting to roll out Muse on its AI smart glasses in the US as a beta feature that lets users wake up their glasses with their Muse's name. Meta says you can use it on compatible glasses for things like setting a sale reminder for something you see while you're shopping, asking for […]",
-  "source": "The Verge · AI",
-  "tier": "T2"
- },
- {
-  "title": "Modernizing enterprise infrastructure for AI",
-  "url": "https://www.technologyreview.com/2026/12/16/1148691/modernizing-enterprise-infrastructure-for-ai/",
-  "published": "2026-12-16T13:30:00+00:00",
-  "summary": "For 15 years, cloud-first was the prevailing approach for enterprise IT. The presumption was that new workloads belonged in the cloud, unless there was a compelling exception. But today, IT leaders are reassessing that strategy, with many seeking to keep key business-critical systems closer to home. Gartner has named hybrid computing the top trend reshaping…",
-  "source": "MIT Technology Review · AI",
-  "tier": "T2"
- },
- {
-  "title": "Google scraps plan to force schools to allow AI summaries to use search",
-  "url": "https://www.theverge.com/policy/1057620/google-search-ai-schools-ftc",
-  "published": "2026-12-16T13:20:59-05:00",
-  "summary": "Google has reversed its policy requiring AI overviews and other features in school-focused products in a settlement with the Federal Trade Commission (FTC). On Wednesday, Google VP and General Manager of Education Chris Phillips wrote in a blog post that Google would soon let school administrators \"choose a version of Search that does not have […]",
-  "source": "The Verge · AI",
-  "tier": "T2"
- },
- {
-  "title": "Making data security an advantage in the AI era",
-  "url": "https://www.technologyreview.com/2026/12/16/1148156/making-data-security-an-advantage-in-the-ai-era/",
-  "published": "2026-12-16T13:00:00+00:00",
-  "summary": "From accelerating analytics to training more capable models, artificial intelligence promises to help enterprises extract new value from their data. But as organizations look to expand their use of AI alongside looming post-quantum cryptography mandates, they face a fundamental challenge in how to make more data accessible without increasing the risk of exposing sensitive information.…",
-  "source": "MIT Technology Review · AI",
-  "tier": "T2"
- },
- {
-  "title": "Hugging Face Memo Series",
-  "url": "https://huggingface.co/blog/huggingface/hugging-face-memo-series-security",
-  "published": "2026-12-16T12:20:44+00:00",
-  "summary": "",
-  "source": "Hugging Face Blog",
-  "tier": "T1"
- },
- {
-  "title": "ChatGPT helped a man fight Airbnb. But his use of AI could cost him.",
-  "url": "https://arstechnica.com/tech-policy/2026/12/his-lawyer-is-chatgpt-when-can-he-show-it-confidential-evidence/",
-  "published": "2026-12-16T12:15:53+00:00",
-  "summary": "Kansas man fighting Airbnb faces sanctions over his AI use.",
-  "source": "Ars Technica · AI",
-  "tier": "T2"
- },
- {
-  "title": "OpenAI thinks AI agents need to get simpler",
-  "url": "https://www.theverge.com/ai-artificial-intelligence/1057321/openai-ai-agents-chatgpt-thibault-sottiaux-interview",
-  "published": "2026-12-16T11:33:19-05:00",
-  "summary": "Since the hype around AI agents picked up speed, the industry has declared a loose annual theme for the tech's development: There was the year of ideation, the year of experimentation, the year of deployment, and - most recently - the year of actually becoming able to handle real-world tasks. Thibault Sottiaux, OpenAI's head of […]",
-  "source": "The Verge · AI",
-  "tier": "T2"
- },
- {
-  "title": "Photoshop and Lightroom will let you disable generative AI",
-  "url": "https://www.theverge.com/tech/1057449/adobe-photoshop-lightroom-disable-generative-ai",
-  "published": "2026-12-16T10:45:27-05:00",
-  "summary": "After increasingly cramming generative AI into its Creative Cloud apps, Adobe is now giving users the ability to block them entirely. The company is introducing a new setting that turns off \"all generative AI features in Creative Cloud\" starting with Photoshop and Lightroom, in response to requests from creatives who want more control and transparency […]",
-  "source": "The Verge · AI",
-  "tier": "T2"
- },
- {
-  "title": "States sue AI giants to halt ‘ultrahazardous’ AI development",
-  "url": "https://www.theverge.com/ai-artificial-intelligence/1057364/states-sue-ai-companies-over-ai-ultrahazardous-activity",
-  "published": "2026-12-16T08:13:06-05:00",
-  "summary": "Four states are suing some of the world's biggest AI companies, including OpenAI, Anthropic, Google, Meta, and SpaceX, in an attempt to stop the development of increasingly powerful AI models that they say pose a threat to public safety. The lawsuit, first reported by The New York Times, comes amid mounting concerns that AI companies […]",
-  "source": "The Verge · AI",
-  "tier": "T2"
- },
- {
-  "title": "datasette 1.0a49",
-  "url": "https://simonwillison.net/2026/Dec/16/datasette/",
-  "published": "2026-12-16T05:30:37+00:00",
-  "summary": "Release: datasette 1.0a49 I covered the biggest feature in this release in this advent video a couple of days ago: column extraction, allowing you to select one or more columns in a table and extract them out to another table, referenced by a foreign key. The release also features a new API explorer - try that out here - as well as an improved system for tracking and then debugging permission checks. Datasette tracks the 200 most recent permission checks that were performed, so users with the permissions-debug permission can debug permissions policies. This interface was pretty noisy, since a page might run dozens of permission checks just for things like seeing if the user should have a vis",
-  "source": "Simon Willison",
-  "tier": "T2"
- },
- {
-  "title": "[AINews] GPT-6.3 Unshreds Paper and Shreds Minds",
-  "url": "https://latent.space/p/ainews-template-substack-style-bd107cc9b44bc123/",
-  "published": "2026-12-16T05:10:37+00:00",
-  "summary": "December 15, 2026 — Four documents in 20 minutes. What happens if you leave a few pieces out?",
-  "source": "Latent Space",
-  "tier": "T2"
- },
- {
-  "title": "How Deutsche Telekom turns conversation into connection",
-  "url": "https://openai.com/business/customer-stories/deutsche-telekom-iaw",
-  "published": "2026-12-16T00:00:00+00:00",
-  "summary": "Discover how Deutsche Telekom uses OpenAI models and Codex to build real-time AI translation into phone calls, breaking language barriers and accelerating innovation.",
-  "source": "OpenAI News",
-  "tier": "T1"
- },
- {
-  "title": "How Brex is testing Daybreak to speed up security reviews",
-  "url": "https://openai.com/business/customer-stories/brex-daybreak-security-reviews",
-  "published": "2026-12-16T00:00:00+00:00",
-  "summary": "Brex is testing Daybreak in application security. Its Head of Trust shares what engineers learned about prioritizing alerts during early reviews.",
-  "source": "OpenAI News",
-  "tier": "T1"
- },
- {
-  "title": "tokenizers v1.0.0: Faster. Correct. Everywhere.",
-  "url": "https://huggingface.co/blog/tokenizers-v1-release",
-  "published": "2026-12-16T00:00:00+00:00",
-  "summary": "",
-  "source": "Hugging Face Blog",
-  "tier": "T1"
- },
- {
-  "title": "Using Fly Sprites as a sandboxed code execution environment for Datasette Agent (Advent Day 15)",
-  "url": "https://simonwillison.net/2026/Dec/15/fly-sprites-datasette-agent/",
-  "published": "2026-12-15T23:54:07+00:00",
-  "summary": "Using Fly Sprites as a sandboxed code execution environment for Datasette Agent (Advent Day 15) Fly.io released Sprites 2.0 today - the upgraded version of their Sprites sandboxing product, which I first wrote about back in January . I've been looking for ways to add sandboxed code execution to Datasette Agent , to support things like importing arbitrary data and running data cleanup operations that can't be expressed using just SQL queries. Today's video is a demo of the brand new datasette-agent-sandbox-sprites plugin, the first backend for my planned general datasette-agent-sandbox abstraction. Disclaimer: Fly.io have sponsored my work in the past, but I am independently excited about Spr",
   "source": "Simon Willison",
   "tier": "T2"
  }
