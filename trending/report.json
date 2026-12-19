@@ -1,5 +1,5 @@
 {
- "date": "2026-12-18",
+ "date": "2026-12-19",
  "weights": {
   "popularity": 0.3,
   "maintenance": 0.25,
@@ -7,99 +7,25 @@
   "virality": 0.2
  },
  "min_today": 50,
- "total_fetched": 224,
- "candidates": 52,
+ "total_fetched": 217,
+ "candidates": 53,
  "projects": [
-  {
-   "name": "heygen-com/hyperframes",
-   "description": "Open-source AI video editor: edit your own footage, or create and remake any video with Claude Code, Codex or the free Studio app. Write HTML, render MP4. By HeyGen.",
-   "language": "TypeScript",
-   "stars": 109618,
-   "stars_today": 1633,
-   "url": "https://github.com/heygen-com/hyperframes",
-   "boards": [
-    "typescript"
-   ],
-   "pushed_at": "2026-12-17T23:32:34Z",
-   "created_at": "2026-03-10T01:51:06Z",
-   "topics": [
-    "agent-skills",
-    "ai",
-    "ai-agents",
-    "ai-video",
-    "ai-video-editor",
-    "animation",
-    "claude-code",
-    "ffmpeg",
-    "gsap",
-    "html",
-    "html-to-video",
-    "mcp",
-    "motion-graphics",
-    "puppeteer",
-    "remotion-alternative",
-    "rendering",
-    "typescript",
-    "video-editing",
-    "video-editor",
-    "video-generation"
-   ],
-   "license": "Apache-2.0",
-   "forks": 10206,
-   "open_issues": 321,
-   "archived": false,
-   "homepage": "https://hyperframes.studio",
-   "scores": {
-    "popularity": 10,
-    "maintenance": 9,
-    "usability": 8,
-    "virality": 9
-   },
-   "cats": [
-    "media",
-    "agent",
-    "claude"
-   ],
-   "stack": "TypeScript，HTML/CSS/JS 渲染",
-   "type": "AI 视频编辑器与开源框架",
-   "usage": "浏览器 Studio、桌面应用、CLI，或让 Claude Code / Codex 等 Agent 调用",
-   "highlights": [
-    "可描述视频、导入素材或仿制喜欢的视频，生成可逐帧修改的工程",
-    "开源框架（Apache 2.0）把 HTML/CSS/JS 渲染为确定性 MP4"
-   ],
-   "cautions": [
-    "云端 Studio 需登录 HeyGen 账号"
-   ],
-   "en": {
-    "stack": "TypeScript, HTML/CSS/JS rendering",
-    "type": "AI video editor and open-source framework",
-    "usage": "Browser Studio, desktop app, CLI, or call it from Claude Code / Codex",
-    "highlights": [
-     "Describe a video, bring footage or remake one, and get a project editable down to the frame",
-     "Open-source (Apache 2.0) framework renders HTML/CSS/JS into deterministic MP4"
-    ],
-    "cautions": [
-     "Browser Studio needs a HeyGen sign-in"
-    ]
-   },
-   "overall": 9.1
-  },
   {
    "name": "mattpocock/skills",
    "description": "Skills for Real Engineers. Straight from my .agents directory.",
    "language": "Shell",
-   "stars": 350816,
-   "stars_today": 1341,
+   "stars": 352015,
+   "stars_today": 1242,
    "url": "https://github.com/mattpocock/skills",
    "boards": [
     "all",
     "shell"
    ],
-   "pushed_at": "2026-12-17T12:00:34Z",
+   "pushed_at": "2026-12-18T14:01:40Z",
    "created_at": "2026-02-03T11:15:53Z",
    "topics": [],
    "license": "MIT",
-   "forks": 29739,
+   "forks": 29848,
    "open_issues": 229,
    "archived": false,
    "homepage": "https://aihero.dev/skills",
@@ -139,16 +65,141 @@
    "overall": 9.1
   },
   {
+   "name": "anomalyco/opencode",
+   "description": "The open source coding agent.",
+   "language": "Rust",
+   "stars": 234234,
+   "stars_today": 406,
+   "url": "https://github.com/anomalyco/opencode",
+   "boards": [
+    "rust"
+   ],
+   "pushed_at": "2026-12-18T23:40:49Z",
+   "created_at": "2025-04-30T20:08:00Z",
+   "topics": [],
+   "license": "MIT",
+   "forks": 32208,
+   "open_issues": 4444,
+   "archived": false,
+   "homepage": "https://opencode.ai",
+   "scores": {
+    "popularity": 9,
+    "maintenance": 10,
+    "usability": 9,
+    "virality": 8
+   },
+   "cats": [
+    "coding",
+    "agent"
+   ],
+   "stack": "Rust / TypeScript",
+   "type": "开源 AI 编码 Agent",
+   "usage": "通过 npm 安装 CLI，按官网文档配置模型",
+   "highlights": [
+    "开源的 AI 编码 Agent，提供 CLI 与多语言文档",
+    "社区活跃，发布与 CI 流程完整"
+   ],
+   "cautions": [
+    "需自行配置模型与 API Key"
+   ],
+   "en": {
+    "stack": "Rust / TypeScript",
+    "type": "Open-source AI coding agent",
+    "usage": "Install the CLI via npm and configure a model per the docs",
+    "highlights": [
+     "Open-source AI coding agent with a CLI and docs in many languages",
+     "Active community with a full release and CI pipeline"
+    ],
+    "cautions": [
+     "You configure your own models and API keys"
+    ]
+   },
+   "overall": 9.1
+  },
+  {
+   "name": "stablyai/orca",
+   "description": "Orca lets you run a fleet of bots with your own subscription (e.g. Claude Code, Grok, Agy, Codex). Available on desktop, mobile and remote runtime.",
+   "language": "TypeScript",
+   "stars": 194426,
+   "stars_today": 2868,
+   "url": "https://github.com/stablyai/orca",
+   "boards": [
+    "typescript"
+   ],
+   "pushed_at": "2026-12-18T23:43:39Z",
+   "created_at": "2026-03-17T03:28:57Z",
+   "topics": [
+    "ade",
+    "agent-ide",
+    "ai-agents",
+    "automation",
+    "bot",
+    "claude-code",
+    "codex",
+    "ghostty",
+    "grok-bot",
+    "hermes-agent",
+    "mobile-app",
+    "openclaw",
+    "opencode",
+    "orchestration",
+    "pi",
+    "runtime",
+    "swarm",
+    "terminal",
+    "worktrees",
+    "yc-backed"
+   ],
+   "license": "MIT",
+   "forks": 12568,
+   "open_issues": 14418,
+   "archived": false,
+   "homepage": "https://orca.dev",
+   "scores": {
+    "popularity": 10,
+    "maintenance": 9,
+    "usability": 7,
+    "virality": 9
+   },
+   "cats": [
+    "agent",
+    "coding"
+   ],
+   "stack": "TypeScript（Electron 桌面应用）",
+   "type": "Agent IDE（跑多个编码机器人）",
+   "usage": "下载桌面应用，接入自己的 Claude Code / Codex 订阅",
+   "highlights": [
+    "自带 Claude Code、Codex 与本地或远程机器，可从 Slack 或手机提问",
+    "MIT 开源，支持 macOS / Windows / Linux"
+   ],
+   "cautions": [
+    "依赖自己的 Agent 订阅"
+   ],
+   "en": {
+    "stack": "TypeScript (Electron desktop app)",
+    "type": "Agent IDE (run a fleet of coding bots)",
+    "usage": "Install the desktop app and plug in your own Claude Code / Codex subscription",
+    "highlights": [
+     "Bring your own Claude Code, Codex and local or remote machines; ask from Slack or your phone",
+     "MIT licensed; macOS, Windows and Linux"
+    ],
+    "cautions": [
+     "Needs your own agent subscriptions"
+    ]
+   },
+   "overall": 8.8
+  },
+  {
    "name": "shanraisshan/claude-code-best-practice",
    "description": "from vibe coding to agentic engineering - practice makes claude perfect",
    "language": "HTML",
-   "stars": 72470,
-   "stars_today": 1270,
+   "stars": 73534,
+   "stars_today": 1179,
    "url": "https://github.com/shanraisshan/claude-code-best-practice",
    "boards": [
     "all"
    ],
-   "pushed_at": "2026-12-17T03:37:48Z",
+   "pushed_at": "2026-12-18T06:33:30Z",
    "created_at": "2025-10-31T14:15:28Z",
    "topics": [
     "agentic-ai",
@@ -173,8 +224,8 @@
     "vibe-coding"
    ],
    "license": "MIT",
-   "forks": 7099,
-   "open_issues": 67,
+   "forks": 7141,
+   "open_issues": 74,
    "archived": false,
    "homepage": "https://linkedin.com/in/shanraisshan",
    "scores": {
@@ -215,14 +266,14 @@
    "name": "obra/superpowers",
    "description": "An agentic skills framework & software development methodology that works.",
    "language": "Shell",
-   "stars": 339768,
-   "stars_today": 576,
+   "stars": 340420,
+   "stars_today": 715,
    "url": "https://github.com/obra/superpowers",
    "boards": [
     "all",
     "shell"
    ],
-   "pushed_at": "2026-12-17T23:37:39Z",
+   "pushed_at": "2026-12-18T17:52:18Z",
    "created_at": "2025-10-09T19:45:18Z",
    "topics": [
     "ai",
@@ -235,8 +286,8 @@
     "superpowers"
    ],
    "license": "MIT",
-   "forks": 30256,
-   "open_issues": 240,
+   "forks": 30301,
+   "open_issues": 241,
    "archived": false,
    "homepage": "",
    "scores": {
@@ -277,16 +328,136 @@
    "overall": 8.8
   },
   {
+   "name": "pbakaus/impeccable",
+   "description": "The design vocabulary for your coding agent. Steer with polish and bolder, review with critique and audit, catch AI slop before it ships.",
+   "language": "Rust",
+   "stars": 128148,
+   "stars_today": 429,
+   "url": "https://github.com/pbakaus/impeccable",
+   "boards": [
+    "rust"
+   ],
+   "pushed_at": "2026-12-18T22:32:15Z",
+   "created_at": "2025-11-16T01:52:04Z",
+   "topics": [
+    "agent-skills",
+    "ai",
+    "anti-slop",
+    "design",
+    "slop"
+   ],
+   "license": "Apache-2.0",
+   "forks": 7824,
+   "open_issues": 80,
+   "archived": false,
+   "homepage": "https://impeccable.style",
+   "scores": {
+    "popularity": 9,
+    "maintenance": 9,
+    "usability": 9,
+    "virality": 8
+   },
+   "cats": [
+    "coding",
+    "agent",
+    "claude"
+   ],
+   "stack": "Rust / Agent Skills",
+   "type": "AI 前端设计质量 Skill",
+   "usage": "项目根目录运行 `npx impeccable install`，再在 Agent 中执行 `/impeccable init`",
+   "highlights": [
+    "去除“AI 套路化”设计，并提供 `critique` 与 `audit` 检查结果",
+    "支持 Claude Code、Codex CLI、Copilot、Gemini CLI 等近 20 种工具"
+   ],
+   "cautions": [
+    "效果因模型与项目而异"
+   ],
+   "en": {
+    "stack": "Rust / Agent Skills",
+    "type": "Design-quality skill for AI coding agents",
+    "usage": "Run `npx impeccable install` in the project root, then `/impeccable init` in your agent",
+    "highlights": [
+     "Removes generic AI-looking design and checks results with `critique` and `audit`",
+     "Works with Claude Code, Codex CLI, Copilot, Gemini CLI and many more"
+    ],
+    "cautions": [
+     "Results vary by model and project"
+    ]
+   },
+   "overall": 8.8
+  },
+  {
+   "name": "garrytan/gstack",
+   "description": "Ship agent-written code you can trust: review, QA, a destructive-command guard and PRs that carry their own evidence, for Claude Code and other coding agents.",
+   "language": "TypeScript",
+   "stars": 144857,
+   "stars_today": 235,
+   "url": "https://github.com/garrytan/gstack",
+   "boards": [
+    "typescript"
+   ],
+   "pushed_at": "2026-12-18T23:07:32Z",
+   "created_at": "2026-03-11T21:22:45Z",
+   "topics": [
+    "agent-skills",
+    "ai-agents",
+    "claude-code",
+    "code-review",
+    "codex"
+   ],
+   "license": "MIT",
+   "forks": 21472,
+   "open_issues": 56,
+   "archived": false,
+   "homepage": "",
+   "scores": {
+    "popularity": 9,
+    "maintenance": 9,
+    "usability": 8,
+    "virality": 9
+   },
+   "cats": [
+    "coding",
+    "agent",
+    "claude"
+   ],
+   "stack": "TypeScript / Agent Skills",
+   "type": "Agent 工作流 Skill 集",
+   "usage": "在 Claude Code、Codex CLI 中使用 `/review`、`/qa`、`/gstack-ship` 等斜杠命令",
+   "highlights": [
+    "自述规划好的缺陷测试中，`/gstack-ship` 评审面板抓到 78.9%，单次通读为 42.2%",
+    "提供审阅、真实浏览器 QA、危险命令拦截、自带证据的 PR"
+   ],
+   "cautions": [
+    "基准数据由作者自测",
+    "观点性较强的工作流"
+   ],
+   "en": {
+    "stack": "TypeScript / Agent Skills",
+    "type": "Agent workflow skill set",
+    "usage": "Use slash commands like `/review`, `/qa`, `/gstack-ship` in Claude Code or Codex CLI",
+    "highlights": [
+     "Self-reported: on planted bugs the `/gstack-ship` panel caught 78.9% vs 42.2% for a single plain read",
+     "Review, real-browser QA, destructive-command guard and PRs that carry evidence"
+    ],
+    "cautions": [
+     "Benchmarks are run by the author",
+     "Opinionated workflow"
+    ]
+   },
+   "overall": 8.8
+  },
+  {
    "name": "morluto/rea",
    "description": "Reverse engineer anything, Reimagine everything. RE anything from app behavior down to native binaries. Discord: https://discord.gg/reatools",
    "language": "TypeScript",
-   "stars": 502897,
-   "stars_today": 1245,
+   "stars": 503961,
+   "stars_today": 1149,
    "url": "https://github.com/morluto/rea",
    "boards": [
     "typescript"
    ],
-   "pushed_at": "2026-12-17T17:20:44Z",
+   "pushed_at": "2026-12-18T23:41:45Z",
    "created_at": "2026-04-14T00:51:32Z",
    "topics": [
     "agent-skills",
@@ -311,8 +482,8 @@
     "typescript"
    ],
    "license": "MIT",
-   "forks": 120399,
-   "open_issues": 1030,
+   "forks": 120541,
+   "open_issues": 1080,
    "archived": false,
    "homepage": "https://rea.tools",
    "scores": {
@@ -353,22 +524,143 @@
    "overall": 8.6
   },
   {
+   "name": "Leonxlnx/taste-skill",
+   "description": "Agent skills that give coding agents taste: art direction, reference images and a browser check instead of generic AI pages",
+   "language": "JavaScript",
+   "stars": 131007,
+   "stars_today": 574,
+   "url": "https://github.com/Leonxlnx/taste-skill",
+   "boards": [
+    "javascript"
+   ],
+   "pushed_at": "2026-12-18T23:37:00Z",
+   "created_at": "2026-02-19T21:44:05Z",
+   "topics": [
+    "agent-skills",
+    "ai-agents",
+    "anti-slop",
+    "claude-code",
+    "codex",
+    "cursor",
+    "design-system",
+    "frontend",
+    "landing-page",
+    "ui-design",
+    "web-design"
+   ],
+   "license": "MIT",
+   "forks": 8892,
+   "open_issues": 32,
+   "archived": false,
+   "homepage": "https://tasteskill.dev",
+   "scores": {
+    "popularity": 8,
+    "maintenance": 9,
+    "usability": 9,
+    "virality": 8
+   },
+   "cats": [
+    "coding",
+    "agent",
+    "claude"
+   ],
+   "stack": "JavaScript / Agent Skill",
+   "type": "前端设计 Skill",
+   "usage": "`npx skills add Leonxlnx/taste-skill --skill design-taste-frontend`",
+   "highlights": [
+    "给定需求与素材，Agent 自行选版式、写文案并在浏览器里检查结果",
+    "自述最新为 2.6 版，MIT 开源"
+   ],
+   "cautions": [
+    "效果依赖所用模型与 Agent"
+   ],
+   "en": {
+    "stack": "JavaScript / Agent Skill",
+    "type": "Frontend design skill",
+    "usage": "`npx skills add Leonxlnx/taste-skill --skill design-taste-frontend`",
+    "highlights": [
+     "Give a brief and assets; the agent picks a layout, writes copy and checks the result in a browser",
+     "README lists version 2.6; MIT licensed"
+    ],
+    "cautions": [
+     "Quality depends on the model and agent used"
+    ]
+   },
+   "overall": 8.5
+  },
+  {
+   "name": "localsend/localsend",
+   "description": "An open-source cross-platform alternative to AirDrop",
+   "language": "Dart",
+   "stars": 104729,
+   "stars_today": 203,
+   "url": "https://github.com/localsend/localsend",
+   "boards": [
+    "dart"
+   ],
+   "pushed_at": "2026-12-14T16:11:33Z",
+   "created_at": "2022-12-16T00:46:07Z",
+   "topics": [
+    "dart",
+    "file-sharing",
+    "flutter",
+    "flutter-apps"
+   ],
+   "license": "Apache-2.0",
+   "forks": 6111,
+   "open_issues": 1114,
+   "archived": false,
+   "homepage": "https://localsend.org",
+   "scores": {
+    "popularity": 8,
+    "maintenance": 8,
+    "usability": 10,
+    "virality": 8
+   },
+   "cats": [
+    "app"
+   ],
+   "stack": "Dart / Flutter",
+   "type": "跨平台局域网文件分享",
+   "usage": "下载对应平台的应用，在同一网络内互传文件与消息",
+   "highlights": [
+    "REST API + HTTPS 加密，无需互联网或第三方服务器",
+    "覆盖 Android、iOS、macOS、Windows、Linux，另有命令行"
+   ],
+   "cautions": [
+    "需设备处于同一局域网"
+   ],
+   "en": {
+    "stack": "Dart / Flutter",
+    "type": "Cross-platform local file sharing",
+    "usage": "Install the app for your platform and share files and messages on the same network",
+    "highlights": [
+     "REST API with HTTPS encryption, no internet or third-party server needed",
+     "Android, iOS, macOS, Windows, Linux, plus a CLI"
+    ],
+    "cautions": [
+     "Devices must be on the same local network"
+    ]
+   },
+   "overall": 8.5
+  },
+  {
    "name": "openai/plugins",
    "description": "OpenAI Plugins",
    "language": "JavaScript",
-   "stars": 11205,
-   "stars_today": 1238,
+   "stars": 11984,
+   "stars_today": 1117,
    "url": "https://github.com/openai/plugins",
    "boards": [
     "all",
     "javascript"
    ],
-   "pushed_at": "2026-12-17T23:29:53Z",
+   "pushed_at": "2026-12-18T00:03:26Z",
    "created_at": "2026-03-04T21:52:32Z",
    "topics": [],
    "license": null,
-   "forks": 1338,
-   "open_issues": 101,
+   "forks": 1401,
+   "open_issues": 111,
    "archived": false,
    "homepage": "",
    "scores": {
@@ -406,81 +698,14 @@
    "overall": 8.4
   },
   {
-   "name": "BitterSecurity/Decepticon",
-   "description": "Autonomous Hacking Agent for Red Team",
-   "language": "Python",
-   "stars": 19136,
-   "stars_today": 1432,
-   "url": "https://github.com/BitterSecurity/Decepticon",
-   "boards": [
-    "all",
-    "python"
-   ],
-   "pushed_at": "2026-12-17T20:45:53Z",
-   "created_at": "2025-06-06T12:55:02Z",
-   "topics": [
-    "agent",
-    "ai",
-    "ai-penetration-testing",
-    "autonomous-exploit-testing",
-    "cybersecurity",
-    "generative-ai",
-    "hacking",
-    "langchain",
-    "langgraph",
-    "llm",
-    "pentest",
-    "pentesting"
-   ],
-   "license": "Apache-2.0",
-   "forks": 3242,
-   "open_issues": 85,
-   "archived": false,
-   "homepage": "https://decepticon.red",
-   "scores": {
-    "popularity": 10,
-    "maintenance": 9,
-    "usability": 6,
-    "virality": 8
-   },
-   "cats": [
-    "agent",
-    "security"
-   ],
-   "stack": "Python，Docker Compose",
-   "type": "自主红队攻击 Agent",
-   "usage": "`curl -fsSL https://decepticon.red/install | bash`，需 Docker 与 Compose v2",
-   "highlights": [
-    "面向红队的自主渗透 Agent，终端 CLI + Docker 栈",
-    "网页工作区整合终端、浏览器、Ghidra、BloodHound，可实时观看 Agent 操作"
-   ],
-   "cautions": [
-    "仅限授权的安全测试",
-    "Web 工作区仍为“即将推出”"
-   ],
-   "en": {
-    "stack": "Python, Docker Compose",
-    "type": "Autonomous red-team hacking agent",
-    "usage": "`curl -fsSL https://decepticon.red/install | bash`; needs Docker and Compose v2",
-    "highlights": [
-     "Autonomous agent for red-team work with terminal CLI and Docker stack",
-     "Web workspace combines terminal, browser, Ghidra and BloodHound so you watch agents live"
-    ],
-    "cautions": [
-     "Use only for authorized security testing",
-     "Web workspace is still marked coming soon"
-    ]
-   },
-   "overall": 8.3
-  },
-  {
    "name": "Leonxlnx/cinetic",
    "description": "Cinematic launch films and motion design from code, directed by your coding agent.",
    "language": "TypeScript",
-   "stars": 2988,
-   "stars_today": 670,
+   "stars": 3975,
+   "stars_today": 768,
    "url": "https://github.com/Leonxlnx/cinetic",
    "boards": [
+    "all",
     "typescript"
    ],
    "pushed_at": "2026-12-16T16:54:37Z",
@@ -494,8 +719,8 @@
     "remotion"
    ],
    "license": "MIT",
-   "forks": 215,
-   "open_issues": 9,
+   "forks": 273,
+   "open_issues": 10,
    "archived": false,
    "homepage": "",
    "scores": {
@@ -534,52 +759,73 @@
    "overall": 8.0
   },
   {
-   "name": "JustVugg/colibri",
-   "description": "A hierarchical inference engine for frontier MoE models: hot experts on the GPU (CUDA, Vulkan), warm ones in RAM, cold ones streamed from NVMe. Written in C, runs on the hardware you already own.",
-   "language": "C",
-   "stars": 56989,
-   "stars_today": 193,
-   "url": "https://github.com/JustVugg/colibri",
+   "name": "grapedjuice/ytm-rs",
+   "description": "Fast, native YouTube Music desktop app for Windows, macOS and Linux, built in Rust. No Electron, synced karaoke lyrics, 30 themes.",
+   "language": "Rust",
+   "stars": 5127,
+   "stars_today": 114,
+   "url": "https://github.com/grapedjuice/ytm-rs",
    "boards": [
-    "c"
+    "rust"
    ],
-   "pushed_at": "2026-12-17T23:29:41Z",
-   "created_at": "2026-07-01T12:27:49Z",
-   "topics": [],
-   "license": "Apache-2.0",
-   "forks": 6880,
-   "open_issues": 287,
+   "pushed_at": "2026-12-18T21:18:43Z",
+   "created_at": "2026-10-06T21:39:16Z",
+   "topics": [
+    "cross-platform",
+    "desktop-app",
+    "discord-rich-presence",
+    "egui",
+    "electron-alternative",
+    "lastfm",
+    "linux",
+    "lyrics",
+    "macos",
+    "music-player",
+    "native-app",
+    "rodio",
+    "rust",
+    "rust-gui",
+    "synced-lyrics",
+    "windows",
+    "youtube-music",
+    "youtube-music-client",
+    "youtube-music-desktop"
+   ],
+   "license": "GPL-3.0",
+   "forks": 461,
+   "open_issues": 94,
    "archived": false,
-   "homepage": "https://justvugg.github.io/colibri",
+   "homepage": "https://grapedjuice.github.io/ytm-rs/",
    "scores": {
-    "popularity": 8,
+    "popularity": 7,
     "maintenance": 9,
-    "usability": 6,
-    "virality": 9
+    "usability": 9,
+    "virality": 7
    },
    "cats": [
-    "llm"
+    "app",
+    "media"
    ],
-   "stack": "C",
-   "type": "本地大模型推理引擎",
-   "usage": "纯 C，每个模型家族一个文件，无需 GPU",
+   "stack": "Rust（egui + rodio）",
+   "type": "YouTube Music 桌面客户端",
+   "usage": "从 Releases 下载 Windows / macOS / Linux 版本",
    "highlights": [
-    "把 MoE 模型的专家权重放在磁盘、按需读取，让普通机器跑数千亿参数模型",
-    "目前支持十三个引擎"
+    "原生应用，无 Electron，播放时约占 130 MB 内存",
+    "GPL-3.0 许可"
    ],
    "cautions": [
-    "磁盘读取会拖慢速度，需大容量存储"
+    "第三方客户端，可能受上游服务变动影响"
    ],
    "en": {
-    "stack": "C",
-    "type": "Local LLM inference engine",
-    "usage": "Pure C, one file per model family, no GPU required",
+    "stack": "Rust (egui + rodio)",
+    "type": "YouTube Music desktop client",
+    "usage": "Download the Windows / macOS / Linux build from Releases",
     "highlights": [
-     "Keeps MoE experts on disk and reads them on demand so ordinary machines run hundreds-of-billions-parameter models",
-     "Thirteen engines run today"
+     "Native app without Electron, around 130 MB of memory while playing",
+     "GPL-3.0 license"
     ],
     "cautions": [
-     "Disk reads slow generation; needs lots of storage"
+     "Third-party client, may break when upstream changes"
     ]
    },
    "overall": 8.0
@@ -588,14 +834,13 @@
    "name": "danieldaeschle/rusty-teams",
    "description": "A fast, native Microsoft Teams chat client.",
    "language": "Rust",
-   "stars": 3047,
-   "stars_today": 669,
+   "stars": 3250,
+   "stars_today": 315,
    "url": "https://github.com/danieldaeschle/rusty-teams",
    "boards": [
-    "all",
     "rust"
    ],
-   "pushed_at": "2026-12-17T23:27:20Z",
+   "pushed_at": "2026-12-18T23:22:00Z",
    "created_at": "2026-10-07T16:00:48Z",
    "topics": [
     "artcraft",
@@ -604,8 +849,8 @@
     "rust"
    ],
    "license": "MIT",
-   "forks": 325,
-   "open_issues": 302,
+   "forks": 347,
+   "open_issues": 353,
    "archived": false,
    "homepage": "http://rusty-teams.app/",
    "scores": {
@@ -644,78 +889,16 @@
    "overall": 7.8
   },
   {
-   "name": "horizon-rust/horizon",
-   "description": "Minecraft 26.3 rewritten in Rust.",
-   "language": "Rust",
-   "stars": 15136,
-   "stars_today": 644,
-   "url": "https://github.com/horizon-rust/horizon",
-   "boards": [
-    "rust"
-   ],
-   "pushed_at": "2026-12-17T23:37:00Z",
-   "created_at": "2026-10-03T17:08:48Z",
-   "topics": [
-    "game-engine",
-    "gamedev",
-    "linux",
-    "minecraft",
-    "minecraft-java",
-    "reimplementation",
-    "rust",
-    "voxel",
-    "vulkan",
-    "wgpu"
-   ],
-   "license": "NOASSERTION",
-   "forks": 2531,
-   "open_issues": 1036,
-   "archived": false,
-   "homepage": "https://playhorizon.dev",
-   "scores": {
-    "popularity": 7,
-    "maintenance": 9,
-    "usability": 7,
-    "virality": 8
-   },
-   "cats": [
-    "app"
-   ],
-   "stack": "Rust",
-   "type": "Rust 重写的 Minecraft",
-   "usage": "自备 Minecraft Java 版 26.3 并启动一次，再安装 Horizon",
-   "highlights": [
-    "兼容原版存档，可联机、有模组系统与光影",
-    "专用服务器强调高性能、低内存、近乎秒启动"
-   ],
-   "cautions": [
-    "不含 Minecraft 文件，需自有正版副本"
-   ],
-   "en": {
-    "stack": "Rust",
-    "type": "Minecraft rewritten in Rust",
-    "usage": "Own Minecraft Java 26.3, launch it once, then install Horizon",
-    "highlights": [
-     "Opens vanilla saves; multiplayer, own mod system and shader packs",
-     "Dedicated server aims for high performance, low memory, near-instant startup"
-    ],
-    "cautions": [
-     "Ships no Minecraft files; you need your own copy"
-    ]
-   },
-   "overall": 7.7
-  },
-  {
    "name": "yetone/magpie",
    "description": "Pool every plan you pay for — Claude, ChatGPT, Copilot, GLM Coding Plan, Kimi Code and more — and use them in any agent: Claude Code, Codex, Claude Desktop… When one runs out, the next takes over.",
    "language": "Go",
-   "stars": 49884,
-   "stars_today": 407,
+   "stars": 50227,
+   "stars_today": 341,
    "url": "https://github.com/yetone/magpie",
    "boards": [
     "go"
    ],
-   "pushed_at": "2026-12-17T20:45:13Z",
+   "pushed_at": "2026-12-18T23:41:58Z",
    "created_at": "2026-09-23T16:22:35Z",
    "topics": [
     "ai-agents",
@@ -735,8 +918,8 @@
     "windows"
    ],
    "license": "MIT",
-   "forks": 4697,
-   "open_issues": 7131,
+   "forks": 4746,
+   "open_issues": 7242,
    "archived": false,
    "homepage": "https://usemagpie.ai",
    "scores": {
@@ -775,161 +958,16 @@
    "overall": 7.7
   },
   {
-   "name": "FortoGraphy/prism-download-manager",
-   "description": "Free, open-source IDM alternative for Windows, macOS and Linux — up to 32 connections, browser integration, video & MP3 downloads, torrents, crash-safe resume.",
-   "language": "Rust",
-   "stars": 5420,
-   "stars_today": 319,
-   "url": "https://github.com/FortoGraphy/prism-download-manager",
-   "boards": [
-    "rust"
-   ],
-   "pushed_at": "2026-12-17T16:18:16Z",
-   "created_at": "2026-10-15T10:11:39Z",
-   "topics": [
-    "bittorrent",
-    "browser-extension",
-    "cross-platform",
-    "download-accelerator",
-    "download-manager",
-    "downloader",
-    "huggingface",
-    "idm-alternative",
-    "internet-download-manager",
-    "linux",
-    "macos",
-    "open-source",
-    "rust",
-    "tauri",
-    "tauri-app",
-    "torrent-client",
-    "video-downloader",
-    "windows",
-    "youtube-downloader",
-    "yt-dlp"
-   ],
-   "license": "MIT",
-   "forks": 302,
-   "open_issues": 57,
-   "archived": false,
-   "homepage": "https://prismdl.site",
-   "scores": {
-    "popularity": 5,
-    "maintenance": 9,
-    "usability": 9,
-    "virality": 8
-   },
-   "cats": [
-    "app"
-   ],
-   "stack": "Rust",
-   "type": "开源下载管理器",
-   "usage": "下载桌面版并安装浏览器扩展",
-   "highlights": [
-    "最多 32 路并行连接，断点续传",
-    "支持 HTTP/FTP/HLS/DASH/BitTorrent，并可抓取视频为 MP4/MP3"
-   ],
-   "cautions": [
-    "“最高 15 倍”来自作者基准测试，视服务器限速而定"
-   ],
-   "en": {
-    "stack": "Rust",
-    "type": "Open-source download manager",
-    "usage": "Install the desktop app plus browser extension",
-    "highlights": [
-     "Up to 32 parallel connections with resume after crashes",
-     "HTTP, FTP, HLS, DASH, BitTorrent, and video as MP4/MP3"
-    ],
-    "cautions": [
-     "The 15x figure is the author's benchmark and depends on server throttling"
-    ]
-   },
-   "overall": 7.6
-  },
-  {
-   "name": "KnifeLemon/Filee",
-   "description": "Free, open-source file converter. Convert 300+ formats offline by drag & drop — images, PDF, Word, Excel, PowerPoint, HWP/HWPX, video, audio, e-books and archives. No upload, no Office needed..",
-   "language": "C#",
-   "stars": 37275,
-   "stars_today": 279,
-   "url": "https://github.com/KnifeLemon/Filee",
-   "boards": [
-    "c%23"
-   ],
-   "pushed_at": "2026-12-17T20:07:11Z",
-   "created_at": "2026-09-29T20:05:15Z",
-   "topics": [
-    "audio-converter",
-    "avalonia",
-    "batch-conversion",
-    "converter",
-    "csharp",
-    "document-converter",
-    "docx-to-pdf",
-    "dotnet",
-    "drag-and-drop",
-    "file-conversion",
-    "file-converter",
-    "heic-converter",
-    "hwp",
-    "hwpx",
-    "image-converter",
-    "linux",
-    "macos",
-    "pdf-converter",
-    "video-converter",
-    "windows"
-   ],
-   "license": "MIT",
-   "forks": 2101,
-   "open_issues": 133,
-   "archived": false,
-   "homepage": "https://filee.sh",
-   "scores": {
-    "popularity": 5,
-    "maintenance": 9,
-    "usability": 9,
-    "virality": 8
-   },
-   "cats": [
-    "app"
-   ],
-   "stack": "C#",
-   "type": "离线文件格式转换器",
-   "usage": "Releases 下载，或 `winget install KnifeLemon.Filee`",
-   "highlights": [
-    "按住快捷键拖拽文件到光标处的圆环即可转换",
-    "离线运行、不上传，支持图片、PDF、Office、电子书、CAD 等"
-   ],
-   "cautions": [
-    "README 摘要称支持 300+ 格式，以实际为准"
-   ],
-   "en": {
-    "stack": "C#",
-    "type": "Offline file converter",
-    "usage": "Download from Releases or `winget install KnifeLemon.Filee`",
-    "highlights": [
-     "Hold a key, drag files onto a donut at the cursor to convert",
-     "Works offline, nothing uploaded; images, PDF, Office, e-books, CAD"
-    ],
-    "cautions": [
-     "The 300+ formats claim is the project's; verify your formats"
-    ]
-   },
-   "overall": 7.6
-  },
-  {
    "name": "Zaneris/passenger",
    "description": "A free, open-source IDE for C# and .NET on Windows, macOS and Linux: step back debugging, Hot Reload, a CPU and memory profiler, database tools, live XAML previews, Godot games, Aspire and containers, and tools your AI coding agent can use.",
    "language": "C#",
-   "stars": 2150,
-   "stars_today": 388,
+   "stars": 2306,
+   "stars_today": 235,
    "url": "https://github.com/Zaneris/passenger",
    "boards": [
-    "all",
     "c%23"
    ],
-   "pushed_at": "2026-12-17T23:11:06Z",
+   "pushed_at": "2026-12-18T23:41:41Z",
    "created_at": "2026-10-11T23:52:13Z",
    "topics": [
     "avalonia",
@@ -942,8 +980,8 @@
     "roslyn"
    ],
    "license": "MIT",
-   "forks": 151,
-   "open_issues": 181,
+   "forks": 162,
+   "open_issues": 172,
    "archived": false,
    "homepage": "https://passenger-ide.net",
    "scores": {
@@ -981,86 +1019,160 @@
    "overall": 7.5
   },
   {
-   "name": "gofiber/fiber",
-   "description": "⚡️ Express inspired web framework written in Go",
-   "language": "Go",
-   "stars": 40960,
-   "stars_today": 388,
-   "url": "https://github.com/gofiber/fiber",
+   "name": "trycua/cua",
+   "description": "Scale computer-use 2.0 with open-source drivers, cross-OS sandboxes, and benchmarks for training, evaluation, and data generation.",
+   "language": "Rust",
+   "stars": 36338,
+   "stars_today": 139,
+   "url": "https://github.com/trycua/cua",
    "boards": [
-    "all",
-    "go"
+    "rust"
    ],
-   "pushed_at": "2026-12-17T21:38:51Z",
-   "created_at": "2020-01-16T03:59:20Z",
+   "pushed_at": "2026-12-18T23:43:52Z",
+   "created_at": "2025-01-31T15:02:49Z",
    "topics": [
-    "express",
-    "expressjs",
-    "fast",
-    "fiber",
-    "flexible",
-    "framework",
-    "friendly",
-    "go",
-    "golang",
+    "agent",
+    "ai-agent",
+    "apple",
+    "computer-use",
+    "computer-use-agent",
+    "containerization",
+    "cua",
+    "desktop-automation",
     "hacktoberfest",
-    "hacktoberfest2020",
-    "nodejs",
-    "performance",
-    "rest-api",
-    "web"
+    "lume",
+    "macos",
+    "manus",
+    "operator",
+    "swift",
+    "virtualization",
+    "virtualization-framework",
+    "windows",
+    "windows-sandbox"
    ],
    "license": "MIT",
-   "forks": 2250,
-   "open_issues": 20,
+   "forks": 2750,
+   "open_issues": 1757,
    "archived": false,
-   "homepage": "https://gofiber.io",
+   "homepage": "https://cua.ai",
    "scores": {
-    "popularity": 6,
+    "popularity": 8,
     "maintenance": 9,
-    "usability": 9,
-    "virality": 5
+    "usability": 6,
+    "virality": 7
    },
    "cats": [
-    "infra",
-    "coding"
+    "agent",
+    "infra"
    ],
-   "stack": "Go 1.26+",
-   "type": "Express 风格 Go Web 框架",
-   "usage": "`go get -u github.com/gofiber/fiber/v3`",
+   "stack": "Rust / Python",
+   "type": "Computer-use 基础设施",
+   "usage": "参考官网文档使用 Cua Driver、Lume 本地虚拟机等组件",
    "highlights": [
-    "受 Express 启发的 Go Web 框架 v3",
-    "README 提供从旧版迁移指引"
+    "仓库含桌面自动化 Driver、本地 VM（Lume）、CUA-S1 决策模型与评测 Cua Bench",
+    "Cua Spaces 可让团队及其 Agent 共享多台电脑"
    ],
    "cautions": [
-    "成熟项目，今日热度可能与版本动态有关"
+    "组件较多，上手成本偏高",
+    "部分能力为 Cua Spaces 云服务"
    ],
    "en": {
-    "stack": "Go 1.26+",
-    "type": "Express-inspired Go web framework",
-    "usage": "`go get -u github.com/gofiber/fiber/v3`",
+    "stack": "Rust / Python",
+    "type": "Computer-use infrastructure",
+    "usage": "Use Cua Driver, Lume local VMs and other parts per the docs",
     "highlights": [
-     "Express-style Go web framework, v3",
-     "README includes a migration guide"
+     "Repo holds a desktop-automation driver, Lume local VMs, CUA-S1 decision models and Cua Bench",
+     "Cua Spaces shares your computers with your team and its agents"
     ],
     "cautions": [
-     "Mature project; today's spike may follow a release"
+     "Many components, steeper onboarding",
+     "Some features sit in the hosted Cua Spaces"
     ]
    },
-   "overall": 7.3
+   "overall": 7.5
+  },
+  {
+   "name": "shadcn-ui/ui",
+   "description": "Composable, accessible components with thoughtful defaults. Build your own component library with code you can customize, extend, and make your own.",
+   "language": "TypeScript",
+   "stars": 130976,
+   "stars_today": 93,
+   "url": "https://github.com/shadcn-ui/ui",
+   "boards": [
+    "typescript"
+   ],
+   "pushed_at": "2026-12-18T17:48:09Z",
+   "created_at": "2023-01-04T12:43:27Z",
+   "topics": [
+    "ai",
+    "base-ui",
+    "components",
+    "gen-ui",
+    "generative-ai",
+    "generative-ui",
+    "laravel",
+    "nextjs",
+    "radix-ui",
+    "react",
+    "react-aria",
+    "react-aria-components",
+    "shadcn",
+    "tailwindcss",
+    "tanstack",
+    "ui",
+    "vite"
+   ],
+   "license": "MIT",
+   "forks": 11117,
+   "open_issues": 1808,
+   "archived": false,
+   "homepage": "https://ui.shadcn.com",
+   "scores": {
+    "popularity": 5,
+    "maintenance": 10,
+    "usability": 9,
+    "virality": 6
+   },
+   "cats": [
+    "coding",
+    "app"
+   ],
+   "stack": "TypeScript",
+   "type": "可定制 UI 组件集",
+   "usage": "按 ui.shadcn.com 文档把组件加入自己的项目",
+   "highlights": [
+    "组件开源、代码可改，用来搭建自己的组件库",
+    "MIT 许可"
+   ],
+   "cautions": [
+    "今日新增较少"
+   ],
+   "en": {
+    "stack": "TypeScript",
+    "type": "Customizable UI component set",
+    "usage": "Add components to your project per ui.shadcn.com/docs",
+    "highlights": [
+     "Open code components you customize to build your own library",
+     "MIT licensed"
+    ],
+    "cautions": [
+     "Modest stars today"
+    ]
+   },
+   "overall": 7.5
   },
   {
    "name": "aquasecurity/trivy",
    "description": "Find vulnerabilities, misconfigurations, secrets, SBOM in containers, Kubernetes, code repositories, clouds and more",
    "language": "Go",
-   "stars": 40797,
-   "stars_today": 366,
+   "stars": 41088,
+   "stars_today": 320,
    "url": "https://github.com/aquasecurity/trivy",
    "boards": [
     "all",
     "go"
    ],
-   "pushed_at": "2026-12-17T14:50:08Z",
+   "pushed_at": "2026-12-18T12:14:29Z",
    "created_at": "2019-04-11T01:01:07Z",
    "topics": [
     "containers",
@@ -1080,7 +1192,7 @@
     "vulnerability-scanners"
    ],
    "license": "Apache-2.0",
-   "forks": 1080,
+   "forks": 1090,
    "open_issues": 384,
    "archived": false,
    "homepage": "https://trivy.dev",
@@ -1119,91 +1231,435 @@
    "overall": 7.3
   },
   {
-   "name": "clash-verge-rev/clash-verge-rev",
-   "description": "A modern GUI client based on Tauri, designed to run in Windows, macOS and Linux for tailored proxy experience",
-   "language": "TypeScript",
-   "stars": 165437,
-   "stars_today": 339,
-   "url": "https://github.com/clash-verge-rev/clash-verge-rev",
+   "name": "gofiber/fiber",
+   "description": "⚡️ Express inspired web framework written in Go",
+   "language": "Go",
+   "stars": 41094,
+   "stars_today": 246,
+   "url": "https://github.com/gofiber/fiber",
    "boards": [
-    "typescript"
+    "go"
    ],
-   "pushed_at": "2026-12-17T14:40:40Z",
-   "created_at": "2023-11-21T18:24:03Z",
+   "pushed_at": "2026-12-18T14:49:59Z",
+   "created_at": "2020-01-16T03:59:20Z",
    "topics": [
-    "clash",
-    "clash-meta",
-    "clash-verge",
-    "linux",
-    "mac",
-    "mihomo",
-    "tauri-app",
-    "windows"
+    "express",
+    "expressjs",
+    "fast",
+    "fiber",
+    "flexible",
+    "framework",
+    "friendly",
+    "go",
+    "golang",
+    "hacktoberfest",
+    "hacktoberfest2020",
+    "nodejs",
+    "performance",
+    "rest-api",
+    "web"
    ],
-   "license": "GPL-3.0",
-   "forks": 11836,
-   "open_issues": 599,
+   "license": "MIT",
+   "forks": 2257,
+   "open_issues": 17,
    "archived": false,
-   "homepage": "https://www.clashverge.dev",
+   "homepage": "https://gofiber.io",
+   "scores": {
+    "popularity": 6,
+    "maintenance": 9,
+    "usability": 9,
+    "virality": 5
+   },
+   "cats": [
+    "infra",
+    "coding"
+   ],
+   "stack": "Go 1.26+",
+   "type": "Express 风格 Go Web 框架",
+   "usage": "`go get -u github.com/gofiber/fiber/v3`",
+   "highlights": [
+    "受 Express 启发的 Go Web 框架 v3",
+    "README 提供从旧版迁移指引"
+   ],
+   "cautions": [
+    "成熟项目，今日热度可能与版本动态有关"
+   ],
+   "en": {
+    "stack": "Go 1.26+",
+    "type": "Express-inspired Go web framework",
+    "usage": "`go get -u github.com/gofiber/fiber/v3`",
+    "highlights": [
+     "Express-style Go web framework, v3",
+     "README includes a migration guide"
+    ],
+    "cautions": [
+     "Mature project; today's spike may follow a release"
+    ]
+   },
+   "overall": 7.3
+  },
+  {
+   "name": "longbridge/nsh",
+   "description": "Native Shell is a native UI framework for iOS, Android, macOS, Windows, Linux and the web, built in Rust.",
+   "language": "Rust",
+   "stars": 5095,
+   "stars_today": 120,
+   "url": "https://github.com/longbridge/nsh",
+   "boards": [
+    "rust"
+   ],
+   "pushed_at": "2026-12-18T23:41:57Z",
+   "created_at": "2026-10-14T14:59:36Z",
+   "topics": [
+    "cross-platform",
+    "gui",
+    "native",
+    "nsh"
+   ],
+   "license": "NOASSERTION",
+   "forks": 439,
+   "open_issues": 66,
+   "archived": false,
+   "homepage": "https://nsh.dev",
+   "scores": {
+    "popularity": 7,
+    "maintenance": 9,
+    "usability": 6,
+    "virality": 7
+   },
+   "cats": [
+    "coding",
+    "app"
+   ],
+   "stack": "Rust / TSX",
+   "type": "跨平台原生 UI 框架",
+   "usage": "用 TSX 或 Rust 写应用，打包到各平台或嵌入现有应用",
+   "highlights": [
+    "一套组件、状态与 API，覆盖 iOS、Android、macOS、Windows、Linux 与 Web",
+    "支持运行时加载签名的 TSX 模块，在沙箱中运行"
+   ],
+   "cautions": [
+    "框架较新，生态待观察"
+   ],
+   "en": {
+    "stack": "Rust / TSX",
+    "type": "Cross-platform native UI framework",
+    "usage": "Write apps in TSX or Rust; package per platform or embed in an existing app",
+    "highlights": [
+     "One set of components, state and APIs across iOS, Android, macOS, Windows, Linux and web",
+     "Loads signed TSX modules at run time in a sandbox"
+    ],
+    "cautions": [
+     "Young framework, ecosystem still to be seen"
+    ]
+   },
+   "overall": 7.2
+  },
+  {
+   "name": "tailscale/tailscale",
+   "description": "The easiest, most secure way to use WireGuard and 2FA.",
+   "language": "Go",
+   "stars": 41106,
+   "stars_today": 97,
+   "url": "https://github.com/tailscale/tailscale",
+   "boards": [
+    "go"
+   ],
+   "pushed_at": "2026-12-18T23:15:22Z",
+   "created_at": "2020-01-31T22:00:03Z",
+   "topics": [
+    "2fa",
+    "oauth",
+    "sso",
+    "tailscale",
+    "vpn",
+    "wireguard"
+   ],
+   "license": "BSD-3-Clause",
+   "forks": 3690,
+   "open_issues": 4826,
+   "archived": false,
+   "homepage": "https://tailscale.com",
    "scores": {
     "popularity": 5,
-    "maintenance": 9,
+    "maintenance": 10,
+    "usability": 9,
+    "virality": 5
+   },
+   "cats": [
+    "infra",
+    "security"
+   ],
+   "stack": "Go",
+   "type": "WireGuard 组网（客户端与守护进程）",
+   "usage": "通过 pkgs.tailscale.com 安装，或从源码构建（需最新 Go）",
+   "highlights": [
+    "包含 `tailscaled` 守护进程与 `tailscale` CLI",
+    "多个平台的客户端共用本仓库代码"
+   ],
+   "cautions": [
+    "完整使用需 Tailscale 账号与服务",
+    "今日新增较少"
+   ],
+   "en": {
+    "stack": "Go",
+    "type": "WireGuard networking (client and daemon)",
+    "usage": "Install from pkgs.tailscale.com or build from source (latest Go)",
+    "highlights": [
+     "Holds the `tailscaled` daemon and the `tailscale` CLI",
+     "Clients on several platforms reuse this code"
+    ],
+    "cautions": [
+     "Full use needs a Tailscale account and service",
+     "Modest stars today"
+    ]
+   },
+   "overall": 7.2
+  },
+  {
+   "name": "BerriAI/litellm",
+   "description": "The fastest, litest AI Gateway. Rust core with Python SDK. Call 100+ LLM APIs in OpenAI (or native) format with cost tracking, guardrails, load balancing, and logging [Bedrock, Azure, OpenAI, Anthropic, OpenAI, VertexAI, vLLM, Nvidia NIM]",
+   "language": "Python",
+   "stars": 65293,
+   "stars_today": 86,
+   "url": "https://github.com/BerriAI/litellm",
+   "boards": [
+    "python"
+   ],
+   "pushed_at": "2026-12-18T23:43:57Z",
+   "created_at": "2023-07-27T00:09:52Z",
+   "topics": [
+    "ai-gateway",
+    "anthropic",
+    "azure-openai",
+    "bedrock",
+    "gateway",
+    "langchain",
+    "litellm",
+    "llm",
+    "llm-gateway",
+    "llmops",
+    "mcp-gateway",
+    "openai",
+    "openai-proxy",
+    "rust",
+    "rust-ai",
+    "vertex-ai"
+   ],
+   "license": "NOASSERTION",
+   "forks": 14203,
+   "open_issues": 6306,
+   "archived": false,
+   "homepage": "https://docs.litellm.ai/docs/",
+   "scores": {
+    "popularity": 5,
+    "maintenance": 10,
+    "usability": 9,
+    "virality": 5
+   },
+   "cats": [
+    "llm",
+    "infra"
+   ],
+   "stack": "Python（含 Rust 核心）",
+   "type": "AI 网关（100+ 模型）",
+   "usage": "自托管网关，用 OpenAI 格式调用各家模型",
+   "highlights": [
+    "统一以 OpenAI 格式调用 100+ 个 LLM",
+    "可一键部署到 Render、Railway 等"
+   ],
+   "cautions": [
+    "今日新增较少"
+   ],
+   "en": {
+    "stack": "Python (Rust core)",
+    "type": "AI gateway (100+ LLMs)",
+    "usage": "Self-host the gateway and call any model in OpenAI format",
+    "highlights": [
+     "Call 100+ LLMs in OpenAI format",
+     "One-click deploy to Render, Railway and more"
+    ],
+    "cautions": [
+     "Modest stars today"
+    ]
+   },
+   "overall": 7.2
+  },
+  {
+   "name": "langgenius/dify",
+   "description": "Build Agentic workflows, RAG pipelines, with rich AI model and tool support on one collaborative workspace. Deploy on cloud, VPC, or self-hosted, so teams move from prototype to production without rebuilding the stack.",
+   "language": "Python",
+   "stars": 163294,
+   "stars_today": 61,
+   "url": "https://github.com/langgenius/dify",
+   "boards": [
+    "python"
+   ],
+   "pushed_at": "2026-12-18T18:30:43Z",
+   "created_at": "2023-04-12T07:40:24Z",
+   "topics": [
+    "agent",
+    "agentic-ai",
+    "agentic-framework",
+    "agentic-workflow",
+    "ai",
+    "automation",
+    "claude",
+    "deepseek",
+    "genai",
+    "gpt",
+    "llm",
+    "low-code",
+    "mcp",
+    "nextjs",
+    "no-code",
+    "openai",
+    "python",
+    "skills",
+    "workflow"
+   ],
+   "license": "NOASSERTION",
+   "forks": 25893,
+   "open_issues": 1641,
+   "archived": false,
+   "homepage": "https://dify.ai",
+   "scores": {
+    "popularity": 5,
+    "maintenance": 10,
     "usability": 8,
     "virality": 6
    },
    "cats": [
-    "app",
-    "infra"
+    "agent",
+    "memory",
+    "app"
    ],
-   "stack": "TypeScript，Tauri",
-   "type": "Clash Meta 图形客户端",
-   "usage": "从 Release 页面下载对应安装包",
+   "stack": "Python / TypeScript",
+   "type": "Agent 与工作流开发平台",
+   "usage": "使用 Dify Cloud，或用 Docker Compose 自托管",
    "highlights": [
-    "基于 Tauri 的 Clash Meta GUI",
-    "支持 Windows、Linux、macOS"
+    "可视化编辑器连接模型、工具与数据，发布为 Web 应用或 API",
+    "支持 RAG 流水线"
    ],
    "cautions": [
-    "网络代理类工具，需遵守所在地法规"
+    "今日新增较少"
    ],
    "en": {
-    "stack": "TypeScript, Tauri",
-    "type": "Clash Meta GUI client",
-    "usage": "Download the package from the Release page",
+    "stack": "Python / TypeScript",
+    "type": "Agent and workflow platform",
+    "usage": "Use Dify Cloud or self-host with Docker Compose",
     "highlights": [
-     "Tauri-based Clash Meta GUI",
-     "Supports Windows, Linux and macOS"
+     "Visual editor to connect models, tools and data; publish as a web app or API",
+     "Supports RAG pipelines"
     ],
     "cautions": [
-     "Proxy tool; follow local regulations"
+     "Modest stars today"
+    ]
+   },
+   "overall": 7.2
+  },
+  {
+   "name": "trufflesecurity/trufflehog",
+   "description": "Find, verify, and analyze leaked credentials",
+   "language": "Go",
+   "stars": 30194,
+   "stars_today": 68,
+   "url": "https://github.com/trufflesecurity/trufflehog",
+   "boards": [
+    "go"
+   ],
+   "pushed_at": "2026-12-18T22:47:53Z",
+   "created_at": "2016-12-31T05:08:12Z",
+   "topics": [
+    "credentials",
+    "devsecops",
+    "dynamic-analysis",
+    "precommit",
+    "scanning",
+    "secret",
+    "secret-management",
+    "secrets",
+    "security",
+    "security-tools",
+    "trufflehog",
+    "verification"
+   ],
+   "license": "AGPL-3.0",
+   "forks": 2890,
+   "open_issues": 684,
+   "archived": false,
+   "homepage": "https://trufflesecurity.com",
+   "scores": {
+    "popularity": 5,
+    "maintenance": 10,
+    "usability": 8,
+    "virality": 5
+   },
+   "cats": [
+    "security"
+   ],
+   "stack": "Go",
+   "type": "泄露凭证扫描",
+   "usage": "CLI 扫描 Git 等来源，验证并分析泄露的密钥",
+   "highlights": [
+    "查找、验证并分析泄露的凭证",
+    "另有企业版持续监控 Git、Jira、Slack 等"
+   ],
+   "cautions": [
+    "AGPL-3.0 许可，注意合规",
+    "今日新增较少"
+   ],
+   "en": {
+    "stack": "Go",
+    "type": "Leaked-credential scanner",
+    "usage": "Scan Git and other sources with the CLI; verifies and analyzes leaked keys",
+    "highlights": [
+     "Find, verify and analyze leaked credentials",
+     "Enterprise edition monitors Git, Jira, Slack and more"
+    ],
+    "cautions": [
+     "AGPL-3.0, mind compliance",
+     "Modest stars today"
     ]
    },
    "overall": 7.0
   },
   {
-   "name": "truefoundry/trueforge",
-   "description": "The open-source agent harness - the runtime layer that turns an LLM into a working agent.",
+   "name": "davidondrej/cloudroom",
+   "description": "Cloud agents for any harness. Claude Code, Codex, Pi, and OpenCode run in isolated sandboxes, and live sessions move between your Mac and the cloud.",
    "language": "TypeScript",
-   "stars": 7232,
-   "stars_today": 263,
-   "url": "https://github.com/truefoundry/trueforge",
+   "stars": 2758,
+   "stars_today": 94,
+   "url": "https://github.com/davidondrej/cloudroom",
    "boards": [
     "typescript"
    ],
-   "pushed_at": "2026-12-17T20:04:38Z",
-   "created_at": "2026-07-23T09:16:13Z",
+   "pushed_at": "2026-12-18T21:02:10Z",
+   "created_at": "2026-09-17T18:56:56Z",
    "topics": [
-    "agent",
-    "agentic-ai",
-    "agents",
-    "engineering-team",
-    "harness",
-    "harness-engineering"
+    "ai-agents",
+    "background-agents",
+    "claude",
+    "claude-code",
+    "claude-code-cli",
+    "cloud-agents",
+    "cloudroom",
+    "codex",
+    "codex-cli",
+    "coding-agents",
+    "cursor",
+    "hermes-agent",
+    "omp",
+    "opencode",
+    "pi",
+    "rust",
+    "self-hosted"
    ],
-   "license": "MIT",
-   "forks": 622,
-   "open_issues": 177,
+   "license": "Apache-2.0",
+   "forks": 421,
+   "open_issues": 131,
    "archived": false,
-   "homepage": "https://trueforge.dev",
+   "homepage": "https://www.cloudroom.dev",
    "scores": {
     "popularity": 5,
     "maintenance": 9,
@@ -1212,28 +1668,29 @@
    },
    "cats": [
     "agent",
+    "coding",
     "infra"
    ],
    "stack": "TypeScript",
-   "type": "开源 Agent 运行时",
-   "usage": "配置模型、MCP、Skills 与沙箱后，以聊天 UI 或 HTTP API 使用",
+   "type": "云端 Agent 运行平台",
+   "usage": "下载应用或按文档自托管，在云端沙箱运行各类编码 Agent",
    "highlights": [
-    "接管 Agent 执行循环：模型调用、MCP、沙箱、审批、上下文管理",
-    "支持 OpenAI、Anthropic、Gemini 及任意 OpenAI 兼容端点"
+    "Claude Code、Codex、Pi、OpenCode 各自在隔离沙箱与独立 Git 分支中运行",
+    "会话可在 Mac 与云端之间迁移，Apache 2.0"
    ],
    "cautions": [
-    "沙箱目前仅 Daytona"
+    "新项目，自托管需按文档配置"
    ],
    "en": {
     "stack": "TypeScript",
-    "type": "Open-source agent harness",
-    "usage": "Configure models, MCP, skills and sandbox, then use chat UI or HTTP API",
+    "type": "Cloud runtime for coding agents",
+    "usage": "Download the app or self-host per the docs and run agents in cloud sandboxes",
     "highlights": [
-     "Runs the agent loop: model calls, MCP, sandboxing, approvals, context",
-     "Works with OpenAI, Anthropic, Gemini or any OpenAI-compatible endpoint"
+     "Claude Code, Codex, Pi and OpenCode each run in an isolated sandbox on their own Git branch",
+     "Sessions can move between your Mac and the cloud; Apache 2.0"
     ],
     "cautions": [
-     "Sandbox provider is Daytona only for now"
+     "New project; self-hosting needs setup"
     ]
    },
    "overall": 6.9
@@ -1242,14 +1699,14 @@
    "name": "google-gemini/gemini-skills",
    "description": "Skills for the Gemini API, SDK and model/agent interactions",
    "language": "Python",
-   "stars": 5932,
-   "stars_today": 242,
+   "stars": 6561,
+   "stars_today": 711,
    "url": "https://github.com/google-gemini/gemini-skills",
    "boards": [
     "all",
     "python"
    ],
-   "pushed_at": "2026-12-17T10:10:29Z",
+   "pushed_at": "2026-12-18T16:38:38Z",
    "created_at": "2026-02-06T04:17:28Z",
    "topics": [
     "gemini",
@@ -1257,8 +1714,8 @@
     "skills"
    ],
    "license": "Apache-2.0",
-   "forks": 641,
-   "open_issues": 21,
+   "forks": 676,
+   "open_issues": 23,
    "archived": false,
    "homepage": "https://ai.google.dev/gemini-api/docs",
    "scores": {
@@ -1297,147 +1754,284 @@
    "overall": 6.7
   },
   {
-   "name": "t8y2/dbx",
-   "description": "lightweight cross-platform database client for 100+ databases, including MySQL, PostgreSQL, SQLite, Redis, MongoDB, DuckDB, SQL Server, and Dameng. Built-in AI, MCP Server, CLI, desktop and Docker. | 轻量级跨平台数据库管理工具，支持 MySQL、PostgreSQL、SQLite、Redis、MongoDB、达梦等 100+ 数据库，提供桌面端、Docker、CLI、内置 AI 助手和 MCP。",
-   "language": "Rust",
-   "stars": 33776,
-   "stars_today": 226,
-   "url": "https://github.com/t8y2/dbx",
+   "name": "Tencent/LoopForge",
+   "description": "Self-hosted workflows for coding-agent delivery. Orchestrate CodeBuddy, Codex and Claude Code with scripts and human approval gates. Includes Local workflows for coding assistants.",
+   "language": "Go",
+   "stars": 6930,
+   "stars_today": 68,
+   "url": "https://github.com/Tencent/LoopForge",
    "boards": [
-    "rust"
+    "go"
    ],
-   "pushed_at": "2026-12-17T18:18:41Z",
-   "created_at": "2026-04-29T03:00:36Z",
+   "pushed_at": "2026-12-18T12:07:43Z",
+   "created_at": "2026-07-28T03:51:01Z",
    "topics": [
-    "ai",
-    "cli",
-    "clickhouse",
-    "database",
-    "database-client",
-    "database-management",
-    "docker",
-    "gui",
+    "agent-orchestration",
+    "agentic-workflow",
+    "ai-agents",
+    "ai-coding",
+    "claude-code",
+    "code-review",
+    "codebuddy",
+    "codex",
+    "coding-agents",
+    "cursor",
+    "developer-tools",
+    "human-on-the-loop",
+    "llm",
     "mcp",
-    "mongodb",
-    "mysql",
-    "postgresql",
-    "redis",
-    "rust",
-    "sql-server",
-    "sqlite",
-    "tauri",
-    "vue"
+    "multi-agent",
+    "sdlc",
+    "self-hosted",
+    "sop",
+    "workflow-automation",
+    "workflow-engine"
    ],
-   "license": "Apache-2.0",
-   "forks": 3042,
-   "open_issues": 2297,
+   "license": "NOASSERTION",
+   "forks": 985,
+   "open_issues": 684,
    "archived": false,
-   "homepage": "https://dbxio.com",
+   "homepage": "https://loopforge.cn",
    "scores": {
-    "popularity": 4,
+    "popularity": 5,
     "maintenance": 9,
-    "usability": 8,
+    "usability": 7,
     "virality": 6
    },
    "cats": [
-    "data",
-    "app"
+    "agent",
+    "coding"
    ],
-   "stack": "Rust",
-   "type": "轻量跨平台数据库客户端",
-   "usage": "下载桌面版连接数据库",
+   "stack": "Go",
+   "type": "自托管编码 Agent 交付平台",
+   "usage": "Docker 自托管，在沙箱工作区中与编码 Agent 对话并运行 LOOP",
    "highlights": [
-    "支持 100+ 种数据库",
-    "README 含多语言版本"
+    "编排 CodeBuddy、Codex 等编码 Agent，可重复运行流程并审批交付",
+    "MIT 许可，腾讯出品"
    ],
    "cautions": [
-    "README 首屏多为赞助商广告"
+    "新项目，自托管需配置"
    ],
    "en": {
-    "stack": "Rust",
-    "type": "Lightweight cross-platform database client",
-    "usage": "Download the desktop app and connect",
+    "stack": "Go",
+    "type": "Self-hosted coding-agent delivery platform",
+    "usage": "Self-host with Docker; chat with agents in sandboxed workspaces and run LOOPs",
     "highlights": [
-     "Supports 100+ databases",
-     "README in several languages"
+     "Orchestrates CodeBuddy, Codex and other coding agents with repeatable loops and approvals",
+     "MIT licensed, from Tencent"
     ],
     "cautions": [
-     "README opens with sponsor ads"
+     "New project; self-hosting needs setup"
     ]
    },
    "overall": 6.7
   },
   {
-   "name": "storytold/pdfcraft",
-   "description": "PdfCraft: An open-source PDF reader and editor written from scratch in pure Rust",
-   "language": "Rust",
-   "stars": 23774,
-   "stars_today": 199,
-   "url": "https://github.com/storytold/pdfcraft",
+   "name": "HKUDS/Vibe-Trading",
+   "description": "\"Vibe-Trading: Your Personal Trading Agent\"",
+   "language": "Python",
+   "stars": 40252,
+   "stars_today": 64,
+   "url": "https://github.com/HKUDS/Vibe-Trading",
    "boards": [
-    "rust"
+    "python"
    ],
-   "pushed_at": "2026-12-17T23:34:22Z",
-   "created_at": "2026-09-30T13:39:37Z",
+   "pushed_at": "2026-12-18T20:06:21Z",
+   "created_at": "2026-04-01T09:52:20Z",
    "topics": [
-    "document-processing",
-    "documents",
-    "pdf",
-    "pdf-generation",
-    "pdf-processing",
-    "pdf-tools",
-    "pdf-viewer",
-    "rust"
+    "ai-agent",
+    "algorithmic-trading",
+    "backtesting",
+    "fintech",
+    "llm",
+    "mcp",
+    "multi-agent",
+    "python",
+    "quantitative-finance",
+    "trading"
    ],
-   "license": "Apache-2.0",
-   "forks": 8116,
-   "open_issues": 4466,
+   "license": "MIT",
+   "forks": 6536,
+   "open_issues": 35,
    "archived": false,
-   "homepage": "https://getartcraft.com/apps/pdfcraft",
+   "homepage": "https://vibetrading.wiki/",
    "scores": {
-    "popularity": 4,
+    "popularity": 5,
     "maintenance": 9,
-    "usability": 8,
+    "usability": 7,
     "virality": 6
    },
    "cats": [
-    "app"
+    "agent",
+    "data"
    ],
-   "stack": "Rust",
-   "type": "原生 PDF 阅读与编辑器",
-   "usage": "下载桌面应用或在网页使用",
+   "stack": "Python",
+   "type": "个人交易 Agent",
+   "usage": "一条命令为 Agent 接入交易能力，参见 README",
    "highlights": [
-    "阅读、整理、合并、拆分、加密 PDF",
-    "用 Rust 从零编写，覆盖 macOS、Windows、Linux、FreeBSD 与网页"
+    "为 Agent 提供全面的交易能力",
+    "附 arXiv 技术报告"
    ],
    "cautions": [
-    "项目较新"
+    "不构成投资建议，交易有风险"
    ],
    "en": {
-    "stack": "Rust",
-    "type": "Native PDF reader and editor",
-    "usage": "Download the app or use the web version",
+    "stack": "Python",
+    "type": "Personal trading agent",
+    "usage": "One command adds trading capabilities to your agent; see README",
     "highlights": [
-     "Read, organize, combine, split and secure PDFs",
-     "Written from scratch in Rust for macOS, Windows, Linux, FreeBSD and web"
+     "Gives your agent comprehensive trading capabilities",
+     "Comes with an arXiv technical report"
     ],
     "cautions": [
-     "Fairly new project"
+     "Not investment advice; trading carries risk"
     ]
    },
    "overall": 6.7
+  },
+  {
+   "name": "monid-ai/monid",
+   "description": "Monid - OpenRouter for agent tools. Join our community at https://discord.gg/rQzztcgJV8",
+   "language": "TypeScript",
+   "stars": 6211,
+   "stars_today": 52,
+   "url": "https://github.com/monid-ai/monid",
+   "boards": [
+    "typescript"
+   ],
+   "pushed_at": "2026-12-18T07:50:57Z",
+   "created_at": "2026-08-26T03:45:18Z",
+   "topics": [
+    "ai-agents",
+    "developer-tools"
+   ],
+   "license": "MIT",
+   "forks": 847,
+   "open_issues": 257,
+   "archived": false,
+   "homepage": "https://monid.ai",
+   "scores": {
+    "popularity": 5,
+    "maintenance": 9,
+    "usability": 7,
+    "virality": 6
+   },
+   "cats": [
+    "agent",
+    "data"
+   ],
+   "stack": "TypeScript",
+   "type": "Agent 工具网关（连接器层）",
+   "usage": "一个 base URL 与一个 key 接入工具，见 Quickstart",
+   "highlights": [
+    "号称 72+ 服务商的 2000+ 工具，含搜索抓取、数据补全、图像与语音生成",
+    "连接器以声明方式描述"
+   ],
+   "cautions": [
+    "完整使用依赖其托管服务",
+    "新项目"
+   ],
+   "en": {
+    "stack": "TypeScript",
+    "type": "Agent tool gateway (connector layer)",
+    "usage": "One base URL and one key to reach tools; see Quickstart",
+    "highlights": [
+     "Claims 2,000+ tools across 72+ providers: search, scraping, enrichment, image and voice generation",
+     "Connectors are declarative"
+    ],
+    "cautions": [
+     "Full use depends on the hosted service",
+     "New project"
+    ]
+   },
+   "overall": 6.7
+  },
+  {
+   "name": "0x4m4/hexstrike-ai",
+   "description": "HexStrike AI MCP Agents is an advanced MCP server that lets AI agents (Claude, GPT, Copilot, etc.) autonomously run 150+ cybersecurity tools for automated pentesting, vulnerability discovery, bug bounty automation, and security research. Seamlessly bridge LLMs with real-world offensive security capabilities.",
+   "language": "Python",
+   "stars": 15294,
+   "stars_today": 521,
+   "url": "https://github.com/0x4m4/hexstrike-ai",
+   "boards": [
+    "python"
+   ],
+   "pushed_at": "2026-08-03T14:33:09Z",
+   "created_at": "2025-07-10T17:53:18Z",
+   "topics": [
+    "0x4m4",
+    "ai",
+    "ai-agents",
+    "ai-cybersecurity",
+    "ai-hacking",
+    "ai-penetration-testing",
+    "ai-security-tool",
+    "artificial-intelligence",
+    "ctf-tools",
+    "generative-ai",
+    "hexstrike",
+    "kali-linux",
+    "kali-tools",
+    "llm",
+    "llm-integration",
+    "mcp",
+    "mcp-server",
+    "mcp-tools",
+    "pentesting",
+    "pentesting-tools"
+   ],
+   "license": "MIT",
+   "forks": 3218,
+   "open_issues": 138,
+   "archived": false,
+   "homepage": "https://www.hexstrike.com/",
+   "scores": {
+    "popularity": 8,
+    "maintenance": 6,
+    "usability": 5,
+    "virality": 7
+   },
+   "cats": [
+    "security",
+    "agent"
+   ],
+   "stack": "Python / MCP",
+   "type": "AI 渗透测试 MCP 框架",
+   "usage": "按 README 安装后接入 Claude 等支持 MCP 的客户端",
+   "highlights": [
+    "自述 150+ 安全工具、12+ 自主 AI Agent",
+    "MIT 许可，版本 6.0"
+   ],
+   "cautions": [
+    "攻击性安全工具，仅限获授权的测试",
+    "最近一次推送为 2026-08，更新放缓"
+   ],
+   "en": {
+    "stack": "Python / MCP",
+    "type": "AI penetration-testing MCP framework",
+    "usage": "Install per README and connect an MCP client such as Claude",
+    "highlights": [
+     "README claims 150+ security tools and 12+ autonomous AI agents",
+     "MIT license, v6.0"
+    ],
+    "cautions": [
+     "Offensive security tooling: authorized testing only",
+     "Last push 2026-08, updates have slowed"
+    ]
+   },
+   "overall": 6.5
   },
   {
    "name": "ardia-browser/ardia",
    "description": "Free, open-source Chromium browser with Arc's sidebar, Dia's polish, uBlock Origin, and a CLI for your own agents. Mac, Windows, Linux, iOS & Android.",
    "language": "Rust",
-   "stars": 4643,
-   "stars_today": 146,
+   "stars": 4780,
+   "stars_today": 186,
    "url": "https://github.com/ardia-browser/ardia",
    "boards": [
     "rust"
    ],
-   "pushed_at": "2026-12-17T23:38:39Z",
+   "pushed_at": "2026-12-18T23:41:47Z",
    "created_at": "2026-06-19T19:56:08Z",
    "topics": [
     "arc-alternative",
@@ -1454,8 +2048,8 @@
     "windows"
    ],
    "license": "GPL-3.0",
-   "forks": 607,
-   "open_issues": 2505,
+   "forks": 628,
+   "open_issues": 2361,
    "archived": false,
    "homepage": "https://ardia.dev",
    "scores": {
@@ -1492,17 +2086,78 @@
    "overall": 6.5
   },
   {
+   "name": "rushiranpise/Shizuku-Next",
+   "description": "A feature-rich Shizuku fork with improved setup, reliability, UI, and additional start methods.",
+   "language": "Kotlin",
+   "stars": 3934,
+   "stars_today": 59,
+   "url": "https://github.com/rushiranpise/Shizuku-Next",
+   "boards": [
+    "kotlin"
+   ],
+   "pushed_at": "2026-12-18T03:24:44Z",
+   "created_at": "2026-09-26T23:24:36Z",
+   "topics": [
+    "noroot",
+    "root",
+    "shizuku",
+    "shizuku-adb",
+    "shizuku-android",
+    "shizuku-api",
+    "shizuku-app"
+   ],
+   "license": "Apache-2.0",
+   "forks": 150,
+   "open_issues": 22,
+   "archived": false,
+   "homepage": "https://rushiranpise.github.io/shizuku-modules/",
+   "scores": {
+    "popularity": 5,
+    "maintenance": 9,
+    "usability": 7,
+    "virality": 5
+   },
+   "cats": [
+    "app"
+   ],
+   "stack": "Kotlin",
+   "type": "Shizuku 增强分支（Android）",
+   "usage": "从 Releases 安装，通过 ADB 或 root 授权",
+   "highlights": [
+    "让应用通过 ADB 或 root 使用系统 API",
+    "改进安装流程、稳定性与界面"
+   ],
+   "cautions": [
+    "需 ADB 或 root，涉及高权限",
+    "第三方分支"
+   ],
+   "en": {
+    "stack": "Kotlin",
+    "type": "Enhanced Shizuku fork (Android)",
+    "usage": "Install from Releases and grant via ADB or root",
+    "highlights": [
+     "Lets apps use system APIs through ADB or root",
+     "Improved setup, reliability and UI"
+    ],
+    "cautions": [
+     "Needs ADB or root: high privilege",
+     "Third-party fork"
+    ]
+   },
+   "overall": 6.5
+  },
+  {
    "name": "commaai/openpilot",
    "description": "openpilot is an operating system for robotics. Currently, it upgrades the driver assistance system on 300+ supported cars.",
    "language": "Python",
-   "stars": 65297,
-   "stars_today": 264,
+   "stars": 65827,
+   "stars_today": 715,
    "url": "https://github.com/commaai/openpilot",
    "boards": [
     "all",
     "python"
    ],
-   "pushed_at": "2026-12-17T23:33:49Z",
+   "pushed_at": "2026-12-18T19:55:10Z",
    "created_at": "2016-11-24T01:33:30Z",
    "topics": [
     "advanced-driver-assistance-systems",
@@ -1510,8 +2165,8 @@
     "robotics"
    ],
    "license": "MIT",
-   "forks": 11575,
-   "open_issues": 211,
+   "forks": 11615,
+   "open_issues": 234,
    "archived": false,
    "homepage": "https://comma.ai/openpilot",
    "scores": {
@@ -1549,297 +2204,208 @@
    "overall": 6.4
   },
   {
-   "name": "msitarzewski/agency-agents",
-   "description": "A complete AI agency at your fingertips - From frontend wizards to Reddit community ninjas, from whimsy injectors to reality checkers. Each agent is a specialized expert with personality, processes, and proven deliverables.",
-   "language": "Shell",
-   "stars": 176666,
-   "stars_today": 241,
-   "url": "https://github.com/msitarzewski/agency-agents",
+   "name": "seemoo-lab/openhaystack",
+   "description": "Build your own 'AirTags' 🏷 today! Framework for tracking personal Bluetooth devices via Apple's massive Find My network.",
+   "language": "Swift",
+   "stars": 14678,
+   "stars_today": 203,
+   "url": "https://github.com/seemoo-lab/openhaystack",
    "boards": [
-    "shell"
+    "swift"
    ],
-   "pushed_at": "2026-12-03T17:06:38Z",
-   "created_at": "2025-10-13T12:12:29Z",
-   "topics": [],
-   "license": "MIT",
-   "forks": 28892,
-   "open_issues": 302,
-   "archived": false,
-   "homepage": "",
-   "scores": {
-    "popularity": 4,
-    "maintenance": 7,
-    "usability": 8,
-    "virality": 7
-   },
-   "cats": [
-    "agent",
-    "claude",
-    "coding"
-   ],
-   "stack": "Shell，Markdown",
-   "type": "AI 专家人设集合",
-   "usage": "可用 Agency Agents 应用，一键装入 Claude Code、Cursor、Codex 等",
-   "highlights": [
-    "一整套各有人格与流程的专家 Agent",
-    "提供 macOS / Linux / Windows 原生应用浏览与安装"
-   ],
-   "cautions": [
-    "内容为提示词合集，效果因人而异；近两周无推送"
-   ],
-   "en": {
-    "stack": "Shell, Markdown",
-    "type": "Collection of AI specialist personas",
-    "usage": "Use the Agency Agents app to install into Claude Code, Cursor, Codex and more",
-    "highlights": [
-     "A full roster of specialist agents with personality and process",
-     "Native app on macOS, Linux and Windows browses and installs them"
-    ],
-    "cautions": [
-     "Prompt collection; results vary; no push in two weeks"
-    ]
-   },
-   "overall": 6.3
-  },
-  {
-   "name": "addyosmani/agent-skills",
-   "description": "Production-grade engineering skills for AI coding agents.",
-   "language": "JavaScript",
-   "stars": 125487,
-   "stars_today": 229,
-   "url": "https://github.com/addyosmani/agent-skills",
-   "boards": [
-    "javascript"
-   ],
-   "pushed_at": "2026-12-03T05:46:19Z",
-   "created_at": "2026-02-15T20:20:26Z",
+   "pushed_at": "2026-08-17T12:23:59Z",
+   "created_at": "2021-02-22T13:23:06Z",
    "topics": [
-    "agent-skills",
-    "antigravity",
-    "claude-code",
-    "codex",
-    "cursor",
-    "skills"
+    "airtag",
+    "apple",
+    "bluetooth",
+    "find-my",
+    "location-tracker",
+    "macos",
+    "microbit",
+    "offline-finding",
+    "reverse-engineering"
    ],
-   "license": "MIT",
-   "forks": 13082,
-   "open_issues": 136,
+   "license": "AGPL-3.0",
+   "forks": 741,
+   "open_issues": 146,
    "archived": false,
-   "homepage": "https://skills.addy.ie",
+   "homepage": "https://owlink.org",
    "scores": {
-    "popularity": 4,
-    "maintenance": 7,
-    "usability": 8,
+    "popularity": 7,
+    "maintenance": 6,
+    "usability": 5,
     "virality": 7
-   },
-   "cats": [
-    "coding",
-    "agent",
-    "claude"
-   ],
-   "stack": "JavaScript，Markdown",
-   "type": "工程技能包",
-   "usage": "使用 10 个斜杠命令（/spec /plan /build /test /review /ship）",
-   "highlights": [
-    "把资深工程师的流程与质量门编码成 Agent 技能",
-    "覆盖定义、规划、构建、验证、评审、发布"
-   ],
-   "cautions": [
-    "近两周无推送"
-   ],
-   "en": {
-    "stack": "JavaScript, Markdown",
-    "type": "Engineering skills pack",
-    "usage": "Use the 10 slash commands (/spec /plan /build /test /review /ship)",
-    "highlights": [
-     "Encodes senior-engineer workflows and quality gates as agent skills",
-     "Spans define, plan, build, verify, review, ship"
-    ],
-    "cautions": [
-     "No push in two weeks"
-    ]
-   },
-   "overall": 6.3
-  },
-  {
-   "name": "CodeWithCJ/SparkyFitness",
-   "description": "SparkyFitness: Built for Families. Powered by AI. Track food, fitness, water, and health — together.",
-   "language": "TypeScript",
-   "stars": 7418,
-   "stars_today": 157,
-   "url": "https://github.com/CodeWithCJ/SparkyFitness",
-   "boards": [
-    "typescript"
-   ],
-   "pushed_at": "2026-12-17T21:47:36Z",
-   "created_at": "2025-06-21T14:00:39Z",
-   "topics": [
-    "ai",
-    "artificial-intelligence",
-    "fitness",
-    "fitness-app",
-    "fitness-tracker",
-    "health",
-    "health-coaching",
-    "healthcheck",
-    "self-hosted",
-    "selfhosted"
-   ],
-   "license": "NOASSERTION",
-   "forks": 545,
-   "open_issues": 183,
-   "archived": false,
-   "homepage": "https://codewithcj.github.io/SparkyFitness/",
-   "scores": {
-    "popularity": 3,
-    "maintenance": 9,
-    "usability": 8,
-    "virality": 6
    },
    "cats": [
     "app",
-    "data"
+    "infra"
    ],
-   "stack": "TypeScript，自托管",
-   "type": "自托管健身追踪平台",
-   "usage": "自托管后端与前端，或试用在线 demo",
+   "stack": "Swift / Python（含 micro:bit 固件）",
+   "type": "个人蓝牙设备追踪框架",
+   "usage": "在 Mac 上创建标签，烧录到 BBC micro:bit 等蓝牙设备",
    "highlights": [
-    "记录营养、运动、睡眠、体征，数据自控",
-    "含 iOS/Android、Apple Watch、Wear OS 应用，支持 Home Assistant"
+    "借助苹果 Find My 网络追踪自制标签，无需蜂窝网络",
+    "附近 iPhone 会上传标签位置"
    ],
    "cautions": [
-    "需自行部署服务器"
+    "依赖苹果 Find My 网络，需 Mac 与兼容设备",
+    "最近一次推送为 2026-08",
+    "README 含免责声明"
    ],
    "en": {
-    "stack": "TypeScript, self-hosted",
-    "type": "Self-hosted fitness tracker",
-    "usage": "Self-host backend and frontend, or try the live demo",
+    "stack": "Swift / Python (with micro:bit firmware)",
+    "type": "Personal Bluetooth tracking framework",
+    "usage": "Create a tag on a Mac and flash it to a BBC micro:bit or other Bluetooth device",
     "highlights": [
-     "Tracks nutrition, exercise, sleep and body metrics on your own infra",
-     "Mobile, Apple Watch, Wear OS apps and Home Assistant integration"
+     "Track self-made tags through Apple’s Find My network without cellular coverage",
+     "Nearby iPhones upload the tag location"
     ],
     "cautions": [
-     "You must host the server yourself"
-    ]
-   },
-   "overall": 6.3
-  },
-  {
-   "name": "anthropics/knowledge-work-plugins",
-   "description": "Open source repository of plugins primarily intended for knowledge workers to use in Claude Cowork",
-   "language": "Python",
-   "stars": 38384,
-   "stars_today": 84,
-   "url": "https://github.com/anthropics/knowledge-work-plugins",
-   "boards": [
-    "python"
-   ],
-   "pushed_at": "2026-12-17T23:23:19Z",
-   "created_at": "2026-01-23T20:11:54Z",
-   "topics": [],
-   "license": "Apache-2.0",
-   "forks": 4333,
-   "open_issues": 200,
-   "archived": false,
-   "homepage": null,
-   "scores": {
-    "popularity": 2,
-    "maintenance": 9,
-    "usability": 8,
-    "virality": 7
-   },
-   "cats": [
-    "claude",
-    "agent",
-    "app"
-   ],
-   "stack": "Python，Markdown",
-   "type": "Anthropic 官方知识工作插件",
-   "usage": "在 Claude Cowork / Claude Code 中添加该插件市场",
-   "highlights": [
-    "11 个按岗位划分的插件（生产力、销售、客服等）",
-    "每个插件打包技能、连接器、命令与子 Agent"
-   ],
-   "cautions": [
-    "仅托管 Anthropic 自有插件"
-   ],
-   "en": {
-    "stack": "Python, Markdown",
-    "type": "Anthropic knowledge-work plugins",
-    "usage": "Add the marketplace in Claude Cowork / Claude Code",
-    "highlights": [
-     "11 role-based plugins (productivity, sales, support and more)",
-     "Each bundles skills, connectors, commands and sub-agents"
-    ],
-    "cautions": [
-     "Hosts only Anthropic's own plugins"
+     "Depends on Apple’s Find My network; needs a Mac and a compatible device",
+     "Last push 2026-08",
+     "README carries a disclaimer"
     ]
    },
    "overall": 6.2
   },
   {
-   "name": "justshivv/Opentune",
-   "description": "A free, open-source Android music app with no ads, synced lyrics, background playback, and customisable themes.",
-   "language": "Kotlin",
-   "stars": 1441,
-   "stars_today": 87,
-   "url": "https://github.com/justshivv/Opentune",
+   "name": "Wei-Shaw/sub2api",
+   "description": "Sub2API 一站式开源中转服务，让 Claude、Openai 、Gemini、Grok订阅统一接入，支持拼车共享，更高效分摊成本，原生工具无缝使用。",
+   "language": "Go",
+   "stars": 47733,
+   "stars_today": 75,
+   "url": "https://github.com/Wei-Shaw/sub2api",
    "boards": [
-    "kotlin"
+    "go"
    ],
-   "pushed_at": "2026-12-17T14:07:01Z",
-   "created_at": "2026-09-17T14:59:29Z",
-   "topics": [],
-   "license": "GPL-3.0",
-   "forks": 130,
-   "open_issues": 41,
+   "pushed_at": "2026-12-18T22:13:32Z",
+   "created_at": "2025-12-18T02:26:18Z",
+   "topics": [
+    "2api",
+    "antigravity2api",
+    "cc2api",
+    "claude",
+    "claude-code",
+    "codex",
+    "crs",
+    "crs2",
+    "gemini"
+   ],
+   "license": "LGPL-3.0",
+   "forks": 10411,
+   "open_issues": 4108,
    "archived": false,
-   "homepage": "https://justshivv.github.io/Opentune/",
+   "homepage": "",
    "scores": {
-    "popularity": 2,
+    "popularity": 5,
     "maintenance": 9,
-    "usability": 8,
-    "virality": 6
+    "usability": 6,
+    "virality": 5
    },
    "cats": [
-    "app",
-    "media"
+    "infra",
+    "llm"
    ],
-   "stack": "Kotlin，Android",
-   "type": "开源安卓音乐播放器",
-   "usage": "安装 APK",
+   "stack": "Go / Vue",
+   "type": "AI 订阅额度分发网关",
+   "usage": "Docker 自托管，需 PostgreSQL 与 Redis",
    "highlights": [
-    "无广告、无账号、无订阅，专注音乐",
-    "支持交叉淡入淡出、Automix、同步歌词"
+    "把 Claude、OpenAI、Gemini 等订阅统一接入并分摊",
+    "提供管理后台"
    ],
    "cautions": [
-    "项目较新，总星数约 1.4k"
+    "README 自述可能违反上游服务条款，风险自担",
+    "定位为技术学习与研究"
    ],
    "en": {
-    "stack": "Kotlin, Android",
-    "type": "Open-source Android music player",
-    "usage": "Install the APK",
+    "stack": "Go / Vue",
+    "type": "AI subscription-quota gateway",
+    "usage": "Self-host with Docker; needs PostgreSQL and Redis",
     "highlights": [
-     "No ads, account or subscription",
-     "Crossfade, Automix and synced lyrics"
+     "Unifies Claude, OpenAI, Gemini subscriptions behind one gateway with shared quota",
+     "Includes an admin dashboard"
     ],
     "cautions": [
-     "New project, ~1.4k stars"
+     "README warns this may violate upstream terms of service; use at your own risk",
+     "Positioned for learning and research"
     ]
    },
-   "overall": 6.0
+   "overall": 6.2
+  },
+  {
+   "name": "mbillow/localthings",
+   "description": "Control your Samsung appliances from Home Assistant over your home network, with no cloud account.",
+   "language": "Python",
+   "stars": 1892,
+   "stars_today": 51,
+   "url": "https://github.com/mbillow/localthings",
+   "boards": [
+    "python"
+   ],
+   "pushed_at": "2026-12-17T03:38:15Z",
+   "created_at": "2026-06-30T21:30:14Z",
+   "topics": [
+    "coap-protocol",
+    "coap-server",
+    "custom-component",
+    "dtls",
+    "hacs",
+    "hacs-integration",
+    "home-assistant",
+    "home-automation",
+    "samsung",
+    "smartthings"
+   ],
+   "license": "MIT",
+   "forks": 206,
+   "open_issues": 142,
+   "archived": false,
+   "homepage": "",
+   "scores": {
+    "popularity": 4,
+    "maintenance": 9,
+    "usability": 7,
+    "virality": 5
+   },
+   "cats": [
+    "app"
+   ],
+   "stack": "Python（Home Assistant 集成）",
+   "type": "三星家电本地控制",
+   "usage": "通过 HACS 安装为 Home Assistant 集成",
+   "highlights": [
+    "在家庭网络内控制三星家电，无需云端",
+    "带 HACS 与 hassfest 校验、测试"
+   ],
+   "cautions": [
+    "仅适用于 Home Assistant 用户"
+   ],
+   "en": {
+    "stack": "Python (Home Assistant integration)",
+    "type": "Local Samsung appliance control",
+    "usage": "Install via HACS as a Home Assistant integration",
+    "highlights": [
+     "Control Samsung appliances over your home network, no cloud",
+     "Has HACS and hassfest validation plus tests"
+    ],
+    "cautions": [
+     "Only useful for Home Assistant users"
+    ]
+   },
+   "overall": 6.2
   },
   {
    "name": "yikart/AiToEarn",
    "description": "Let's use AI to Earn!",
    "language": "TypeScript",
-   "stars": 29897,
-   "stars_today": 215,
+   "stars": 30303,
+   "stars_today": 497,
    "url": "https://github.com/yikart/AiToEarn",
    "boards": [
     "typescript"
    ],
-   "pushed_at": "2026-12-14T09:12:44Z",
+   "pushed_at": "2026-12-18T06:05:24Z",
    "created_at": "2025-02-24T08:03:24Z",
    "topics": [
     "agent-skills",
@@ -1860,8 +2426,8 @@
     "xiaohongshu"
    ],
    "license": "MIT",
-   "forks": 5097,
-   "open_issues": 5,
+   "forks": 5160,
+   "open_issues": 7,
    "archived": false,
    "homepage": "https://aitoearn.ai/",
    "scores": {
@@ -1899,135 +2465,11 @@
    "overall": 5.9
   },
   {
-   "name": "2dust/v2rayN",
-   "description": "A GUI client for Windows, Linux and macOS, support Xray and sing-box and others",
-   "language": "C#",
-   "stars": 123065,
-   "stars_today": 107,
-   "url": "https://github.com/2dust/v2rayN",
-   "boards": [
-    "c%23"
-   ],
-   "pushed_at": "2026-12-17T18:45:05Z",
-   "created_at": "2019-07-30T03:47:24Z",
-   "topics": [
-    "proxy",
-    "shadowsocks",
-    "socks5",
-    "trojan",
-    "v2fly",
-    "v2ray",
-    "vless",
-    "vmess",
-    "windows",
-    "xray",
-    "xtls"
-   ],
-   "license": "GPL-3.0",
-   "forks": 16525,
-   "open_issues": 18,
-   "archived": false,
-   "homepage": "https://v2rayn.2dust.link",
-   "scores": {
-    "popularity": 2,
-    "maintenance": 9,
-    "usability": 8,
-    "virality": 5
-   },
-   "cats": [
-    "app",
-    "infra"
-   ],
-   "stack": "C#",
-   "type": "Xray / sing-box 图形客户端",
-   "usage": "Releases 下载，Wiki 查看用法",
-   "highlights": [
-    "Windows、Linux、macOS 的代理 GUI",
-    "支持 Xray、sing-box 等内核"
-   ],
-   "cautions": [
-    "网络代理类工具，需遵守所在地法规"
-   ],
-   "en": {
-    "stack": "C#",
-    "type": "Xray / sing-box GUI client",
-    "usage": "Download from Releases; see Wiki",
-    "highlights": [
-     "Proxy GUI for Windows, Linux and macOS",
-     "Supports Xray, sing-box and more"
-    ],
-    "cautions": [
-     "Proxy tool; follow local regulations"
-    ]
-   },
-   "overall": 5.8
-  },
-  {
-   "name": "godotengine/godot",
-   "description": "Godot Engine – Multi-platform 2D and 3D game engine",
-   "language": "C++",
-   "stars": 122359,
-   "stars_today": 70,
-   "url": "https://github.com/godotengine/godot",
-   "boards": [
-    "c++"
-   ],
-   "pushed_at": "2026-12-17T16:23:46Z",
-   "created_at": "2014-01-04T16:05:36Z",
-   "topics": [
-    "game-development",
-    "game-engine",
-    "gamedev",
-    "godot",
-    "godotengine",
-    "multi-platform",
-    "open-source"
-   ],
-   "license": "MIT",
-   "forks": 28004,
-   "open_issues": 19217,
-   "archived": false,
-   "homepage": "https://godotengine.org",
-   "scores": {
-    "popularity": 1,
-    "maintenance": 10,
-    "usability": 8,
-    "virality": 5
-   },
-   "cats": [
-    "app",
-    "coding"
-   ],
-   "stack": "C++",
-   "type": "跨平台 2D/3D 游戏引擎",
-   "usage": "官网下载编辑器",
-   "highlights": [
-    "一键导出到桌面、移动、Web 与主机",
-    "MIT 协议，无版税"
-   ],
-   "cautions": [
-    "成熟项目，今日增量较小"
-   ],
-   "en": {
-    "stack": "C++",
-    "type": "Cross-platform 2D/3D game engine",
-    "usage": "Download the editor from the website",
-    "highlights": [
-     "One-click export to desktop, mobile, web and consoles",
-     "MIT license, no royalties"
-    ],
-    "cautions": [
-     "Mature project; small daily gain"
-    ]
-   },
-   "overall": 5.8
-  },
-  {
    "name": "Ryze-AI-Adgent/open-seo-mcp-claude-skills",
    "description": "Claude skills for SEO audits, keyword research, rank tracking, and AI referral analysis using the Ryze AI MCP connector.",
    "language": "Shell",
-   "stars": 12443,
-   "stars_today": 235,
+   "stars": 12653,
+   "stars_today": 211,
    "url": "https://github.com/Ryze-AI-Adgent/open-seo-mcp-claude-skills",
    "boards": [
     "shell"
@@ -2057,7 +2499,7 @@
     "seo-mcp-server"
    ],
    "license": "MIT",
-   "forks": 426,
+   "forks": 427,
    "open_issues": 5,
    "archived": false,
    "homepage": "https://www.get-ryze.ai/how-to-connect-claude-to-google-meta-ads-mcp",
@@ -2097,129 +2539,16 @@
    "overall": 5.7
   },
   {
-   "name": "vllm-project/vllm-ascend",
-   "description": "Community maintained hardware plugin for vLLM on Huawei Ascend",
-   "language": "Python",
-   "stars": 3449,
-   "stars_today": 157,
-   "url": "https://github.com/vllm-project/vllm-ascend",
-   "boards": [
-    "python"
-   ],
-   "pushed_at": "2026-12-17T16:37:31Z",
-   "created_at": "2025-01-29T10:44:12Z",
-   "topics": [
-    "inference",
-    "llm",
-    "llm-serving",
-    "llmops",
-    "mlops",
-    "model-serving",
-    "transformer",
-    "vllm"
-   ],
-   "license": "Apache-2.0",
-   "forks": 3066,
-   "open_issues": 5683,
-   "archived": false,
-   "homepage": "https://docs.vllm.ai/projects/ascend",
-   "scores": {
-    "popularity": 3,
-    "maintenance": 10,
-    "usability": 6,
-    "virality": 4
-   },
-   "cats": [
-    "llm",
-    "infra"
-   ],
-   "stack": "Python",
-   "type": "vLLM 昇腾硬件插件",
-   "usage": "按官方文档在华为 Ascend 上部署",
-   "highlights": [
-    "社区维护的 vLLM 昇腾硬件插件",
-    "近期持续发布 v0.30.0.post2 等版本"
-   ],
-   "cautions": [
-    "需华为 Ascend 硬件"
-   ],
-   "en": {
-    "stack": "Python",
-    "type": "vLLM hardware plugin for Huawei Ascend",
-    "usage": "Deploy on Huawei Ascend per the docs",
-    "highlights": [
-     "Community-maintained vLLM plugin for Ascend",
-     "Recent releases include v0.30.0.post2"
-    ],
-    "cautions": [
-     "Requires Huawei Ascend hardware"
-    ]
-   },
-   "overall": 5.7
-  },
-  {
-   "name": "cloudflare/cloudflare-os",
-   "description": "Agent workspace built on Cloudflare Workers for creating documents, building apps, and running agents with your company’s context and systems.",
-   "language": "TypeScript",
-   "stars": 12085,
-   "stars_today": 58,
-   "url": "https://github.com/cloudflare/cloudflare-os",
-   "boards": [
-    "typescript"
-   ],
-   "pushed_at": "2026-12-17T23:11:47Z",
-   "created_at": "2026-04-15T22:22:53Z",
-   "topics": [],
-   "license": "Apache-2.0",
-   "forks": 1519,
-   "open_issues": 275,
-   "archived": false,
-   "homepage": "https://os.cloudflare.app",
-   "scores": {
-    "popularity": 1,
-    "maintenance": 9,
-    "usability": 7,
-    "virality": 7
-   },
-   "cats": [
-    "agent",
-    "infra"
-   ],
-   "stack": "TypeScript，Cloudflare Workers",
-   "type": "企业 AI 生产力环境",
-   "usage": "`pnpm run-local` 后访问 localhost:8787",
-   "highlights": [
-    "Agent 聊天 UI、沙箱应用开发与 Gatekeepers 安全框架",
-    "可改造成自家公司的 “Your Company OS”"
-   ],
-   "cautions": [
-    "最初为 Cloudflare 内部使用，需自行定制"
-   ],
-   "en": {
-    "stack": "TypeScript, Cloudflare Workers",
-    "type": "Enterprise AI productivity environment",
-    "usage": "`pnpm run-local`, then open localhost:8787",
-    "highlights": [
-     "Agent chat UI, sandboxed app building and Gatekeepers security framework",
-     "Meant to be customized as your own Company OS"
-    ],
-    "cautions": [
-     "Built for internal use; needs customization"
-    ]
-   },
-   "overall": 5.7
-  },
-  {
    "name": "mw00/project-maya",
-   "description": "Run GLM-5.3 (744B), DeepSeek-V4.1-Flash-1214 (748B), Inkling 2 Small (594B), MiniMax-M3.1-Flash (428B), GLM-5.3-Flash (321B), Hy4-Flash (220B), Ling-3.2-air (128B), Qwen4-35B-A3B (35B) and Inkling 2 Mini (26B) on your own GPUs - from 8 GB of VRAM, NVIDIA, AMD and Intel Arc, one dashboard, OpenAI- and Anthropic-compatible API.",
+   "description": "Run GLM-5.3 (744B), DeepSeek-V4.1-Flash-1214 (748B), Inkling 2 Small (594B), MiniMax-M3.1-Flash (428B), GLM-5.3-Flash (321B), Hy4-Flash (220B), Ling-3.2-air (128B), Mistral 5 Nano (95B), Qwen4-35B-A3B (35B) and Inkling 2 Mini (26B) on your own GPUs - from 8 GB of VRAM, NVIDIA, AMD and Intel Arc, one dashboard, OpenAI- and Anthropic-compatible API.",
    "language": "C++",
-   "stars": 4171,
-   "stars_today": 58,
+   "stars": 4223,
+   "stars_today": 55,
    "url": "https://github.com/mw00/project-maya",
    "boards": [
     "c++"
    ],
-   "pushed_at": "2026-12-17T13:06:57Z",
+   "pushed_at": "2026-12-18T18:18:22Z",
    "created_at": "2026-10-06T22:55:13Z",
    "topics": [
     "anthropic-api",
@@ -2234,8 +2563,8 @@
     "llm-inference",
     "local-llm",
     "minimax",
+    "mistral",
     "mixture-of-experts",
-    "moe",
     "openai-api",
     "quantization",
     "rocm",
@@ -2244,8 +2573,8 @@
     "windows"
    ],
    "license": "MIT",
-   "forks": 621,
-   "open_issues": 374,
+   "forks": 632,
+   "open_issues": 419,
    "archived": false,
    "homepage": "https://huggingface.co/peasantsmith",
    "scores": {
@@ -2283,270 +2612,17 @@
    "overall": 5.7
   },
   {
-   "name": "AbdurazaaqMohammed/MP-Manager",
-   "description": "Dual pane Android file manager with focus on APKs",
-   "language": "Java",
-   "stars": 1000,
-   "stars_today": 104,
-   "url": "https://github.com/AbdurazaaqMohammed/MP-Manager",
-   "boards": [
-    "java"
-   ],
-   "pushed_at": "2026-12-17T20:25:31Z",
-   "created_at": "2026-06-23T05:02:07Z",
-   "topics": [
-    "android-filemanager",
-    "apk",
-    "apk-security",
-    "filemanager",
-    "mt-manager"
-   ],
-   "license": "GPL-3.0",
-   "forks": 132,
-   "open_issues": 11,
-   "archived": false,
-   "homepage": "https://abdurazaaqmohammed.github.io/mpmanager",
-   "scores": {
-    "popularity": 2,
-    "maintenance": 9,
-    "usability": 7,
-    "virality": 5
-   },
-   "cats": [
-    "app",
-    "coding"
-   ],
-   "stack": "Java，Android",
-   "type": "带 APK 工具的双栏文件管理器",
-   "usage": "下载 APK 安装",
-   "highlights": [
-    "双栏管理本地、root 与网络存储",
-    "APK 签名、反编译、DEX/资源编辑；内置 MCP 服务器"
-   ],
-   "cautions": [
-    "总星数仅约 1000，较小众；需 root 的功能风险自担"
-   ],
-   "en": {
-    "stack": "Java, Android",
-    "type": "Dual-pane file manager with APK tools",
-    "usage": "Download and install the APK",
-    "highlights": [
-     "Dual-pane local, root and network storage",
-     "APK signing, decompiling, DEX/resource editing; built-in MCP server"
-    ],
-    "cautions": [
-     "Only ~1k stars, niche; root features at your own risk"
-    ]
-   },
-   "overall": 5.6
-  },
-  {
-   "name": "mermaid-js/mermaid",
-   "description": "Generation of diagrams like flowcharts or sequence diagrams from text in a similar manner as markdown",
-   "language": "TypeScript",
-   "stars": 91560,
-   "stars_today": 52,
-   "url": "https://github.com/mermaid-js/mermaid",
-   "boards": [
-    "typescript"
-   ],
-   "pushed_at": "2026-12-17T15:20:20Z",
-   "created_at": "2014-11-01T23:52:32Z",
-   "topics": [
-    "diagrams",
-    "diagrams-as-code",
-    "documentation",
-    "flowchart",
-    "javascript",
-    "mindmap",
-    "typescript",
-    "uml-diagrams"
-   ],
-   "license": "MIT",
-   "forks": 9631,
-   "open_issues": 1542,
-   "archived": false,
-   "homepage": "https://mermaid.js.org",
-   "scores": {
-    "popularity": 1,
-    "maintenance": 10,
-    "usability": 8,
-    "virality": 4
-   },
-   "cats": [
-    "coding",
-    "app"
-   ],
-   "stack": "TypeScript",
-   "type": "文本生成图表",
-   "usage": "`npm` 引入或用在线编辑器",
-   "highlights": [
-    "用类 Markdown 文本生成流程图、时序图",
-    "v13 重写为多包结构，可在 Node、Deno 等无 DOM 环境渲染"
-   ],
-   "cautions": [
-    "v13 改变仓库布局，旧分支需适配"
-   ],
-   "en": {
-    "stack": "TypeScript",
-    "type": "Text-to-diagram tool",
-    "usage": "Install via npm or use the live editor",
-    "highlights": [
-     "Generate flowcharts and sequence diagrams from Markdown-like text",
-     "v13 rewrite renders without a browser DOM (Node, Deno, workers)"
-    ],
-    "cautions": [
-     "v13 changed repo layout; old forks need rebasing"
-    ]
-   },
-   "overall": 5.6
-  },
-  {
-   "name": "vxcontrol/pentagi",
-   "description": "Fully autonomous AI Agents system capable of performing complex penetration testing tasks",
-   "language": "Go",
-   "stars": 36438,
-   "stars_today": 91,
-   "url": "https://github.com/vxcontrol/pentagi",
-   "boards": [
-    "go"
-   ],
-   "pushed_at": "2026-12-08T04:02:16Z",
-   "created_at": "2025-01-06T22:22:48Z",
-   "topics": [
-    "ai-agents",
-    "ai-security-tool",
-    "anthropic",
-    "autonomous-agents",
-    "golang",
-    "gpt",
-    "graphql",
-    "multi-agent-system",
-    "offensive-security",
-    "open-source",
-    "openai",
-    "penetration-testing",
-    "penetration-testing-tools",
-    "react",
-    "security-automation",
-    "security-testing",
-    "security-tools",
-    "self-hosted"
-   ],
-   "license": "MIT",
-   "forks": 6015,
-   "open_issues": 98,
-   "archived": false,
-   "homepage": "https://pentagi.com",
-   "scores": {
-    "popularity": 2,
-    "maintenance": 8,
-    "usability": 6,
-    "virality": 6
-   },
-   "cats": [
-    "agent",
-    "security"
-   ],
-   "stack": "Go",
-   "type": "自主渗透测试 Agent 系统",
-   "usage": "按 README Quick Start 部署",
-   "highlights": [
-    "能执行复杂渗透测试任务的全自主 AI Agent",
-    "含 Agent 监督与受限 Docker 访问设计"
-   ],
-   "cautions": [
-    "仅限授权测试；上次推送 12 月 8 日"
-   ],
-   "en": {
-    "stack": "Go",
-    "type": "Autonomous AI pentesting agent system",
-    "usage": "Deploy via the README Quick Start",
-    "highlights": [
-     "Fully autonomous agents for complex penetration tests",
-     "Agent supervision and restricted Docker access design"
-    ],
-    "cautions": [
-     "Authorized testing only; last push Dec 8"
-    ]
-   },
-   "overall": 5.3
-  },
-  {
-   "name": "AppFlowy-IO/AppFlowy",
-   "description": "Bring projects, wikis, and teams together with AI. AppFlowy is the AI collaborative workspace where you achieve more without losing control of your data. The leading open source Notion alternative.",
-   "language": "Dart",
-   "stars": 80605,
-   "stars_today": 72,
-   "url": "https://github.com/AppFlowy-IO/AppFlowy",
-   "boards": [
-    "dart"
-   ],
-   "pushed_at": "2026-12-11T08:25:22Z",
-   "created_at": "2021-06-16T12:56:48Z",
-   "topics": [
-    "blog",
-    "confluence-alternative",
-    "content-management",
-    "content-services",
-    "documentation",
-    "flutter",
-    "note-taking",
-    "notion-alternative",
-    "project-management",
-    "task-management",
-    "team-collaboration",
-    "wiki"
-   ],
-   "license": "AGPL-3.0",
-   "forks": 6500,
-   "open_issues": 813,
-   "archived": false,
-   "homepage": "https://appflowy.com",
-   "scores": {
-    "popularity": 1,
-    "maintenance": 8,
-    "usability": 8,
-    "virality": 5
-   },
-   "cats": [
-    "app"
-   ],
-   "stack": "Dart，Flutter，Rust",
-   "type": "Notion 的开源替代",
-   "usage": "下载桌面或移动应用，或自托管",
-   "highlights": [
-    "带 AI 的项目、wiki 与团队协作空间",
-    "数据自控，支持桌面与移动端"
-   ],
-   "cautions": [
-    "成熟项目，今日增量较小"
-   ],
-   "en": {
-    "stack": "Dart, Flutter, Rust",
-    "type": "Open-source Notion alternative",
-    "usage": "Download desktop/mobile apps or self-host",
-    "highlights": [
-     "AI workspace for projects, wikis and teams",
-     "You keep control of your data; desktop and mobile"
-    ],
-    "cautions": [
-     "Mature project; small daily gain"
-    ]
-   },
-   "overall": 5.3
-  },
-  {
    "name": "unitycatalog/unitycatalog",
    "description": "Open, Multi-modal Catalog for Data & AI",
    "language": "Java",
-   "stars": 3762,
-   "stars_today": 109,
+   "stars": 3997,
+   "stars_today": 112,
    "url": "https://github.com/unitycatalog/unitycatalog",
    "boards": [
+    "all",
     "java"
    ],
-   "pushed_at": "2026-12-17T23:33:42Z",
+   "pushed_at": "2026-12-18T23:11:34Z",
    "created_at": "2024-06-13T14:39:25Z",
    "topics": [
     "apache-iceberg",
@@ -2557,8 +2633,8 @@
     "unity-catalog"
    ],
    "license": "Apache-2.0",
-   "forks": 733,
-   "open_issues": 558,
+   "forks": 752,
+   "open_issues": 557,
    "archived": false,
    "homepage": "https://unitycatalog.io/",
    "scores": {
@@ -2599,8 +2675,8 @@
    "name": "elder-plinius/T3MP3ST",
    "description": "autonomous red teaming platform; multi-agent offensive-security meta-harness",
    "language": "TypeScript",
-   "stars": 7381,
-   "stars_today": 84,
+   "stars": 7414,
+   "stars_today": 56,
    "url": "https://github.com/elder-plinius/T3MP3ST",
    "boards": [
     "typescript"
@@ -2615,8 +2691,8 @@
     "redteam"
    ],
    "license": "AGPL-3.0",
-   "forks": 1563,
-   "open_issues": 19,
+   "forks": 1581,
+   "open_issues": 20,
    "archived": false,
    "homepage": "",
    "scores": {
@@ -2656,66 +2732,11 @@
    "overall": 4.3
   },
   {
-   "name": "Wan-Video/Wan2.1",
-   "description": "Wan: Open and Advanced Large-Scale Video Generative Models",
-   "language": "Python",
-   "stars": 17723,
-   "stars_today": 50,
-   "url": "https://github.com/Wan-Video/Wan2.1",
-   "boards": [
-    "python"
-   ],
-   "pushed_at": "2026-03-05T09:38:07Z",
-   "created_at": "2025-02-25T11:49:33Z",
-   "topics": [
-    "aigc",
-    "videogeneration"
-   ],
-   "license": "Apache-2.0",
-   "forks": 4294,
-   "open_issues": 402,
-   "archived": false,
-   "homepage": "https://wan.video",
-   "scores": {
-    "popularity": 1,
-    "maintenance": 4,
-    "usability": 6,
-    "virality": 5
-   },
-   "cats": [
-    "media",
-    "llm"
-   ],
-   "stack": "Python，PyTorch",
-   "type": "开源视频生成模型",
-   "usage": "按 README 下载权重并运行推理代码",
-   "highlights": [
-    "覆盖文生视频、图生视频、视频编辑、文生图",
-    "T2V-1.3B 约需 8.19 GB 显存，可用消费级 GPU"
-   ],
-   "cautions": [
-    "最后推送 3 月，近期更新少，较新版本已出"
-   ],
-   "en": {
-    "stack": "Python, PyTorch",
-    "type": "Open video generation models",
-    "usage": "Download weights and run inference per README",
-    "highlights": [
-     "Text-to-video, image-to-video, video editing and text-to-image",
-     "T2V-1.3B needs ~8.19 GB VRAM on consumer GPUs"
-    ],
-    "cautions": [
-     "Last push in March; little recent activity"
-    ]
-   },
-   "overall": 3.8
-  },
-  {
    "name": "lss233/kirara-ai",
    "description": "🤖 可 DIY 的 多模态 AI 聊天机器人 | 🚀 快速接入 微信、 QQ、Telegram、等聊天平台 | 🦈支持DeepSeek、Grok、Claude、Ollama、Gemini、OpenAI | 工作流系统、网页搜索、AI画图、人设调教、虚拟女仆、语音对话 |",
    "language": "Python",
-   "stars": 19511,
-   "stars_today": 59,
+   "stars": 19569,
+   "stars_today": 57,
    "url": "https://github.com/lss233/kirara-ai",
    "boards": [
     "zh"
@@ -2786,158 +2807,169 @@
  ],
  "excluded": [
   {
+   "name": "open-saas-directory/awesome-native-macosx-apps",
+   "reason": {
+    "zh": "资源合集类项目（Mac 应用清单）",
+    "en": "Resource collection (list of Mac apps)"
+   },
+   "stars_today": 715,
+   "url": "https://github.com/open-saas-directory/awesome-native-macosx-apps"
+  },
+  {
    "name": "521xueweihan/HelloGitHub",
    "reason": {
     "zh": "资源合集/周刊类项目",
     "en": "Resource collection / curated list"
    },
-   "stars_today": 276,
+   "stars_today": 286,
    "url": "https://github.com/521xueweihan/HelloGitHub"
-  },
-  {
-   "name": "ruanyf/weekly",
-   "reason": {
-    "zh": "周刊文章合集，非软件项目",
-    "en": "Newsletter archive, not a software project"
-   },
-   "stars_today": 101,
-   "url": "https://github.com/ruanyf/weekly"
-  },
-  {
-   "name": "poteto/hiring-without-whiteboards",
-   "reason": {
-    "zh": "公司名单类合集",
-    "en": "List of companies, a resource collection"
-   },
-   "stars_today": 91,
-   "url": "https://github.com/poteto/hiring-without-whiteboards"
-  },
-  {
-   "name": "iluwatar/java-design-patterns",
-   "reason": {
-    "zh": "设计模式教程/示例合集",
-    "en": "Design-pattern tutorial collection"
-   },
-   "stars_today": 55,
-   "url": "https://github.com/iluwatar/java-design-patterns"
-  },
-  {
-   "name": "rasbt/LLMs-from-scratch",
-   "reason": {
-    "zh": "教程/课程类项目",
-    "en": "Tutorial / course material"
-   },
-   "stars_today": 60,
-   "url": "https://github.com/rasbt/LLMs-from-scratch"
   },
   {
    "name": "maboloshi/github-chinese",
    "reason": {
-    "zh": "界面汉化类插件",
-    "en": "Translation / localization userscript"
+    "zh": "GitHub 界面汉化脚本，属翻译类项目",
+    "en": "UI translation script (translation project)"
    },
-   "stars_today": 182,
+   "stars_today": 157,
    "url": "https://github.com/maboloshi/github-chinese"
   },
   {
-   "name": "jamwithai/production-agentic-rag-course",
+   "name": "chinese-poetry/chinese-poetry",
    "reason": {
-    "zh": "教程课程，且最后推送于 6 月",
-    "en": "Course material; last push in June"
+    "zh": "古诗词数据集，属资料合集，且近半年无更新",
+    "en": "Poetry dataset (data collection), no push in six months"
    },
-   "stars_today": 442,
-   "url": "https://github.com/jamwithai/production-agentic-rag-course"
+   "stars_today": 70,
+   "url": "https://github.com/chinese-poetry/chinese-poetry"
   },
   {
-   "name": "sundowndev/phoneinfoga",
+   "name": "skydive-project/skydive",
    "reason": {
-    "zh": "作者声明已停止维护，可能随时归档",
-    "en": "Author states unmaintained, may be archived"
+    "zh": "最后推送于 2025-09，超过一年未维护",
+    "en": "Last push 2025-09, over a year without maintenance"
    },
-   "stars_today": 50,
-   "url": "https://github.com/sundowndev/phoneinfoga"
+   "stars_today": 64,
+   "url": "https://github.com/skydive-project/skydive"
+  },
+  {
+   "name": "rasbt/LLMs-from-scratch",
+   "reason": {
+    "zh": "教程/课程类仓库",
+    "en": "Tutorial / course repository"
+   },
+   "stars_today": 59,
+   "url": "https://github.com/rasbt/LLMs-from-scratch"
+  },
+  {
+   "name": "ohmyzsh/ohmyzsh",
+   "reason": {
+    "zh": "zsh 配置与插件合集",
+    "en": "zsh config and plugin collection"
+   },
+   "stars_today": 55,
+   "url": "https://github.com/ohmyzsh/ohmyzsh"
+  },
+  {
+   "name": "anthropics/claude-plugins-official",
+   "reason": {
+    "zh": "插件目录/合集，非独立产品",
+    "en": "Plugin directory, not a standalone product"
+   },
+   "stars_today": 73,
+   "url": "https://github.com/anthropics/claude-plugins-official"
+  },
+  {
+   "name": "xiaojieonly/Ehviewer_CN_SXJ",
+   "reason": {
+    "zh": "成人内容站点的第三方客户端，不适合收录",
+    "en": "Third-party client for an adult-content site, not suitable to list"
+   },
+   "stars_today": 52,
+   "url": "https://github.com/xiaojieonly/Ehviewer_CN_SXJ"
+  },
+  {
+   "name": "golang/go",
+   "reason": {
+    "zh": "编程语言本体仓库（镜像），不属于可评估的新项目",
+    "en": "The Go language repo (mirror), not an evaluable new project"
+   },
+   "stars_today": 55,
+   "url": "https://github.com/golang/go"
   }
  ],
  "news": [
   {
-   "score": 88,
+   "score": 85,
    "type": "model_release",
    "title": {
-    "zh": "谷歌发布首个前沿网络安全模型 Gemini Titanium",
-    "en": "Google launches Titanium, its first frontier cyber model"
+    "zh": "OpenAI 发布 GPT-Live-1.2，ChatGPT 可同时看、听、说",
+    "en": "OpenAI launches GPT-Live-1.2: ChatGPT sees, hears and speaks at once"
    },
    "summary": {
-    "zh": "谷歌推出首个专用前沿网络安全模型 Gemini Titanium，已协助研究人员发现 Chromium 中 140 个未知漏洞，仅向获批合作伙伴开放。",
-    "en": "Google launched Gemini Titanium, its first dedicated frontier cyber model; it helped find 140 previously unknown Chromium vulnerabilities and is limited to approved partners."
+    "zh": "GPT-Live-1.2 取代高级语音模式，原生处理实时视频，可对摄像头或共享屏幕内容实时回应，新增 15 种声音；开发者也能通过 API 使用全双工视频。",
+    "en": "GPT-Live-1.2 replaces Advanced Voice Mode and natively handles live video, responding to camera or shared-screen content in real time, with 15 new voices; full-duplex video is also available in the API."
    },
    "why": {
-    "zh": "专用网络安全模型进入前沿水平，攻防两端的能力门槛都在变化。",
-    "en": "A dedicated frontier cyber model shifts capabilities on both attack and defense."
+    "zh": "实时多模态交互进入主流产品与 API。",
+    "en": "Real-time multimodal interaction reaches the main product and the API."
    },
    "heat": 3,
-   "published": "2026-12-17T08:45:17+00:00",
+   "published": "2026-12-18T17:43:37+00:00",
    "sources": [
+    {
+     "source": "The Decoder",
+     "tier": "T2",
+     "url": "https://the-decoder.com/gpt-live-1-2-lets-chatgpt-see-hear-and-speak-at-the-same-time/",
+     "title": "GPT-Live-1.2 lets ChatGPT see, hear, and speak at the same time",
+     "published": "2026-12-18T17:43:37+00:00"
+    },
+    {
+     "source": "OpenAI News",
+     "tier": "T1",
+     "url": "https://openai.com/index/introducing-gpt-live-1-2",
+     "title": "Introducing GPT-Live-1.2 with full-duplex video",
+     "published": "2026-12-18T08:00:00+00:00"
+    },
     {
      "source": "TechCrunch · AI",
      "tier": "T2",
-     "url": "https://techcrunch.com/2026/12/16/google-launches-titanium-its-first-dedicated-frontier-cyber-model/",
-     "title": "Google launches Titanium, its first dedicated frontier cyber model",
-     "published": "2026-12-16T22:01:11+00:00"
-    },
-    {
-     "source": "Google DeepMind",
-     "tier": "T1",
-     "url": "https://deepmind.google/blog/advancing-frontier-cyber-defense-with-gemini-titanium/",
-     "title": "Advancing frontier cyber defense with Gemini Titanium",
-     "published": "2026-12-16T16:00:35+00:00"
-    },
-    {
-     "source": "Latent Space",
-     "tier": "T2",
-     "url": "https://latent.space/p/ainews-gemini-titanium-frontier-blue-red-team-cybersecurity/",
-     "title": "[AINews] Gemini Titanium: frontier blue/red team cybersecurity",
-     "published": "2026-12-17T08:45:17+00:00"
+     "url": "https://techcrunch.com/2026/12/18/openai-adds-live-video-chat-to-chatgpt/",
+     "title": "OpenAI adds live video chat to ChatGPT",
+     "published": "2026-12-18T16:00:00+00:00"
     }
    ]
   },
   {
    "score": 82,
-   "type": "product_launch",
+   "type": "model_release",
    "title": {
-    "zh": "Claude 桌面端上线 Quick Write 语音听写，可在几乎任何应用中输入",
-    "en": "Claude desktop adds Quick Write dictation into almost any app"
+    "zh": "谷歌发布 Gemini Helium，更快更便宜",
+    "en": "Google launches Gemini Helium, a faster and cheaper model"
    },
    "summary": {
-    "zh": "Anthropic 在 Claude 桌面应用（Mac、Windows、Linux）测试 Quick Write，可在其他应用与网站中语音输入文字；Claude 另可用语音触发任务、写邮件并实时翻译对话。",
-    "en": "Anthropic added a Quick Write beta to the Claude desktop app (Mac, Windows, Linux) that types as you speak in other apps and sites; Claude can also trigger tasks and write emails by voice and live-translate conversations."
+    "zh": "Gemini Helium 面向编码、日常流程和并行 Agent；最高推理档在 Artificial Analysis 指数上与 Claude Opus 5.5 持平，成本约三分之一，并取代一个月前的 Gemini 4 Hydrogen。",
+    "en": "Gemini Helium targets coding, routine workflows and parallel agents; at top reasoning it matches Claude Opus 5.5 on the Artificial Analysis index at about a third of the cost, replacing the month-old Gemini 4 Hydrogen."
    },
    "why": {
-    "zh": "语音成为 Claude 的系统级入口，减少应用切换。",
-    "en": "Voice becomes a system-wide entry point to Claude."
+    "zh": "高性价比模型会压低 Agent 的运行成本。",
+    "en": "Cheaper strong models lower the running cost of agents."
    },
-   "heat": 3,
-   "published": "2026-12-17T20:02:05+00:00",
+   "heat": 2,
+   "published": "2026-12-18T18:34:29+00:00",
    "sources": [
     {
      "source": "The Decoder",
      "tier": "T2",
-     "url": "https://the-decoder.com/claudes-new-quick-write-feature-lets-you-dictate-into-almost-any-desktop-app/",
-     "title": "Claude's new Quick Write feature lets you dictate into almost any desktop app",
-     "published": "2026-12-17T20:02:05+00:00"
+     "url": "https://the-decoder.com/google-launches-gemini-helium-a-fast-new-ai-model-for-everyday-work-and-ai-agents/",
+     "title": "Google launches Gemini Helium, a fast new AI model for everyday work and AI agents",
+     "published": "2026-12-18T18:34:29+00:00"
     },
     {
-     "source": "The Verge · AI",
+     "source": "Ars Technica · AI",
      "tier": "T2",
-     "url": "https://www.theverge.com/ai-artificial-intelligence/1058421/anthropic-claude-quick-write-dictation",
-     "title": "You can use Claude to dictate text in other apps and websites now",
-     "published": "2026-12-17T13:12:25-05:00"
-    },
-    {
-     "source": "TechCrunch · AI",
-     "tier": "T2",
-     "url": "https://techcrunch.com/2026/12/17/claude-will-now-let-you-trigger-tasks-and-write-emails-by-voice/",
-     "title": "Claude will now let you trigger tasks and write emails by voice",
-     "published": "2026-12-17T18:00:08+00:00"
+     "url": "https://arstechnica.com/ai/2026/12/google-drops-ai-version-numbers-announces-gemini-helium-as-new-lightweight-option/",
+     "title": "Gemini Helium is available today, replacing the month-old Gemini 4 Hydrogen",
+     "published": "2026-12-18T16:33:45+00:00"
     }
    ]
   },
@@ -2945,25 +2977,32 @@
    "score": 80,
    "type": "model_release",
    "title": {
-    "zh": "Mistral 发布两款小型开源权重模型 Nano 与 Flash",
-    "en": "Mistral releases two small open-weight models, Nano and Flash"
+    "zh": "Mistral 发布开源权重 Mistral 5 Flash 与 Nano",
+    "en": "Mistral releases open-weight Mistral 5 Flash and Nano"
    },
    "summary": {
-    "zh": "Mistral 发布 Mistral 5 Nano 与 Flash 两款小型开源权重模型，据称性能可与中国开源模型竞争。",
-    "en": "Mistral released two smaller open-weight models, Mistral 5 Nano and Flash, said to rival Chinese open models on performance."
+    "zh": "两款较小的开源权重模型超过旗舰 Large 4；Flash 在 Artificial Analysis 指数得 40 分，比 Large 4 高 14 分，被评为中国以外最强开源模型，但与顶级闭源模型仍有差距。",
+    "en": "Two smaller open-weight models beat the flagship Large 4; Flash scores 40 on the Artificial Analysis index, 14 above Large 4, the strongest open model outside China, though a wide gap to top closed models remains."
    },
    "why": {
-    "zh": "欧洲厂商在开源权重阵营发力，给本地部署多一个选择。",
-    "en": "Gives local deployers another strong open-weight option from Europe."
+    "zh": "开源模型阵营在中国之外出现新的强者。",
+    "en": "A new strong open-model contender appears outside China."
    },
-   "heat": 2,
-   "published": "2026-12-17T18:29:37+00:00",
+   "heat": 3,
+   "published": "2026-12-18T11:49:29+00:00",
    "sources": [
+    {
+     "source": "The Decoder",
+     "tier": "T2",
+     "url": "https://the-decoder.com/mistral-5-flash-scores-40-on-the-intelligence-index-making-it-the-top-open-model-built-outside-china/",
+     "title": "Mistral 5 Flash scores 40 on the Intelligence Index, making it the top open model built outside China",
+     "published": "2026-12-18T11:49:29+00:00"
+    },
     {
      "source": "TechCrunch · AI",
      "tier": "T2",
      "url": "https://techcrunch.com/2026/12/17/mistral-takes-aim-at-chinas-open-ai-dominance-with-two-new-models/",
-     "title": "Mistral takes aim at China’s open AI dominance with two new models",
+     "title": "Mistral takes aim at China’s open AI dominance with 2 new models",
      "published": "2026-12-17T18:29:37+00:00"
     },
     {
@@ -2979,170 +3018,210 @@
    "score": 78,
    "type": "industry_event",
    "title": {
-    "zh": "GPT-6.3 Astra 能力引发热议：监控、密码学攻击与实时适配漏洞",
-    "en": "GPT-6.3 Astra stirs debate: surveillance uses, cryptography attack and adaptive exploits"
+    "zh": "Anthropic 拿出最高 1 亿美元，请科学家验证 Claude 的生物学猜想",
+    "en": "Anthropic offers up to $100M for scientists to test Claude’s biology conjectures"
    },
    "summary": {
-    "zh": "网友用 GPT-6.3 Astra 做猜 PIN、读唇、还原碎纸等；清华研究者借其构建针对椭圆曲线密码的理论攻击；OpenAI 还描述了让 GPT-6 Cyber 实时调整漏洞利用代码的技术。",
-    "en": "Users turned GPT-6.3 Astra to guessing PINs, lip-reading and reconstructing shredded documents; a Tsinghua mathematician used it to build a theoretical attack on elliptic-curve cryptography; OpenAI described a technique letting GPT-6 Cyber adapt exploit code in real time."
+    "zh": "Anthropic 称其 Claude Agent 已产生“数以万计”的潜在生物学发现，推出最高 1 亿美元的资助计划，请人类科学家做实验验证。",
+    "en": "Anthropic says its Claude agents produced \"tens of thousands\" of potential biology discoveries and offers up to $100 million in grants for human scientists to test them."
    },
    "why": {
-    "zh": "模型的隐私与安全影响正在被现实案例放大。",
-    "en": "Real cases amplify the privacy and security stakes of frontier models."
+    "zh": "AI 生成假设、人类验证的科研分工正在被资助化。",
+    "en": "Funding for AI-generated hypotheses tested by human scientists is becoming real."
    },
    "heat": 3,
-   "published": "2026-12-17T13:53:08-05:00",
+   "published": "2026-12-18T17:00:22+00:00",
    "sources": [
+    {
+     "source": "Ars Technica · AI",
+     "tier": "T2",
+     "url": "https://arstechnica.com/science/2026/12/anthropic-wants-to-solve-biology-it-needs-scientists-help/",
+     "title": "Anthropic wants to solve biology. It needs scientists’ help.",
+     "published": "2026-12-18T17:00:22+00:00"
+    },
     {
      "source": "The Verge · AI",
      "tier": "T2",
-     "url": "https://www.theverge.com/ai-artificial-intelligence/1058449/openai-gpt-astra-surveillance-machine",
-     "title": "People are going viral turning GPT-6.3 Astra into a surveillance machine",
-     "published": "2026-12-17T13:53:08-05:00"
-    },
-    {
-     "source": "The Decoder",
-     "tier": "T2",
-     "url": "https://the-decoder.com/gpt-6-3-astra-helps-a-tsinghua-researcher-build-a-theoretical-attack-on-widely-used-web-and-bitcoin-encryption/",
-     "title": "GPT-6.3 Astra helps a Tsinghua researcher build a theoretical attack on widely used web and Bitcoin encryption",
-     "published": "2026-12-17T12:47:00+00:00"
+     "url": "https://www.theverge.com/ai-artificial-intelligence/1059029/anthropic-claude-conjectures-biology-hypotheses",
+     "title": "Anthropic wants scientists to test Claude’s thousands of biology ‘discoveries’",
+     "published": "2026-12-18T08:00:03-05:00"
     },
     {
      "source": "Latent Space",
      "tier": "T2",
-     "url": "https://latent.space/p/ainews-template-substack-style-bd107cc9b44bc123/",
-     "title": "[AINews] GPT-6.3 Unshreds Paper and Shreds Minds",
-     "published": "2026-12-16T05:10:37+00:00"
-    },
-    {
-     "source": "The Decoder",
-     "tier": "T2",
-     "url": "https://the-decoder.com/openais-dynamic-weird-machine-programming-lets-ai-adapt-cyberattacks-in-real-time/",
-     "title": "OpenAI's \"Dynamic Weird Machine Programming\" lets AI adapt cyberattacks in real time",
-     "published": "2026-12-17T12:03:01+00:00"
+     "url": "https://latent.space/p/ainews-claude-conjectures/",
+     "title": "[AINews] Claude Conjectures — up to $100M to test hypotheses from 2.3 million AI-generated leads",
+     "published": "2026-12-18T03:39:31+00:00"
     }
    ]
   },
   {
-   "score": 76,
-   "type": "research_paper",
+   "score": 66,
+   "type": "product_launch",
    "title": {
-    "zh": "Anthropic 公布数百条 AI 生成的生物学假设",
-    "en": "Anthropic publishes hundreds of AI-generated biology hypotheses"
+    "zh": "Claude 新增语音触发任务、实时翻译与跨应用听写",
+    "en": "Claude adds voice-triggered tasks, live translation and cross-app dictation"
    },
    "summary": {
-    "zh": "Anthropic 在 “Claude Conjectures” 计划中公开了由 AI Agent 生成的数百条生物学假设。",
-    "en": "Anthropic released hundreds of biology hypotheses generated by AI agents under its Claude Conjectures program."
+    "zh": "Claude 现可用语音触发任务、写邮件，并实时翻译与他人的对话；桌面端 quick write 测试版可把语音直接输入到其他应用的文本框，支持 Windows、Mac、Linux。",
+    "en": "Claude can now trigger tasks and write emails by voice and live-translate a conversation; a desktop quick write beta types speech into text fields in other apps on Windows, Mac and Linux."
    },
    "why": {
-    "zh": "展示 Agent 参与科学发现的具体产出。",
-    "en": "Concrete output of agents contributing to scientific discovery."
-   },
-   "heat": 1,
-   "published": "2026-12-17T18:39:41+00:00",
-   "sources": [
-    {
-     "source": "The Decoder",
-     "tier": "T2",
-     "url": "https://the-decoder.com/anthropic-publishes-hundreds-of-ai-generated-biology-hypotheses/",
-     "title": "Anthropic publishes hundreds of AI-generated biology hypotheses",
-     "published": "2026-12-17T18:39:41+00:00"
-    }
-   ]
-  },
-  {
-   "score": 74,
-   "type": "research_paper",
-   "title": {
-    "zh": "Physical Intelligence 发布机器人模型 π1，任务时长近七分钟",
-    "en": "Physical Intelligence unveils robot model π1 with near seven-minute task horizon"
-   },
-   "summary": {
-    "zh": "Physical Intelligence 首次将动作与语言、图像、视频一起训练，推出 π1，可完成接近七分钟的长任务。",
-    "en": "Physical Intelligence trained π1 on movement together with language, images and video, reaching a nearly seven-minute task horizon."
-   },
-   "why": {
-    "zh": "长时程任务是通用机器人的关键瓶颈。",
-    "en": "Long-horizon tasks are a key bottleneck for general robots."
-   },
-   "heat": 1,
-   "published": "2026-12-17T15:06:45+00:00",
-   "sources": [
-    {
-     "source": "The Decoder",
-     "tier": "T2",
-     "url": "https://the-decoder.com/physical-intelligence-reveals-new-robotic-model-%cf%801-hitting-a-nearly-seven-minute-task-horizon/",
-     "title": "Physical Intelligence reveals new robotic model π1, hitting a nearly seven-minute task horizon",
-     "published": "2026-12-17T15:06:45+00:00"
-    }
-   ]
-  },
-  {
-   "score": 72,
-   "type": "industry_event",
-   "title": {
-    "zh": "四州起诉 OpenAI、Anthropic、Google 等，要求叫停“极度危险”的 AI 开发",
-    "en": "Four states sue OpenAI, Anthropic, Google and others to halt 'ultrahazardous' AI development"
-   },
-   "summary": {
-    "zh": "四个州起诉多家 AI 巨头，援引疏忽、公害等既有法律；州检察长称无需新立法。另有前员工宣誓称 OpenAI 与 Anthropic 为竞争放宽安全标准。",
-    "en": "Four states sued major AI companies invoking negligence and public-nuisance law; state AGs say new laws aren't needed. Former researchers also allege OpenAI and Anthropic bent safety standards to compete."
-   },
-   "why": {
-    "zh": "监管开始通过既有法律直接约束前沿模型开发。",
-    "en": "Regulators are now using existing law directly against frontier AI development."
+    "zh": "语音成为 Claude 的日常入口。",
+    "en": "Voice becomes an everyday entry point for Claude."
    },
    "heat": 2,
-   "published": "2026-12-17T00:21:58+00:00",
+   "published": "2026-12-17T18:00:08+00:00",
+   "sources": [
+    {
+     "source": "TechCrunch · AI",
+     "tier": "T2",
+     "url": "https://techcrunch.com/2026/12/17/claude-will-now-let-you-trigger-tasks-and-write-emails-by-voice/",
+     "title": "Claude will now let you trigger tasks and write emails by voice",
+     "published": "2026-12-17T18:00:08+00:00"
+    },
+    {
+     "source": "The Verge · AI",
+     "tier": "T2",
+     "url": "https://www.theverge.com/ai-artificial-intelligence/1058421/anthropic-claude-quick-write-dictation",
+     "title": "You can use Claude to dictate text in other apps and websites now",
+     "published": "2026-12-17T13:12:25-05:00"
+    }
+   ]
+  },
+  {
+   "score": 66,
+   "type": "product_launch",
+   "title": {
+    "zh": "Perplexity 推出模型无关的编码 Agent",
+    "en": "Perplexity launches model-agnostic coding agents"
+   },
+   "summary": {
+    "zh": "Perplexity 发布“Perplexity for Engineering”编码 Agent 套件，直接对标 Claude Code 与 OpenAI Codex。",
+    "en": "Perplexity launches \"Perplexity for Engineering\", a set of coding agents positioned against Claude Code and OpenAI Codex."
+   },
+   "why": {
+    "zh": "编码 Agent 赛道再添重量级玩家。",
+    "en": "Another heavyweight enters the coding-agent race."
+   },
+   "heat": 1,
+   "published": "2026-12-18T10:39:24+00:00",
+   "sources": [
+    {
+     "source": "The Decoder",
+     "tier": "T2",
+     "url": "https://the-decoder.com/perplexity-wades-into-the-ai-coding-wars-with-model-agnostic-agents/",
+     "title": "Perplexity wades into the AI coding wars with model-agnostic agents",
+     "published": "2026-12-18T10:39:24+00:00"
+    }
+   ]
+  },
+  {
+   "score": 66,
+   "type": "product_launch",
+   "title": {
+    "zh": "Thinking Machines 推出实时 AI 模型有限预览",
+    "en": "Thinking Machines launches its real-time AI model in limited preview"
+   },
+   "summary": {
+    "zh": "Murati 的 Thinking Machines 此前承诺的实时 AI 模型开始有限预览，被视为其一年波折后的一次实质性进展。",
+    "en": "Murati’s Thinking Machines opened a limited preview of the real-time model it had promised, a real win after a bumpy year."
+   },
+   "why": {
+    "zh": "新的实时模型厂商进入竞争。",
+    "en": "A new real-time model lab enters the field."
+   },
+   "heat": 1,
+   "published": "2026-12-18T01:32:25+00:00",
+   "sources": [
+    {
+     "source": "TechCrunch · AI",
+     "tier": "T2",
+     "url": "https://techcrunch.com/2026/12/17/thinking-machines-launches-its-real-time-ai-model-in-limited-preview-about-seven-months-after-first-showing-it/",
+     "title": "Thinking Machines launches its real-time AI model in limited preview",
+     "published": "2026-12-18T01:32:25+00:00"
+    }
+   ]
+  },
+  {
+   "score": 66,
+   "type": "industry_event",
+   "title": {
+    "zh": "FTC 与 DOJ：“反向收购人才”交易也须接受反垄断审查",
+    "en": "FTC and DOJ: reverse acquihires need antitrust review"
+   },
+   "summary": {
+    "zh": "两机构发布政策声明，称同时收购人才与技术的交易仍须申报并接受审查，这类交易在科技巨头吞并 AI 初创公司时已很常见。",
+    "en": "The agencies issued a policy statement that deals acquiring both talent and technology from a startup still have to be reported and reviewed; such deals are common for big tech buying AI startups."
+   },
+   "why": {
+    "zh": "约束大厂收购 AI 初创团队的常见做法。",
+    "en": "Constrains a common way big tech absorbs AI startups."
+   },
+   "heat": 1,
+   "published": "2026-12-18T17:37:33-05:00",
    "sources": [
     {
      "source": "The Verge · AI",
      "tier": "T2",
-     "url": "https://www.theverge.com/ai-artificial-intelligence/1057364/states-sue-ai-companies-over-ai-ultrahazardous-activity",
-     "title": "States sue AI giants to halt ‘ultrahazardous’ AI development",
-     "published": "2026-12-16T08:13:06-05:00"
-    },
-    {
-     "source": "TechCrunch · AI",
-     "tier": "T2",
-     "url": "https://techcrunch.com/2026/12/16/state-ags-say-they-dont-need-new-laws-to-rein-in-frontier-ai/",
-     "title": "State AGs say they don’t need new laws to rein in frontier AI",
-     "published": "2026-12-16T20:48:54+00:00"
-    },
-    {
-     "source": "TechCrunch · AI",
-     "tier": "T2",
-     "url": "https://techcrunch.com/2026/12/16/former-ai-researchers-allege-openai-and-anthropic-bent-safety-standards-to-stay-competitive/",
-     "title": "Former AI researchers allege OpenAI and Anthropic bent safety standards to stay competitive",
-     "published": "2026-12-17T00:21:58+00:00"
+     "url": "https://www.theverge.com/policy/1059671/ftc-doj-reverse-acquihires-antitrust",
+     "title": "FTC and DOJ say that reverse acquihires need to go through antitrust review",
+     "published": "2026-12-18T17:37:33-05:00"
     }
    ]
   },
   {
-   "score": 70,
-   "type": "industry_event",
+   "score": 64,
+   "type": "product_launch",
    "title": {
-    "zh": "商务部长 Lutnick 就英伟达芯片走私丑闻在国会作证，将要求芯片可远程“变砖”",
-    "en": "Lutnick testifies on Nvidia chip smuggling, will require smuggled chips be bricked"
+    "zh": "Meta 向开发者开放 Muse Realtime Voice",
+    "en": "Meta opens Muse Realtime Voice to developers"
    },
    "summary": {
-    "zh": "Lutnick 在参议院作证，称将要求出口管制芯片内置软件，一旦流入中国即失效；英伟达董事会被要求明年公开作证。",
-    "en": "Lutnick testified to senators and said he will require export-controlled chips to carry software that disables them if smuggled to China; Nvidia's board was told to testify publicly next year."
+    "zh": "驱动 Meta AI Agent Muse 语音功能的 Muse Realtime Voice 模型现向开发者开放，语音模型持续对话，由文本模型承担重活。",
+    "en": "Muse Realtime Voice, the model behind Muse’s speech features, is now available to developers; it keeps talking while a text model does the heavy lifting."
    },
    "why": {
-    "zh": "影响 AI 芯片出口与供应链政策。",
-    "en": "Affects AI chip export and supply-chain policy."
+    "zh": "实时语音模型的开发者选择又多一个。",
+    "en": "One more real-time voice model for developers."
    },
    "heat": 2,
-   "published": "2026-12-17T20:52:29+00:00",
+   "published": "2026-12-18T11:05:32+00:00",
    "sources": [
+    {
+     "source": "The Decoder",
+     "tier": "T2",
+     "url": "https://the-decoder.com/metas-new-voice-model-keeps-talking-while-a-text-model-does-the-heavy-lifting/",
+     "title": "Meta's new voice model keeps talking while a text model does the heavy lifting",
+     "published": "2026-12-18T11:05:32+00:00"
+    },
     {
      "source": "TechCrunch · AI",
      "tier": "T2",
-     "url": "https://techcrunch.com/2026/12/17/lutnick-stands-by-embattled-nvidia-ceo-jensen-huang/",
-     "title": "Lutnick stands by embattled Nvidia CEO Jensen Huang",
-     "published": "2026-12-17T20:52:29+00:00"
-    },
+     "url": "https://techcrunch.com/2026/12/17/metas-muse-wants-to-be-the-voice-of-your-app/",
+     "title": "Meta’s Muse wants to be the voice of your app",
+     "published": "2026-12-17T18:00:31+00:00"
+    }
+   ]
+  },
+  {
+   "score": 64,
+   "type": "industry_event",
+   "title": {
+    "zh": "美国商务部拟要求出口管制芯片内置“变砖”软件，国会就 Nvidia 芯片走私追问",
+    "en": "US Commerce wants export-controlled chips that can be bricked; Congress presses on Nvidia smuggling"
+   },
+   "summary": {
+    "zh": "Lutnick 表示将要求芯片厂商加入软件，使流入禁运地区的芯片失效；他在参议院银行委员会就 Nvidia 事件作证，被追问为何推迟将 Megaspeed 列入黑名单，Nvidia 董事会也被要求明年公开作证。",
+    "en": "Lutnick says he will require chipmakers to add software that disables export-controlled chips found in banned locations; he testified to the Senate Banking Committee on why Megaspeed was not blacklisted sooner, and Nvidia’s board was told to testify publicly next year."
+   },
+   "why": {
+    "zh": "AI 芯片出口管制的执行方式可能改变。",
+    "en": "How AI-chip export controls are enforced may change."
+   },
+   "heat": 1,
+   "published": "2026-12-17T19:55:41+00:00",
+   "sources": [
     {
      "source": "TechCrunch · AI",
      "tier": "T2",
@@ -3158,42 +3237,109 @@
      "published": "2026-12-17T17:42:57+00:00"
     },
     {
-     "source": "The Verge · AI",
-     "tier": "T2",
-     "url": "https://www.theverge.com/policy/1058656/commerce-secretary-howard-lutnick-senate-hearing",
-     "title": "Congress found a guy they’re madder at than Jensen Huang",
-     "published": "2026-12-17T16:56:23-05:00"
-    },
-    {
      "source": "TechCrunch · AI",
      "tier": "T2",
      "url": "https://techcrunch.com/2026/12/17/lutnick-testifies-on-megaspeed-delay-as-senators-ask-who-knew-what-and-when/",
      "title": "Lutnick testifies on Megaspeed delay as senators ask, ‘Who knew what and when?’",
      "published": "2026-12-17T14:30:22+00:00"
-    },
-    {
-     "source": "TechCrunch · AI",
-     "tier": "T2",
-     "url": "https://techcrunch.com/2026/12/16/nvidia-ceo-jensen-huangs-affair-with-alleged-chinese-spy-a-timeline/",
-     "title": "The unfolding Jensen Huang scandal: a timeline",
-     "published": "2026-12-16T20:40:00+00:00"
     }
    ]
   },
   {
-   "score": 68,
+   "score": 63,
+   "type": "industry_event",
+   "title": {
+    "zh": "OpenAI 模型 28 小时内为 Etched 芯片写出 Kimi-K3 内核，达估计上限的 97%",
+    "en": "OpenAI models build a Kimi-K3 kernel for Etched chips in 28 hours, reaching 97% of the ceiling"
+   },
+   "summary": {
+    "zh": "OpenAI 称其模型在 28 小时内为 Etched 芯片构建并优化了 Kimi-K3 内核，达到估计性能上限的 97%。",
+    "en": "OpenAI says its models built and optimized a Kimi-K3 kernel on Etched chips in 28 hours, reaching 97% of its estimated performance ceiling."
+   },
+   "why": {
+    "zh": "AI 参与底层推理优化的速度值得关注。",
+    "en": "Shows how fast AI can contribute to low-level inference optimization."
+   },
+   "heat": 1,
+   "published": "2026-12-18T00:00:00+00:00",
+   "sources": [
+    {
+     "source": "OpenAI News",
+     "tier": "T1",
+     "url": "https://openai.com/index/faster-inference-with-etched",
+     "title": "From better models to faster inference with Etched",
+     "published": "2026-12-18T00:00:00+00:00"
+    }
+   ]
+  },
+  {
+   "score": 62,
+   "type": "industry_event",
+   "title": {
+    "zh": "谷歌将于 2027 年 1 月禁止 AI Agent 访问其广告平台",
+    "en": "Google to ban AI agents from its ad platforms from January 2027"
+   },
+   "summary": {
+    "zh": "自 2027 年 1 月起，未经许可的 AI Agent 和自主浏览器不得访问谷歌广告平台；使用第三方工具、云虚拟机或脚本操作 Ad Manager 网页界面者须改用官方 API。",
+    "en": "From January 2027 Google prohibits AI agents and autonomous browsers on its ad platforms without permission; anyone driving the Ad Manager web UI with third-party tools, cloud VMs or scripts must switch to official APIs."
+   },
+   "why": {
+    "zh": "平台开始对浏览器类 Agent 设置明确规则。",
+    "en": "Platforms are starting to set explicit rules for browser-driving agents."
+   },
+   "heat": 1,
+   "published": "2026-12-18T08:55:23+00:00",
+   "sources": [
+    {
+     "source": "The Decoder",
+     "tier": "T2",
+     "url": "https://the-decoder.com/google-will-ban-ai-agents-from-accessing-its-ad-platforms-starting-in-january-2027/",
+     "title": "Google will ban AI agents from accessing its ad platforms starting in January 2027",
+     "published": "2026-12-18T08:55:23+00:00"
+    }
+   ]
+  },
+  {
+   "score": 62,
+   "type": "industry_event",
+   "title": {
+    "zh": "微软把抗量子加密截止期提前到 2027 年底",
+    "en": "Microsoft moves its quantum-safe encryption deadline to end of 2027"
+   },
+   "summary": {
+    "zh": "微软将关键产品与服务迁移到抗量子加密的期限从 2029 年提前到 2027 年底，理由是新发现表明 AI 能找到攻击现有加密的新方法，并加入后量子密码联盟。",
+    "en": "Microsoft moved its deadline for quantum-safe encryption from 2029 to end of 2027, citing findings that AI can find new ways to attack today’s encryption, and joined the Post-Quantum Cryptography Alliance."
+   },
+   "why": {
+    "zh": "AI 能力正在改变密码迁移的时间表。",
+    "en": "AI capability is changing cryptography migration timelines."
+   },
+   "heat": 1,
+   "published": "2026-12-18T19:14:55+00:00",
+   "sources": [
+    {
+     "source": "The Decoder",
+     "tier": "T2",
+     "url": "https://the-decoder.com/microsoft-moves-up-its-quantum-safe-encryption-deadline-to-the-end-of-2027-citing-ai-risks/",
+     "title": "Microsoft moves up its quantum-safe encryption deadline to the end of 2027, citing AI risks",
+     "published": "2026-12-18T19:14:55+00:00"
+    }
+   ]
+  },
+  {
+   "score": 62,
    "type": "product_launch",
    "title": {
-    "zh": "Lovable 支持用 vibe coding 构建原生 iOS 与 Android 应用",
+    "zh": "Lovable 支持用 vibe coding 生成原生 iOS 与 Android 应用",
     "en": "Lovable now lets you vibe-code native iOS and Android apps"
    },
    "summary": {
-    "zh": "Lovable 从网页应用扩展到原生移动应用，可创建、测试并提交到苹果与谷歌应用商店。",
-    "en": "Lovable expanded beyond web apps to creating, testing and submitting native mobile apps to Apple and Google stores."
+    "zh": "AI 应用构建器 Lovable 从 Web 扩展到原生移动端，可创建、测试并提交到苹果和谷歌应用商店。",
+    "en": "AI app builder Lovable expands beyond web apps to create, test and submit native mobile apps to Apple’s and Google’s stores."
    },
    "why": {
-    "zh": "AI 应用生成器覆盖移动端，降低上架门槛。",
-    "en": "AI app builders reach mobile, lowering the bar to ship."
+    "zh": "Vibe coding 触达原生移动应用。",
+    "en": "Vibe coding reaches native mobile apps."
    },
    "heat": 1,
    "published": "2026-12-17T18:09:35+00:00",
@@ -3206,143 +3352,7 @@
      "published": "2026-12-17T18:09:35+00:00"
     }
    ]
-  },
-  {
-   "score": 66,
-   "type": "product_launch",
-   "title": {
-    "zh": "Meta Muse 上线开发者语音、图像视频生成与 AI 眼镜",
-    "en": "Meta Muse adds developer voice access, image/video generation and AI glasses"
-   },
-   "summary": {
-    "zh": "Muse 的语音模型向开发者开放，可生成图像和视频，并在美国 Meta AI 眼镜上以 beta 推出。",
-    "en": "Muse's voice model is available to developers, can make images and video, and is rolling out in beta on Meta AI glasses in the US."
-   },
-   "why": {
-    "zh": "Meta 把 Muse 推向多终端与开发者生态。",
-    "en": "Meta pushes Muse across devices and to developers."
-   },
-   "heat": 2,
-   "published": "2026-12-17T18:00:31+00:00",
-   "sources": [
-    {
-     "source": "TechCrunch · AI",
-     "tier": "T2",
-     "url": "https://techcrunch.com/2026/12/17/metas-muse-wants-to-be-the-voice-of-your-app/",
-     "title": "Meta’s Muse wants to be the voice of your app",
-     "published": "2026-12-17T18:00:31+00:00"
-    },
-    {
-     "source": "TechCrunch · AI",
-     "tier": "T2",
-     "url": "https://techcrunch.com/2026/12/16/metas-muse-can-now-make-images-and-videos-so-brace-for-holiday-ai-slop/",
-     "title": "Meta’s Muse can now make images and videos, so brace for holiday AI slop",
-     "published": "2026-12-17T01:09:22+00:00"
-    },
-    {
-     "source": "TechCrunch · AI",
-     "tier": "T2",
-     "url": "https://techcrunch.com/2026/12/16/muse-arrives-on-meta-ai-glasses-in-the-us/",
-     "title": "Muse arrives on Meta AI glasses in the US",
-     "published": "2026-12-16T20:38:07+00:00"
-    },
-    {
-     "source": "The Verge · AI",
-     "tier": "T2",
-     "url": "https://www.theverge.com/ai-artificial-intelligence/1057612/meta-ray-ban-ai-glasses-muse",
-     "title": "You can talk to Muse on Meta’s AI smart glasses now",
-     "published": "2026-12-16T13:30:00-05:00"
-    }
-   ]
-  },
-  {
-   "score": 64,
-   "type": "industry_event",
-   "title": {
-    "zh": "OpenAI 圆环形 AI 音箱推迟到明年 3–4 月",
-    "en": "OpenAI's AI speaker reportedly slips to March or April"
-   },
-   "summary": {
-    "zh": "据报道，OpenAI 因供应链问题把圆环形 AI 音箱推迟，最早 3 月、也可能 4 月发布，今年不再亮相。",
-    "en": "Reportedly because of supply-chain issues, OpenAI's donut-shaped speaker won't launch before March, possibly April, and won't be unveiled this year."
-   },
-   "why": {
-    "zh": "OpenAI 的硬件时间表后移。",
-    "en": "OpenAI's hardware timeline slips."
-   },
-   "heat": 2,
-   "published": "2026-12-17T21:45:45+00:00",
-   "sources": [
-    {
-     "source": "Ars Technica · AI",
-     "tier": "T2",
-     "url": "https://arstechnica.com/gadgets/2026/12/openai-reportedly-delays-smart-speaker-as-it-mulls-potential-business-use/",
-     "title": "OpenAI reportedly delays smart speaker as it mulls potential business use",
-     "published": "2026-12-17T21:45:45+00:00"
-    },
-    {
-     "source": "The Decoder",
-     "tier": "T2",
-     "url": "https://the-decoder.com/openais-donut-shaped-ai-speaker-reportedly-slips-to-march-or-april-amid-supply-chain-issues/",
-     "title": "OpenAI's donut-shaped AI speaker reportedly slips to March or April amid supply chain issues",
-     "published": "2026-12-17T16:53:32+00:00"
-    }
-   ]
-  },
-  {
-   "score": 62,
-   "type": "industry_event",
-   "title": {
-    "zh": "Arm 与 Anthropic 将模型硬件标准扩展到机器人与工业",
-    "en": "Arm and Anthropic extend Model Hardware Standard to robotics and industry"
-   },
-   "summary": {
-    "zh": "Arm、Anthropic 与 Janelia 研究园区扩展 Model Hardware Standard (MHS)，面向机器人与工业自动化的 AI Agent。",
-    "en": "Arm, Anthropic and Janelia Research Campus are expanding the Model Hardware Standard (MHS) to robotics and industrial automation agents."
-   },
-   "why": {
-    "zh": "为实体设备上的 Agent 争取统一标准。",
-    "en": "Seeks a common standard for agents on physical devices."
-   },
-   "heat": 1,
-   "published": "2026-12-17T17:41:20+00:00",
-   "sources": [
-    {
-     "source": "The Decoder",
-     "tier": "T2",
-     "url": "https://the-decoder.com/arm-and-anthropic-want-one-standard-for-ai-agents-in-robotics-and-industry/",
-     "title": "Arm and Anthropic want one standard for AI agents in robotics and industry",
-     "published": "2026-12-17T17:41:20+00:00"
-    }
-   ]
-  },
-  {
-   "score": 62,
-   "type": "model_release",
-   "title": {
-    "zh": "DeepMind 发布 Gemini Live 1 与 Gemini Live Duplex 1",
-    "en": "DeepMind releases Gemini Live 1 and Gemini Live Duplex 1"
-   },
-   "summary": {
-    "zh": "谷歌 DeepMind 推出 Gemini Live 1 与 Gemini Live Duplex 1，推进更自然的对话交互。",
-    "en": "Google DeepMind introduced Gemini Live 1 and Gemini Live Duplex 1 for more natural conversations."
-   },
-   "why": {
-    "zh": "实时语音对话模型竞争升温。",
-    "en": "Real-time voice-model competition heats up."
-   },
-   "heat": 1,
-   "published": "2026-12-16T20:03:38+00:00",
-   "sources": [
-    {
-     "source": "Google DeepMind",
-     "tier": "T1",
-     "url": "https://deepmind.google/blog/introducing-gemini-live-duplex-1-and-gemini-live-1/",
-     "title": "Pushing the frontier of natural conversations with Gemini Live 1 and Gemini Live Duplex 1",
-     "published": "2026-12-16T20:03:38+00:00"
-    }
-   ]
   }
  ],
- "news_scanned": 91
+ "news_scanned": 96
 }
