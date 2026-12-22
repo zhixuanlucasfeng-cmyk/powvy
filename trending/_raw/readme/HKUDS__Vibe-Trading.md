@@ -81,6 +81,8 @@
 </p>
 
 ## 📰 News
+- **2026-12-21** 📊 **Web UI improvements across research and trading.** Improved backtest reports, interactive charts, strategy comparisons, paper trading, portfolio management and settings. Charts preserve zoom when switching indicators, long backtests show the full equity curve period, and financial data displays with greater precision. Also fixed chat session handling, CLI error reporting and backend startup overhead.
+
 - **2026-12-20** 🎨 **Web redesign — a new home page, sidebar and chat interface.** Start a research question in the centered message box, try a sample prompt, or find a past conversation in the collapsible sidebar. You can switch models mid-chat without changing your default. Direct links respect your saved language, charts update when you switch languages, and your time zone preference stays in sync across tabs. Token usage tables in backtest reports are easier to read on phones.
 
 - **2026-12-19** 🚀 **[v0.1.21](https://github.com/HKUDS/Vibe-Trading/releases/tag/v0.1.21) — A rebuilt research and trading engine.** `pip install -U vibe-trading-ai==0.1.21`
