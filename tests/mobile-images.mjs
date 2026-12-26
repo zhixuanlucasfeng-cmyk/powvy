@@ -110,8 +110,22 @@ try {
         await p.locator('.picture-close').tap();
       }
     }
+    // A hanging request never fires "error". The preview must be usable before it finishes.
+    let sendOriginal;
+    const originalReady = new Promise(resolve => { sendOriginal = resolve; });
+    await p.route('**/alevel.webp', async r => { await originalReady; await r.continue(); }, {times:1});
+    await p.goto(origin + path + '#project-alevel', {waitUntil:'domcontentloaded'});
+    await p.locator('#project-alevel .cover').tap();
+    const previewPhoto = p.locator('.picture-stage img');
+    await previewPhoto.waitFor({timeout:3000});
+    assert.equal(await previewPhoto.evaluate(i => i.naturalWidth), 640);
+    await p.locator('.picture-zoom').tap();
+    await p.locator('.picture-stage.enlarged').waitFor();
+    sendOriginal();
+    await p.waitForFunction(() => document.querySelector('.picture-stage.enlarged img')?.naturalWidth === 1440);
+    await p.locator('.picture-close').tap();
     assert.deepEqual(errors,[]);
     await p.close();
-    console.log('PASS', width, path, 'slow start, cover failover, manual and automatic recovery, rev, full-size Note, rotation and offline A-Level covers');
+    console.log('PASS', width, path, 'slow start, cover failover, manual and automatic recovery, rev, full-size Note, rotation, offline A-Level covers and slow original');
   }
 } finally { await browser.close(); }

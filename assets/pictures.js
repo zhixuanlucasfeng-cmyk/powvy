@@ -85,8 +85,10 @@ document.addEventListener('click', event => {
   const loading = en ? 'Loading…' : '加载中…';
   status.textContent = loading;
   photo.hidden = true;
-  // Keep the already loaded shot visible while the original is in flight.
-  if (thumb?.naturalWidth && thumb.currentSrc !== link.href) {
+  // Embedded covers can be zoomed immediately, even if the original stalls.
+  if (thumb?.currentSrc.startsWith('data:')) {
+    photo.srcset = thumb.srcset;
+  } else if (thumb?.naturalWidth && thumb.currentSrc !== link.href) {
     stage.style.backgroundImage = `url("${thumb.currentSrc}")`;
   }
   photo.onload = () => {
@@ -94,6 +96,12 @@ document.addEventListener('click', event => {
     status.hidden = true;
     photo.hidden = false;
     zoom.disabled = false;
+    // Keep the thumbnail selected until the full image is available.
+    if (photo.srcset && photo.naturalWidth < Number(thumb.getAttribute('width'))) {
+      const full = new Image();
+      full.onload = () => { if (viewer.open) photo.removeAttribute('srcset'); };
+      full.src = link.href;
+    }
   };
   photo.onerror = () => {
     if (thumb?.naturalWidth && photo.src !== thumb.currentSrc) {
