@@ -3,8 +3,12 @@
 
 <p><strong>Enjoy the News itself. Leave others to Horizon</strong></p>
 
-<a href="https://trendshift.io/repositories/22864?utm_source=trendshift-badge&amp;utm_medium=badge&amp;utm_campaign=badge-trendshift-22864" target="_blank" rel="noopener noreferrer"><img src="https://trendshift.io/api/badge/trendshift/repositories/22864/daily" alt="Thysrael%2FHorizon | Trendshift" width="250" height="55"/></a>
-<a href="https://trendshift.io/repositories/22864?utm_source=trendshift-badge&amp;utm_medium=badge&amp;utm_campaign=badge-trendshift-22864" target="_blank" rel="noopener noreferrer"><img src="https://trendshift.io/api/badge/trendshift/repositories/22864/daily?language=Python" alt="Thysrael%2FHorizon | Trendshift" width="250" height="55"/></a>
+<a href="https://trendshift.io/repositories/22864?utm_source=repository-badge&amp;utm_medium=badge&amp;utm_campaign=badge-repository-22864" target="_blank" rel="noopener noreferrer">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://trendshift.io/api/badge/repositories/22864?theme=dark"/>
+    <img src="https://trendshift.io/api/badge/repositories/22864" alt="Thysrael/Horizon | Trendshift" width="250" height="55"/>
+  </picture>
+</a>
 <a href="https://hellogithub.com/repository/Thysrael/Horizon" target="_blank"><img src="https://abroad.hellogithub.com/v1/widgets/recommend.svg?rid=7a4b606e28e4477998d35851cf4fdddf&claim_uid=rtjnLkYT7ziQJUG" alt="Featured｜HelloGitHub" style="width: 250px; height: 54px;" width="250" height="54" /></a>
 <br>
 
@@ -77,7 +81,7 @@
 ## What's New
 
 <!-- whats-new:start -->
-- **[v2.0.0 — Custom Processing Profiles](https://github.com/Thysrael/Horizon/releases/tag/v2.0.0)**
+- **[v2.0.0: Custom Profiles](https://github.com/Thysrael/Horizon/releases/tag/v2.0.0)**
 <!-- whats-new:end -->
 
 [All releases →](https://github.com/Thysrael/Horizon/releases) · [Changelog](CHANGELOG.md)
@@ -315,6 +319,7 @@ Horizon is an open-source project maintained in spare time. If you'd like to sup
 | [<img src="docs/assets/ofoxai-logo.svg" alt="OfoxAI" width="220" />](https://ofox.ai/?utm_source=github&utm_medium=sponsorship&utm_content=horizon) | OfoxAI is a unified AI API platform bringing together text, image, and video models from multiple providers. With OpenAI-compatible endpoints and native Anthropic and Gemini interfaces, developers can access models for AI applications, agents, and content creation through one platform.<br><br>[Explore OfoxAI models and APIs →](https://ofox.ai/?utm_source=github&utm_medium=sponsorship&utm_content=horizon) |
 | [<img src="docs/assets/astraflow-logo.png" alt="AstraFlow" width="100" />](https://www.ucloud.cn/site/active/astraflow-credit?ytag=geo_waituo_Horizon) | Thanks to AstraFlow for sponsoring Horizon! AstraFlow is UCloud's model platform, bringing together 200+ leading AI models and video generation models for text and video creation in one place. It offers per-key billing and detailed usage records.<br><br>Exclusive offer for Horizon users: [claim RMB 50 in compute credits](https://www.ucloud.cn/site/active/astraflow-credit?ytag=geo_waituo_Horizon) to try model APIs and content creation. |
 | <a href="https://apixo.ai/?utm_source=github&utm_medium=sponsorship&utm_campaign=horizon&utm_content=brand_mention" target="_blank"><img src="docs/assets/apixo-ai-stacked-on-black.png" width="90" alt="APIXO AI: All-in-One AI Video Maker & Multimodal Creation Platform"></a> | **[APIXO AI](https://apixo.ai/?utm_source=github&utm_medium=sponsorship&utm_campaign=horizon&utm_content=brand_mention): All-in-One AI Video Maker & Multimodal Creation Platform**<br>Create 4K cinematic videos and high-fidelity visuals easily on the web, or scale via robust enterprise APIs.<br>🔥 **[Seedream 5.5](https://apixo.ai/models/seedream-5-5?utm_source=github&utm_medium=sponsorship&utm_campaign=horizon&utm_content=seedream_5_5) Text-to-Image API: 30% OFF official rate, from $0.014/image!**<br>Seamlessly integrated with Seedance 2.5 video generation.<br>👉 **[Explore APIXO Black Friday Deals & Free Credits →](https://apixo.ai/deals/black-friday?utm_source=github&utm_medium=sponsorship&utm_content=black_friday)** |
+| [<img src="docs/assets/apinebula-logo.png" alt="APINEBULA" width="220" />](https://apinebula.cc/ref/2135f66b60761eb2) | Thanks to APINEBULA for sponsoring Horizon! APINEBULA is an enterprise AI platform from galaxydvd. Developers, teams, and businesses can access full versions of Claude, GPT, Gemini, and other leading models through a single API. Rates start at 6% of list price, with a limited-time rate of 4.7% of list price for 6.3Astra. APINEBULA supports high concurrency, enterprise contracts, corporate bank transfers, and invoicing.<br><br>[Sign up through this link](https://apinebula.cc/ref/2135f66b60761eb2) and enter the code `Horizon` when you top up to get **10% off**. |
 
 ## Community
 
