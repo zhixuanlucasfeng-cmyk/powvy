@@ -1,6 +1,16 @@
 // The links remain readable without JS. Only collapse them once the toggle works.
 (() => {
   const nav = document.querySelector('.mast');
+  const content = document.querySelector('main, .hero');
+  let skip = document.querySelector('.skip-link');
+  if (content && !skip) {
+    content.id ||= 'content';
+    content.tabIndex = -1;
+    skip = document.createElement('a');
+    skip.className = 'skip-link';
+    skip.href = location.pathname + location.search + '#' + content.id;
+    nav.before(skip);
+  }
   const list = nav.querySelector('ul');
   const lang = nav.querySelector('.lang');
   const trend = nav.querySelector('[data-i18n="nav6"], [data-trend]');
@@ -20,6 +30,7 @@
   }
   function localize() {
     const en = document.documentElement.lang === 'en';
+    if (skip) skip.textContent = en ? 'Skip to content' : '跳到正文';
     nav.setAttribute('aria-label', en ? 'Main navigation' : '主导航');
     menu.setAttribute('aria-label', en ? 'Menu' : '菜单');
     if (trend.hasAttribute('aria-current')) shortcut.setAttribute('aria-current', 'page');

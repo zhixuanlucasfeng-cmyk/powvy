@@ -80,6 +80,8 @@ def build_pages(root, zh_home, en_home, data):
                             label=('Open ' if english else '打开 ')+name if len(links)==1 else name
                         actions.append(f'<a class="btn" href="{target}" target="_blank" rel="noopener">{label} ↗</a>')
                     lead='<p class="project-intro">'+escape(desc)+'</p><div class="project-links">'+''.join(actions)+'</div>'
+                    if key == 'project-a':
+                        lead+='<p class="notice">'+('The first load can take a little longer. Keep the tab open while the app starts.' if english else '首次打开可能需要多等一会儿，请保留标签页，等待应用启动。')+'</p>'
                     if all(link['url'].startswith('https://github.com/') for link in links):
                         lead+='<p class="notice">'+('This project needs to be installed locally. See GitHub for setup instructions.' if english else '这个项目需要在本机安装，安装方法见 GitHub。')+'</p>'
                     if key in ('alevel', 'jc-sports-day', 'restsolar'):
@@ -87,6 +89,8 @@ def build_pages(root, zh_home, en_home, data):
                     body='<h2>'+('Key features' if english else '核心功能')+'</h2><ul>'+''.join('<li>'+escape(f)+'</li>' for f in item['features'])+'</ul>'
                     stamp='Project' if english else '项目'
                 schema={'@context':'https://schema.org','@type':'Article' if kind=='articles' else 'WebPage','name':heading,'headline':heading,'description':desc,'url':url,'inLanguage':'en' if english else 'zh-Hans','author':{'@type':'Person','name':'Lucas Feng'},'isPartOf':{'@type':'WebSite','name':'Powvy','url':ORIGIN}}
+                if picture := re.search(r'<img [^>]*src="([^"]+)"',cover):
+                    schema['image']=ORIGIN+picture.group(1)
                 if kind=='articles':schema['datePublished']=item['date']
                 alts=alternates(kind,key)
                 other=page_path(kind,key,'zh' if english else 'en')
@@ -94,6 +98,7 @@ def build_pages(root, zh_home, en_home, data):
                 html=f'''<!doctype html>
 <html lang="{'en' if english else 'zh-CN'}"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#131210">
 <base href="{'../' * len(path.strip('/').split('/'))}">
 <title>{escape(title)}</title><meta name="description" content="{escape(desc,quote=True)}">
 <link rel="canonical" href="{url}">

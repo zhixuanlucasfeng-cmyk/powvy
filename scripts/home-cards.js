@@ -3,15 +3,21 @@ function homeCards(lang) {
   const prefix = lang === 'en' ? 'en/' : '';
   const t = k => UI[lang][k];
   const tr = (kind, key, item) => lang === 'en' ? { ...item, ...EN[kind][key] } : item;
+  function launch(p) {
+    if (p.url.startsWith('https://github.com/')) return `<small>${projectAccess(p, lang).badge}</small>`;
+    const external = p.url.startsWith('https://');
+    const label = lang === 'en' ? 'Open site' : '直接打开';
+    return `<a class="launch" href="${p.url}"${external ? ' target="_blank" rel="noopener"' : ''} aria-label="${label} · ${p.name}">${label} ${external ? '↗' : '→'}</a>`;
+  }
   const projectCards = products.map(x => tr('products', x.id, x)).map(p => `
     <article class="card reveal" id="project-${p.id}">
       ${productArt(p.id, {lang, featured:p.id === 'dryrun'})}
-      <a class="body" href="${prefix}projects/${p.id}/" data-product="${p.id}">
+      <div class="body">
         <span class="tag red" style="align-self:flex-start">${p.tag}</span>
         <h3 class="title">${p.name}</h3>
         <p>${p.desc}</p>
-        <div class="row"><span class="btn">${t('enter')}</span><small>${projectAccess(p, lang).badge}</small></div>
-      </a>
+        <div class="row"><a class="btn" href="${prefix}projects/${p.id}/" data-product="${p.id}" aria-label="${t('enter')} ${p.name}">${t('enter')}</a>${launch(p)}</div>
+      </div>
     </article>`);
   const productList = projectCards.slice(0, FEATURED_PROJECT_COUNT).join('');
   const moreProjectList = projectCards.slice(FEATURED_PROJECT_COUNT).join('');

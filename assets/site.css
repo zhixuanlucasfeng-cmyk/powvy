@@ -19,6 +19,10 @@
   --stamp:4px 4px 0 var(--ink);
 }
 :focus-visible{outline:3px solid var(--red);outline-offset:4px}
+.skip-link{position:fixed;z-index:90;top:8px;left:18px;padding:10px 16px;background:white;color:var(--ink);font:700 16px/1.5 var(--font);transform:translateY(-150%)}
+.skip-link:focus{transform:none}
+:where(main,.hero){scroll-margin-top:var(--nav-h)}
+:where(a,button,input,select,summary){scroll-margin-top:calc(var(--nav-h) + 8px)}
 :where(button,a,summary,input,textarea,select){touch-action:manipulation}
 ::selection{background:var(--red);color:white}
 .wrap,.mast-inner{box-sizing:border-box;margin-inline:auto;width:min(calc(100% - 2 * var(--gutter)),var(--max));padding:0}

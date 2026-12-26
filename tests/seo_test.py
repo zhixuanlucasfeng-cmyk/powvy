@@ -51,6 +51,8 @@ class SEO(unittest.TestCase):
      self.assertIn('<html lang="'+language+'">',text)
      self.assertIn('<h1>',text);self.assertIn('<div class="prose">',text)
      self.assertIn('application/ld+json',text)
+     schema=json.loads(text.split('<script type="application/ld+json">')[1].split('</script>')[0])
+     self.assertTrue((ROOT/schema['image'].removeprefix('https://powvy.org/')).is_file())
      self.assertIn('hreflang="en"',text);self.assertIn('hreflang="zh-Hans"',text)
      self.assertNotIn('#/product/',text)
     self.assertNotEqual(Head(zh).meta['description'],Head(en).meta['description'])

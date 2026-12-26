@@ -12,7 +12,7 @@ for (const url of urlList) {
   assert.equal(html.split(loader).length - 1, 1, file);
   assert.ok(!html.includes('data-cf-beacon'), file);
 }
-for (const file of ['connection.html','inbox.html']) {
+for (const file of ['connection.html','inbox.html','404.html']) {
   assert.doesNotMatch(readFileSync(file,'utf8'), /analytics\.js|data-cf-beacon|cloudflareinsights/);
 }
 assert.ok(readFileSync('.claude/skills/github-trending-analyzer/template.html','utf8').includes(loader));

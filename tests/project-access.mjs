@@ -12,9 +12,9 @@ try {
     const home = origin + (language === 'en' ? '/en/' : '/');
     await page.goto(home);
     const projects = await page.locator('[data-product]').evaluateAll(cards =>
-      cards.map(card => [card.dataset.product,card.href]));
-    assert.ok(projects.length);
-    for (const [id,href] of projects) {
+      cards.map(card => [card.dataset.product,card.href,card.parentElement.querySelector('.launch')?.href]));
+    assert.ok(projects.some(([, , launch]) => launch));
+    for (const [id,href,launch] of projects) {
       assert.equal(href, home + 'projects/' + id + '/');
       await page.goto(href);
       assert.ok(await page.locator('h1').innerText());
@@ -22,6 +22,8 @@ try {
         items.map(a => ({href:a.href,text:a.innerText})));
       assert.ok(links.length && links.every(a =>
         (a.href.startsWith('https://') || a.href.startsWith(origin + '/')) && !a.href.includes('undefined')), id);
+      const website = links.find(a => !a.href.startsWith('https://github.com/'));
+      assert.equal(launch,website?.href,id);
       assert.equal(await page.locator('.toolbar a').getAttribute('href'), (language === 'en'?'en/':'./')+'#project-'+id);
       if (['power','powvynote'].includes(id))
         assert.match(await page.locator('.notice').innerText(), language==='zh'?/安装/:/installed/);
