@@ -90,8 +90,28 @@ try {
     await p.waitForFunction(() => document.querySelector('.art-actions').getBoundingClientRect().bottom <= innerHeight);
     assert.ok(await p.locator('.hero-actions').evaluate(el => el.getBoundingClientRect().bottom <= innerHeight));
     assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth === innerWidth));
+
+    // The A-Level card starts inside closed <details>. Both image requests may fail on a phone.
+    await p.route(/\/alevel(?:-small)?\.webp(?:\?|$)/, r => r.abort());
+    await p.setViewportSize({width,height});
+    for (const route of ['', 'projects/alevel/', 'articles/alevel/']) {
+      await p.goto(origin + path + route, {waitUntil:'domcontentloaded'});
+      if (!route) await p.locator('.more-projects summary').tap();
+      const covers = p.locator('a.cover[href$="/alevel.webp"]');
+      assert.equal(await covers.count(), route ? 1 : 2);
+      for (const cover of await covers.all()) {
+        await cover.scrollIntoViewIfNeeded();
+        await decoded(cover);
+        assert.ok(await cover.locator('img').evaluate(i =>
+          i.naturalWidth >= 640 && i.clientHeight > 150 && getComputedStyle(i).opacity === '1'));
+        await cover.tap();
+        await p.locator('.picture-stage img').waitFor();
+        assert.equal(await p.locator('.picture-bar a').evaluate(a => a.href), origin + '/assets/projects/screenshots/alevel.webp');
+        await p.locator('.picture-close').tap();
+      }
+    }
     assert.deepEqual(errors,[]);
     await p.close();
-    console.log('PASS', width, path, 'slow start, cover failover, manual and automatic recovery, rev, full-size Note and rotation');
+    console.log('PASS', width, path, 'slow start, cover failover, manual and automatic recovery, rev, full-size Note, rotation and offline A-Level covers');
   }
 } finally { await browser.close(); }

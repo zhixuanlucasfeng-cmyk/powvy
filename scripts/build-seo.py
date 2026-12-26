@@ -1,6 +1,7 @@
 """Build the English entry from the existing homepage translations.
 Run python3 scripts/build-seo.py after changing index.html; no third-party packages.
 """
+from base64 import b64encode
 import json
 import re
 import subprocess
@@ -12,6 +13,11 @@ ROOT = Path(__file__).resolve().parents[1]
 source = (ROOT / 'index.html').read_text()
 # The site already owns these translations; don't maintain a second copy.
 js = source[source.index('const GH ='):source.index('let lang = document.documentElement.lang')]
+# Keep the A-Level cover available even when both screenshot requests fail.
+shots = ROOT / 'assets/projects/screenshots'
+for slot, filename in [('card', 'alevel-small.webp'), ('detail', 'alevel.webp')]:
+    encoded = b64encode((shots / filename).read_bytes()).decode('ascii')
+    js += f'PROJECT_COVERS.alevel.{slot} = "data:image/webp;base64,{encoded}";\n'
 js += (ROOT / 'scripts/home-cards.js').read_text()
 js += """
 ({

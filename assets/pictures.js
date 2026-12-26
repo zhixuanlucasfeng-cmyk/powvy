@@ -97,7 +97,9 @@ document.addEventListener('click', event => {
   };
   photo.onerror = () => {
     if (thumb?.naturalWidth && photo.src !== thumb.currentSrc) {
-      original.href = photo.src = thumb.currentSrc;
+      // Browsers can display embedded covers but block opening data URLs in a new tab.
+      if (!thumb.currentSrc.startsWith('data:')) original.href = thumb.currentSrc;
+      photo.src = thumb.currentSrc;
       return;
     }
     status.hidden = true;
