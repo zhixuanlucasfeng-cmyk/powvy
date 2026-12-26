@@ -1,5 +1,6 @@
 """Bilingual, static tool directory. Descriptions checked against linked official sites."""
 from html import escape as e
+from seo_pages import site_nav
 
 # id, name, category, platform, official URL, Chinese description, English description
 TOOLS = [
@@ -29,12 +30,15 @@ def build_tools(root):
 <link rel="alternate" hreflang="zh-Hans" href="https://powvy.org/tools/"><link rel="alternate" hreflang="en" href="https://powvy.org/en/tools/"><link rel="alternate" hreflang="x-default" href="https://powvy.org/tools/">
 <meta property="og:title" content="{title}"><meta property="og:description" content="{desc}"><meta property="og:url" content="https://powvy.org/{path}"><meta property="og:type" content="website"><meta property="og:image" content="https://powvy.org/assets/social/powvy.png"><meta property="og:locale" content="{'en_US' if en else 'zh_CN'}">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{title}"><meta name="twitter:description" content="{desc}"><meta name="twitter:image" content="https://powvy.org/assets/social/powvy.png">
-<link rel="icon" href="favicon.ico?v=2"><link rel="stylesheet" href="assets/detail.css"><link rel="stylesheet" href="assets/tools.css"><script src="assets/tools.js" defer></script></head>
-<body><header class="site-nav"><a class="brand" href="{home}">POWVY!</a><nav aria-label="{'Navigation' if en else '导航'}"><a href="{home}#products">{'Products' if en else '产品'}</a><a href="trending/">Trending</a><a href="{path}" aria-current="page">{'Tools' if en else '精选工具'}</a><a class="language" href="{other}" hreflang="{'zh-Hans' if en else 'en'}">{'中文' if en else 'EN'}</a></nav></header>
-<main><div class="tools-intro"><div><p class="eyebrow">POWVY / TOOL SHELF</p><h1>{'Less friction.<br>Better tools.' if en else '工具选对了，<br>事情简单了。'}</h1><p>{desc}</p></div><img src="csm.png" width="1024" height="1024" alt="" aria-hidden="true"></div>
+<link rel="icon" href="favicon.ico?v=2"><link rel="stylesheet" href="assets/site.css"><script src="assets/nav.js" defer></script>
+<script src="assets/pictures.js" defer></script>
+<link rel="stylesheet" href="assets/chat.css"><script src="assets/chat.js" defer></script><link rel="stylesheet" href="assets/detail.css"><link rel="stylesheet" href="assets/tools.css"><script src="assets/tools.js" defer></script></head>
+<body>{site_nav(en,other,'tools')}
+<main><div class="tools-intro"><div><p class="eyebrow">POWVY / TOOL SHELF</p><h1>{'Tools I’ve<br>collected.' if en else '精选工具'}</h1><p>{desc}</p></div><a data-picture href="assets/portrait.webp"><img src="assets/portrait.webp" width="1254" height="1254" alt="{'Chainsaw Man portrait' if en else '电锯人肖像'}"></a></div>
 <p class="directory-note">{'Third-party software, not Powvy projects. Descriptions are based on official documentation, not hands-on reviews.' if en else '这里收录的是第三方软件，不是 Powvy 自研项目。介绍依据官方资料整理，不代表亲自安装评测。'}</p>
 <div class="filters" hidden><label>{'Search tools' if en else '搜索工具'}<input type="search" id="tool-search" placeholder="{'Name or task, e.g. PDF' if en else '名称或用途，例如 PDF'}"></label><label>{'Category' if en else '分类'}<select id="tool-category"><option value="all">{'All categories' if en else '全部分类'}</option>{options}</select></label></div>
-<p id="tool-count" role="status" aria-live="polite">{'8 tools' if en else '8 款工具'}</p><div class="tool-list">{''.join(cards)}</div>
+<div class="tool-summary"><p id="tool-count" role="status" aria-live="polite">{'8 tools' if en else '8 款工具'}</p>
+<button id="clear-tools" type="button" hidden>{'Clear filters' if en else '清除筛选'}</button></div><div class="tool-list">{''.join(cards)}</div>
 <p id="tool-empty" hidden>{'No matching tools. Try another keyword or reset the category.' if en else '没有找到匹配的工具，试试其他关键词或切回全部分类。'}</p>
 <aside class="source-note"><h2>{'About this collection' if en else '关于这份清单'}</h2><p>{'Inspired by the software directory at' if en else '这个栏目参考了'} <a href="https://heihei.run/" target="_blank" rel="noopener noreferrer">heihei.run · 悦宇玩机</a>{'. Descriptions were independently written using the linked official sites; the selection also includes additional tools.' if en else '的软件目录形式。内容根据各工具官网独立整理，并补充其他工具。'}</p><p>{'Links lead to the developers’ official sites. Powvy does not host installers. Check platform requirements and licensing there.' if en else '所有入口指向开发者官网，本站不托管安装包。具体系统要求和授权条件请以官网为准。'}</p></aside>
 </main><footer><a href="{home}">{'← Back to Powvy' if en else '← 返回 Powvy 首页'}</a></footer></body></html>'''

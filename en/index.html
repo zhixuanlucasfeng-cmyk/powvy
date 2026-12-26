@@ -31,188 +31,14 @@
 <meta property="og:locale:alternate" content="zh_CN">
 <meta name="google-site-verification" content="1JMtVifQAb0XnGrBBIRrITAheRsJ78Os9gnW_eOlF04">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "Powvy", "alternateName": "Powvy makes things.", "url": "https://powvy.org/", "description": "Explore AI tools, open-source projects, badminton and study products by Lucas Feng (Powvy), with project introductions and notes on building them.", "inLanguage": ["zh-Hans", "en"]}</script>
-<script src="assets/seo.js"></script>
-<!-- 字体：Dela Gothic One（日漫粗黑，用于英文/片假名） + 站酷庆科黄油体（中文标题） -->
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=ZCOOL+QingKe+HuangYou&display=swap" rel="stylesheet">
+<script src="assets/seo.js" defer></script>
+<link rel="preload" href="assets/fonts/dela.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/chat.css">
+<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/preview-layout.css">
+<script src="assets/nav.js" defer></script>
+<script src="assets/pictures.js" defer></script>
 <style>
-/* =========================================================
-   1. 设计变量 —— 电锯人风格：纸张白 + 墨黑 + 血红 + 波奇塔橙
-   ========================================================= */
-:root{
-  --ink:#0d0d0d;      /* 墨黑 */
-  --red:#D7261E;      /* 血红（主强调色） */
-  --orange:#F07A22;   /* 电锯恶魔狗的橙 */
-  --paper:#EFEAE0;    /* 漫画纸底色 */
-  --muted:#4a4a4a;
-  --max:1200px;
-  --nav-h:60px;
-  --display:"Dela Gothic One","ZCOOL QingKe HuangYou",sans-serif;   /* 英文大字 */
-  --cn:"ZCOOL QingKe HuangYou","Dela Gothic One",sans-serif;        /* 中文标题 */
-  --font:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
-  /* 网点纸（screentone）纹理 */
-  --tone:radial-gradient(rgba(0,0,0,.13) 1px,transparent 1.5px) 0 0/6px 6px;
-  --tone-w:radial-gradient(rgba(255,255,255,.12) 1px,transparent 1.5px) 0 0/6px 6px;
-}
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{font-family:var(--font);color:var(--ink);background:var(--tone),var(--paper);line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden}
-body.lock{overflow:hidden}
-a{color:inherit;text-decoration:none}
-img,svg{display:block;max-width:100%}
-button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
-:focus-visible{outline:3px solid var(--red);outline-offset:3px}
-::selection{background:var(--red);color:#fff}
-
-.wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
-@media (max-width:600px){.wrap{padding:0 16px}}
-
-/* =========================================================
-   2. 导航：黑色漫画条，当前模块红色斜切高亮
-   ========================================================= */
-.nav{position:fixed;inset:0 0 auto;height:60px;z-index:50;background:var(--ink);color:#fff;border-bottom:4px solid var(--red)}
-.nav .wrap{height:100%;display:flex;align-items:center;justify-content:space-between;gap:16px}
-.logo{font-family:var(--display);font-size:24px;letter-spacing:.02em}
-.logo span{color:var(--red)}
-.nav ul{display:flex;gap:2px;list-style:none;overflow-x:auto;scrollbar-width:none}
-.nav ul::-webkit-scrollbar{display:none}
-.nav ul a{display:block;padding:4px 14px;font-family:var(--cn);font-size:19px;color:#bbb;white-space:nowrap;transition:background .15s,color .15s}
-.nav ul a:hover{color:#fff}
-.nav-r{display:flex;align-items:center;gap:10px;min-width:0}
-.lang{flex:none;border:2px solid #fff;color:#fff;font-weight:900;font-size:14px;padding:2px 10px;transition:background .15s}
-.lang:hover{background:var(--red)}
-.nav ul a.active{background:var(--red);color:#fff;transform:skew(-12deg)}
-@media (max-width:640px){
-  .nav{height:auto}
-  .nav .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;padding-top:8px;padding-bottom:6px}
-  .nav-r{display:contents}
-  .nav ul{grid-column:1/-1;grid-row:2;min-width:0;flex-wrap:wrap;overflow:visible}
-  .nav ul a{padding:4px 9px;font-size:17px}
-  .nav .lang{grid-column:2;grid-row:1}
-}
-
-/* =========================================================
-   3. 首屏：集中线 + 大字 + 拟声词
-   ========================================================= */
-.hero{position:relative;min-height:100vh;min-height:100svh;display:flex;align-items:center;padding-top:var(--nav-h);overflow:hidden;border-bottom:6px solid var(--ink)}
-/* 漫画集中线（speed lines），中心对准插画 */
-.hero::before{content:"";position:absolute;inset:-20%;pointer-events:none;
-  background:repeating-conic-gradient(from 0deg at 68% 55%,var(--ink) 0deg .5deg,transparent .5deg 4.5deg);
-  -webkit-mask:radial-gradient(circle at 68% 55%,transparent 18%,#000 62%);mask:radial-gradient(circle at 68% 55%,transparent 18%,#000 62%);
-  opacity:.16}
-.hero .wrap{position:relative;display:grid;grid-template-columns:1.1fr 1fr;gap:24px;align-items:center;width:100%}
-.hero .wrap>*{min-width:0}
-.hero h1{font-family:var(--display);font-weight:400;font-size:clamp(54px,8.6vw,116px);line-height:1;letter-spacing:-.01em;transform:rotate(-2deg)}
-.hero h1 em{font-style:normal;color:var(--red);-webkit-text-stroke:2px var(--ink);text-shadow:5px 5px 0 var(--ink)}
-.hero p{margin-top:28px;font-size:clamp(16px,1.6vw,19px);max-width:30em;background:#fff;border:3px solid var(--ink);padding:12px 16px;position:relative}
-/* 对话框小尾巴 */
-.hero p::after{content:"";position:absolute;left:36px;top:-14px;width:22px;height:14px;background:#fff;border:3px solid var(--ink);border-bottom:0;clip-path:polygon(0 100%,30% 0,100% 100%)}
-.hero .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
-.tag{display:inline-block;border:2px solid var(--ink);padding:1px 10px;font-size:13px;font-weight:800;background:#fff}
-.tag.red{background:var(--red);color:#fff;border-color:var(--ink)}
-.kana{position:absolute;right:16px;top:calc(var(--nav-h) + 28px);writing-mode:vertical-rl;font-family:var(--display);font-size:15px;letter-spacing:.35em;color:var(--red)}
-.art{position:relative}
-#heroArt{display:block;padding:10px;width:100%;max-width:540px;margin-left:auto;will-change:transform;transition:transform .15s ease-out;cursor:pointer}
-#heroArt img{width:100%;height:auto;pointer-events:none}
-.saw-art{display:block;position:relative}
-.saw-chains{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
-.chain-tooth{offset-rotate:auto;animation:chain-travel 3s linear infinite}
-@keyframes chain-travel{from{offset-distance:0%}to{offset-distance:100%}}
-/* 拟声词 */
-.sfx{position:absolute;font-family:var(--display);color:var(--red);-webkit-text-stroke:2px var(--ink);text-shadow:4px 4px 0 var(--ink);pointer-events:none;line-height:1}
-.sfx.a{top:-12%;right:0;font-size:clamp(36px,5vw,64px);transform:rotate(12deg);animation:shake .18s infinite}
-.sfx.b{bottom:30%;left:-2%;font-size:clamp(20px,2.4vw,30px);transform:rotate(-14deg);color:#fff}
-@keyframes shake{50%{translate:2px -2px}}
-.scroll-hint{display:inline-flex;align-items:center;gap:8px;margin-top:32px;font-family:var(--cn);font-size:20px}
-.scroll-hint b{color:var(--red);animation:shake .3s infinite}
-/* 锯齿沿闭合轨道运行；点击通过播放速率平滑加速。 */
-@media (max-width:860px){
-  .hero .wrap{grid-template-columns:1fr}
-  #heroArt{max-width:400px;margin:0 auto}
-  .hero::before{background:repeating-conic-gradient(from 0deg at 50% 75%,var(--ink) 0deg .5deg,transparent .5deg 4.5deg);
-    -webkit-mask:radial-gradient(circle at 50% 75%,transparent 15%,#000 60%);mask:radial-gradient(circle at 50% 75%,transparent 15%,#000 60%)}
-  .kana{display:none}
-}
-
-/* =========================================================
-   4. 模块 & 漫画格卡片
-   ========================================================= */
-section{padding:96px 0;scroll-margin-top:var(--nav-h);position:relative}
-section.dark{background:var(--tone-w),var(--ink);color:#fff}
-.sec-head{display:flex;align-items:end;justify-content:space-between;gap:16px;margin-bottom:44px;flex-wrap:wrap}
-.sec-head h2{font-family:var(--cn);font-weight:400;font-size:clamp(40px,5.5vw,64px);line-height:1.05}
-.sec-head h2 small{display:table;font-family:var(--display);font-size:14px;letter-spacing:.12em;background:var(--red);color:#fff;padding:3px 12px;margin-bottom:10px;transform:skew(-12deg)}
-.sec-head p{max-width:28em;font-weight:600}
-.dark .sec-head p{color:#ccc}
-
-.grid{display:grid;gap:28px;grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
-
-/* 卡片 = 漫画分格：粗黑框、轻微歪斜，hover 回正上浮 + 血红投影 */
-.card{--r:-.8deg;display:flex;flex-direction:column;border:3px solid var(--ink);background:#fff;color:var(--ink);overflow:hidden;rotate:var(--r);
-  transition:transform .2s cubic-bezier(.2,.8,.2,1),box-shadow .2s,rotate .2s,opacity .6s,translate .6s cubic-bezier(.2,.8,.2,1)}
-.card:nth-child(even){--r:.7deg}
-.card:nth-child(3n){--r:-.3deg}
-.card:hover,.card:focus-visible{rotate:0deg;transform:translateY(-8px);box-shadow:8px 8px 0 var(--red),8px 8px 0 3px var(--ink)}
-.card .cover{position:relative;aspect-ratio:16/10;border-bottom:3px solid var(--ink);overflow:hidden;background:var(--paper)}
-.card .cover svg{width:100%;height:100%}
-.project-art{width:100%;height:100%;object-fit:cover}
-.project-art.badminton-logo{object-fit:contain;background:#101810;padding:12px;box-sizing:border-box}
-.card .cover::after,#dCover::after{content:"";position:absolute;inset:0;background:var(--tone);mix-blend-mode:multiply;pointer-events:none}
-.card .body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:6px;flex:1}
-.card h3{font-family:var(--cn);font-weight:400;font-size:25px;line-height:1.2}
-.card p{color:var(--muted);font-size:14.5px}
-.card .row{margin-top:auto;padding-top:12px;display:flex;align-items:center;flex-wrap:wrap;gap:10px}
-.btn{display:inline-flex;align-items:center;gap:6px;border:3px solid var(--ink);padding:5px 16px;font-family:var(--cn);font-size:18px;background:var(--ink);color:#fff;transition:background .15s,transform .15s}
-.btn:hover{background:var(--red);transform:skew(-8deg)}
-.btn.ghost{background:#fff;color:var(--ink)}
-.btn.ghost:hover{background:var(--red);color:#fff}
-
-#products .grid{grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
-
-.skill{position:relative}
-.card h3{overflow-wrap:anywhere}
-.repo-links{display:grid;gap:8px;margin-top:12px}
-.repo-links a{display:flex;justify-content:space-between;align-items:center;gap:8px;border:2px solid var(--ink);padding:5px 8px;font-weight:800}
-.repo-links a:hover{background:var(--paper)}
-.repo-links .stars{position:static;transform:none;flex:none}
-.product-links{display:flex;flex-wrap:wrap;gap:10px}
-.stars{position:absolute;top:10px;right:10px;z-index:2;background:var(--red);color:#fff;border:2px solid var(--ink);padding:1px 10px;font-family:var(--display);font-size:13px;font-variant-numeric:tabular-nums;transform:skew(-10deg)}
-.skill .cover,.talk .cover{aspect-ratio:200/130}
-.post .meta{font-size:13px;color:var(--muted);display:flex;gap:10px;font-weight:700}
-.post .meta span:first-child{color:var(--red)}
-
-/* 关于我 */
-.about{display:grid;grid-template-columns:1fr 1.2fr;gap:48px;align-items:start}
-.about .intro{position:sticky;top:calc(var(--nav-h) + 24px);background:#fff;border:3px solid var(--ink);padding:24px;box-shadow:8px 8px 0 var(--ink)}
-.about .intro h3{font-family:var(--cn);font-weight:400;font-size:34px;line-height:1.2;margin-bottom:8px}
-.about-portrait{margin:-24px -24px 20px;padding:16px 16px 0;background:var(--tone),var(--paper);border-bottom:3px solid var(--ink)}
-.about-portrait img{width:100%;height:280px;object-fit:contain}
-.about .intro p{color:var(--muted);margin-bottom:12px}
-.facts{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 16px}
-.timeline{display:flex;flex-direction:column;gap:22px}
-.job{display:grid;grid-template-columns:170px 1fr;gap:20px;align-items:center;padding:14px;background:#fff;border:3px solid var(--ink);rotate:-.5deg;
-  transition:transform .2s,box-shadow .2s,rotate .2s,opacity .6s,translate .6s}
-.job:nth-child(even){rotate:.5deg}
-.job:hover{rotate:0deg;transform:translateY(-6px);box-shadow:8px 8px 0 var(--red),8px 8px 0 3px var(--ink)}
-.job svg{position:relative;border:2px solid var(--ink)}
-.job h4{font-family:var(--display);font-weight:400;font-size:22px;line-height:1.2}
-.job .when{font-size:13px;font-weight:800;color:var(--red)}
-.job p{font-size:14.5px;color:var(--muted);margin-top:4px}
-@media (max-width:860px){.about{grid-template-columns:1fr}.about .intro{position:static}}
-@media (max-width:480px){.job{grid-template-columns:1fr}.job svg{max-width:240px}}
-
-/* =========================================================
-   5. 页脚：整块血红
-   ========================================================= */
-footer{background:var(--tone),var(--red);color:var(--ink);padding:72px 0 40px;border-top:6px solid var(--ink)}
-footer .big{font-family:var(--display);font-size:clamp(38px,6.5vw,84px);line-height:1;color:#fff;-webkit-text-stroke:2px var(--ink);text-shadow:6px 6px 0 var(--ink);transform:rotate(-1.5deg)}
-.socials{display:flex;flex-wrap:wrap;gap:12px;margin:40px 0 32px}
-.socials a{display:inline-flex;align-items:center;gap:8px;background:var(--ink);color:#fff;border:3px solid var(--ink);padding:6px 16px;font-weight:800;transition:background .15s,color .15s,transform .15s}
-.socials a:hover{background:#fff;color:var(--ink);transform:skew(-8deg)}
-.socials svg{width:18px;height:18px}
-footer small{font-weight:700}
-
 /* =========================================================
    6. 详情页（覆盖层 + View Transitions 一镜到底）
    ========================================================= */
@@ -249,61 +75,31 @@ footer small{font-weight:700}
 /* =========================================================
    7. 弹窗 / 提示 / 血溅
    ========================================================= */
-dialog{border:4px solid var(--ink);padding:0;width:min(520px,calc(100% - 32px));margin:auto;box-shadow:10px 10px 0 var(--red);background:#fff}
-dialog::backdrop{background:rgba(13,13,13,.6)}
-dialog[open]{animation:slam .3s cubic-bezier(.2,.9,.3,1.4)}
+#powvy-chat[open]{animation:slam .3s cubic-bezier(.2,.9,.3,1.4)}
 @keyframes slam{from{transform:scale(1.15) rotate(-3deg);opacity:0}}
 #toast{position:fixed;left:50%;bottom:32px;transform:translate(-50%,20px);opacity:0;z-index:100;background:var(--red);color:#fff;border:3px solid var(--ink);padding:8px 20px;font-weight:800;pointer-events:none;transition:.25s}
 #toast.show{opacity:1;transform:translate(-50%,0)}
-.splat{position:fixed;z-index:90;pointer-events:none;width:140px;height:140px;margin:-70px 0 0 -70px;animation:splat 1.1s forwards}
-.splat span{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-10deg);font-family:var(--display);font-size:26px;color:#fff;-webkit-text-stroke:2px var(--ink);white-space:nowrap}
-@keyframes splat{0%{transform:scale(.3)}15%{transform:scale(1.1)}70%{opacity:1}100%{opacity:0;transform:scale(1) translateY(12px)}}
-
-/* 滚动进入：用独立的 translate 属性，避免和 hover 的 transform 冲突 */
-.reveal{opacity:0;translate:0 28px}
-.reveal.in{opacity:1;translate:0 0}
-.sec-head.reveal,.intro.reveal{transition:opacity .6s,translate .6s}
-
-@media (prefers-reduced-motion:reduce){
-  html{scroll-behavior:auto}
-  *,*::before,*::after{animation:none!important;transition:none!important}
-  .reveal{opacity:1;translate:none}
-}
-/* Poster lettering. Responsive sizing lives in the homepage layout stylesheet. */
-.hero h1{font-size:clamp(64px,7.5vw,100px);line-height:1.04;letter-spacing:-.045em;transform:none}
-.hero h1 span,.hero h1 em{display:block}
-.hero h1 em{-webkit-text-stroke:1.5px var(--ink);text-shadow:4px 4px 0 var(--ink)}
-.hero-actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:32px}
-.hero-actions .scroll-hint{margin-top:0}
-.service-cta{display:inline-flex;align-items:center;min-height:48px;padding:9px 18px;background:var(--red);color:#fff;border:3px solid var(--ink);font-weight:900;box-shadow:5px 5px 0 var(--ink)}
-.service-cta:hover{background:var(--ink)}
-@media(max-width:860px){.hero{padding-top:calc(var(--nav-h) + 36px)}.hero h1{font-size:clamp(58px,13vw,86px)}}
-@media(max-width:420px){.hero h1{font-size:clamp(54px,15vw,63px)}}
 </style>
-<link rel="stylesheet" href="assets/chat.css?v=20261126-2">
-<link rel="stylesheet" href="assets/redesign.css">
-<link rel="stylesheet" href="assets/preview-layout.css?v=20261126-2">
 </head>
 <body>
 <a class="skip-link" href="en/#top" data-i18n="skipMain">Skip to content</a>
 
 <!-- ================= 导航 ================= -->
-<nav class="nav" id="nav">
-  <div class="wrap">
-    <a class="logo" href="en/#top">POWVY<span>!</span></a>
-    <div class="nav-r">
-    <ul>
-      <li><a href="en/#products" data-i18n="nav1">Products</a></li>
-      <li><a href="/credit/">CREDIT</a></li>
-      <li><a href="en/#skills" data-i18n="nav2">Open Source</a></li>
-      <li><a href="en/#articles" data-i18n="nav3">Writing</a></li>
-      <li><a href="en/#about" data-i18n="nav4">About</a></li>
-      <li><a href="en/#contact" data-i18n="nav5">Contact</a></li>
-      <li><a href="trending/" data-i18n="nav6">Trending</a></li>
-      <li><a href="en/tools/" data-i18n="navTools">Tools</a></li>
-    </ul>
-    <!-- 中 / EN 切换 -->
-    <button class="lang" id="langBtn" aria-label="切换语言 / Switch language">中</button>
+<nav class="mast" id="nav" aria-label="主导航">
+  <div class="mast-inner">
+    <a class="mast-logo" href="en/#top">POWVY<span>!</span></a>
+    <div class="mast-actions">
+      <ul>
+        <li><a href="en/#products" data-i18n="nav1">Projects</a></li>
+        <li><a href="en/#skills" data-i18n="nav2">Open Source</a></li>
+        <li><a href="en/#articles" data-i18n="nav3">Writing</a></li>
+        <li><a href="en/#about" data-i18n="nav4">About</a></li>
+        <li><a href="en/#contact" data-i18n="nav5">Contact</a></li>
+        <li><a href="trending/" data-i18n="nav6">Trending</a></li>
+        <li><a href="en/tools/" data-i18n="navTools">Tools</a></li>
+        <li><a href="/credit/">Credit</a></li>
+      </ul>
+      <a class="lang" id="langBtn" href="./" hreflang="zh-Hans" aria-label="切换语言 / Switch language">中</a>
     </div>
   </div>
 </nav>
@@ -311,94 +107,368 @@ dialog[open]{animation:slam .3s cubic-bezier(.2,.9,.3,1.4)}
 <main id="top" tabindex="-1">
 <!-- ================= 首屏 ================= -->
 <section class="hero" id="hero" data-enter>
-  <div class="kana" aria-hidden="true">パウビー・メイクス・シングス</div>
   <div class="wrap">
     <div class="hero-copy">
-      <h1><span>Powvy makes</span><em>things.</em></h1>
-      <p data-i18n="heroP">Hi, I'm Lucas, also known as Powvy. I'm a student in Dubai building study tools, AI apps and open-source projects.</p>
+      <div class="byline"><span aria-hidden="true"></span>Lucas Feng</div>
+      <h1 lang="en"><span>Powvy</span> <span>makes</span> <em>things.</em></h1>
+      <p data-i18n="heroP">Hi, I'm Lucas. I study in Dubai and build study tools, AI apps and open-source software.</p>
       <div class="hero-actions">
         <a class="service-cta" href="en/#products" data-i18n="heroHint">Browse projects ↓</a>
-        <a class="scroll-hint" href="en/#contact" data-i18n="heroServiceCta">AI support →</a>
+        <a class="scroll-hint" href="en/#contact" data-i18n="heroServiceCta">Get in touch ↗</a>
       </div>
     </div>
 
     <!-- 首屏透明插画：点击或按键加速电锯 -->
     <div class="art">
-      <span class="sfx a" aria-hidden="true">ブゥゥン!!</span>
+      <span class="sfx a" aria-hidden="true">ブンッ!</span>
       <span class="sfx b" aria-hidden="true">ギャリ</span>
-      <button id="heroArt" type="button" data-i18n="heroArtwork"><span class="saw-art"><img src="hero.png" width="1374" height="1145" fetchpriority="high" alt="Chainsaw Man and Pochita fan art. Chainsaws running. Activate to rev them up."></span></button>
+      <button id="heroArt" type="button" disabled data-i18n="heroArtwork"><span class="saw-art"><picture><source media="(max-width: 800px), (max-height: 500px)" srcset="assets/hero-small.webp"><img src="assets/hero.webp" width="1373" height="1145" fetchpriority="high" decoding="async" alt="Chainsaw Man and Pochita"></picture></span></button>
+      <div class="art-actions"><a class="view-art" data-picture href="assets/hero.webp" data-i18n="viewPicture">View image</a></div>
     </div>
   </div>
 </section>
 
 <!-- ================= 产品 ================= -->
-<section id="products">
+<section id="products" class="chapter">
   <div class="wrap">
     <div class="sec-head reveal">
-      <h2 data-i18n="hProducts"><small>EP.01 · PRODUCTS</small>Projects</h2>
+      <h2 data-i18n="hProducts"><small>CHAPTER 01</small>Projects</h2>
       <p data-i18n="pProducts">From Cambridge pseudocode practice to school sports scoring.</p>
     </div>
     <div class="chapter-rule" data-chapter-rule aria-hidden="true"></div>
     <!-- seo:productList -->
-<div class="grid" id="productList"><a class="card reveal in" href="en/projects/dryrun/" data-product="dryrun"><div class="cover"><img class="project-art real-screenshot" src="assets/projects/screenshots/dryrun.webp" srcset="assets/projects/screenshots/dryrun-small.webp 640w, assets/projects/screenshots/dryrun.webp 1440w" sizes="(max-width: 820px) 100vw, 1000px" width="1440" height="855" alt="DryRun — 界面截图 / Interface screenshot" loading="eager" decoding="async"></div><div class="body"><span class="tag red">CIE CS revision</span><h3 class="title">DryRun</h3><p>Run Cambridge pseudocode in your browser. Step through a program to inspect variables and build a trace table, or practise flowcharts, logic and SQL.</p></div></a><a class="card reveal in" href="en/projects/badminton/" data-product="badminton"><div class="cover"><img class="project-art badminton-logo" src="assets/projects/badminton-logo.png" width="1280" height="1280" alt="Powvy Badminton" loading="eager" decoding="async"></div><div class="body"><span class="tag red">Badminton gear</span><h3 class="title">Powvy Badminton</h3><p>Find badminton clubs in Dubai, compare racket specifications and explore player profiles. Use the club directory to find addresses and contact each venue.</p></div></a><a class="card reveal in" href="en/projects/jc-sports-day/" data-product="jc-sports-day"><div class="cover"><img class="project-art real-screenshot" src="assets/projects/screenshots/jc-sports-day.webp" srcset="assets/projects/screenshots/jc-sports-day-small.webp 640w, assets/projects/screenshots/jc-sports-day.webp 1440w" sizes="(max-width: 820px) 100vw, 1000px" width="1440" height="855" alt="JC Sports Day Scoring — 界面截图 / Interface screenshot" loading="eager" decoding="async"></div><div class="body"><span class="tag red">School sports scoring</span><h3 class="title">JC Sports Day Scoring</h3><p>Scorers enter finishing positions and the system applies the event’s points rules, then updates the public house leaderboard.</p></div></a><a class="card reveal in" href="en/projects/trending/" data-product="trending"><div class="cover"><img class="project-art real-screenshot" src="assets/projects/screenshots/trending.webp" srcset="assets/projects/screenshots/trending-small.webp 640w, assets/projects/screenshots/trending.webp 1440w" sizes="(max-width: 820px) 100vw, 1000px" width="1440" height="855" alt="Powvy 热榜 — 界面截图 / Interface screenshot" loading="eager" decoding="async"></div><div class="body"><span class="tag red">Daily GitHub trending</span><h3 class="title">Powvy Trending</h3><p>Powvy Trending reads GitHub Trending and project READMEs each day. Browse the results by score, stars gained or category, and switch dates to see previous lists.</p></div></a></div>
-<details class="more-projects"><summary>More projects</summary><div class="grid" id="moreProjectList"><a class="card reveal in" href="en/projects/liangli/" data-product="liangli"><div class="cover"><img class="project-art real-screenshot" src="assets/projects/screenshots/liangli.webp" srcset="assets/projects/screenshots/liangli-small.webp 640w, assets/projects/screenshots/liangli.webp 1440w" sizes="(max-width: 820px) 100vw, 1000px" width="1440" height="855" alt="Powvy Habit — 界面截图 / Interface screenshot" loading="eager" decoding="async"></div><div class="body"><span class="tag red">Personal growth PWA</span><h3 class="title">Powvy Habit</h3><p>Plan today’s tasks, then start a focus timer. Tasks and flashcards are stored locally by default, with optional account sync for those items.</p></div></a><a class="card reveal in" href="en/projects/philosophy/" data-product="philosophy"><div class="cover"><img class="project-art real-screenshot" src="assets/projects/screenshots/philosophy.webp" srcset="assets/projects/screenshots/philosophy-small.webp 640w, assets/projects/screenshots/philosophy.webp 1440w" sizes="(max-width: 820px) 100vw, 1000px" width="1440" height="855" alt="Chainsaw Man Philosophy — 界面截图 / Interface screenshot" loading="eager" decoding="async"></div><div class="body"><span class="tag red">Characters &amp; philosophy</span><h3 class="title">Chainsaw Man Philosophy</h3><p>Look up Chainsaw Man characters and their story backgrounds, then explore Chinese-language interpretations of Tatsuki Fujimoto’s work.</p></div></a><a class="card reveal in" href="en/projects/alevel/" data-product="alevel"><div class="cover"><img class="project-art real-screenshot" src="assets/projects/screenshots/alevel.webp" srcset="assets/projects/screenshots/alevel-small.webp 640w, assets/projects/screenshots/alevel.webp 1440w" sizes="(max-width: 820px) 100vw, 1000px" width="1440" height="855" alt="A-Level Survival Bureau — 界面截图 / Interface screenshot" loading="eager" decoding="async"></div><div class="body"><span class="tag red">A-Level study tools</span><h3 class="title">A-Level Survival Bureau</h3><p>Record a practice session and use it to plan your next review. The workspace covers A-Level Mathematics, Further Mathematics, Economics and Computer Science.</p></div></a><a class="card reveal in" href="en/projects/powvy-ai-agent/" data-product="powvy-ai-agent"><div class="cover"><img class="project-art real-screenshot" src="assets/projects/screenshots/powvy-ai-agent.webp" srcset="assets/projects/screenshots/powvy-ai-agent-small.webp 640w, assets/projects/screenshots/powvy-ai-agent.webp 1440w" sizes="(max-width: 820px) 100vw, 1000px" width="1440" height="855" alt="Powvy AI Agent — 界面截图 / Interface screenshot" loading="eager" decoding="async"></div><div class="body"><span class="tag red">Local AI coding console</span><h3 class="title">Powvy AI Agent</h3><p>Register a project in Power and choose Claude Code or Codex for a task. Set acceptance criteria, start from the latest Git commit in a separate working directory, and review the changes.</p></div></a><a class="card reveal in" href="en/projects/power/" data-product="power"><div class="cover"><img class="project-art real-screenshot" src="assets/projects/screenshots/power.webp" srcset="assets/projects/screenshots/power-small.webp 640w, assets/projects/screenshots/power.webp 1440w" sizes="(max-width: 820px) 100vw, 1000px" width="1440" height="855" alt="Power — 界面截图 / Interface screenshot" loading="eager" decoding="async"></div><div class="body"><span class="tag red">Personal AI agent</span><h3 class="title">Power</h3><p>Use local Claude Code, Codex, Hermes and opencode from one Mac app. Choose an agent in a group chat and inspect its saved memory in Obsidian.</p></div></a><a class="card reveal in" href="en/projects/restsolar/" data-product="restsolar"><div class="cover"><img class="project-art real-screenshot" src="assets/projects/screenshots/restsolar.webp" srcset="assets/projects/screenshots/restsolar-small.webp 640w, assets/projects/screenshots/restsolar.webp 1440w" sizes="(max-width: 820px) 100vw, 1000px" width="1440" height="855" alt="Rest Solar Agent — 界面截图 / Interface screenshot" loading="eager" decoding="async"></div><div class="body"><span class="tag red">AI customer service</span><h3 class="title">Rest Solar Agent</h3><p>The Restar Solar support assistant answers stock and price questions. For enquiries that need a person, visitors can request a live agent to take over the conversation.</p></div></a><a class="card reveal in" href="en/projects/usage/" data-product="usage"><div class="cover"><img class="project-art real-screenshot" src="assets/projects/screenshots/usage.webp" srcset="assets/projects/screenshots/usage-small.webp 640w, assets/projects/screenshots/usage.webp 820w" sizes="(max-width: 820px) 100vw, 1000px" width="820" height="464" alt="Claude Usage — 界面截图 / Interface screenshot" loading="eager" decoding="async"></div><div class="body"><span class="tag red">Token dashboard</span><h3 class="title">Claude Usage</h3><p>View Claude Code, Codex and DeepSeek token usage and costs from a local dashboard, command line or Mac widget.</p></div></a><a class="card reveal in" href="en/projects/powvynote/" data-product="powvynote"><div class="cover"><img class="project-art real-screenshot" src="assets/projects/screenshots/powvynote.webp" srcset="assets/projects/screenshots/powvynote-small.webp 640w, assets/projects/screenshots/powvynote.webp 1440w" sizes="(max-width: 820px) 100vw, 1000px" width="1440" height="855" alt="Powvy Note — 界面截图 / Interface screenshot" loading="eager" decoding="async"></div><div class="body"><span class="tag red">Notch notes · timetable</span><h3 class="title">Powvy Note</h3><p>Set up your timetable once and Powvy Note creates a fresh week of class notes. Find previous lessons and homework by class or date on Mac or Windows.</p></div></a><a class="card reveal in" href="en/projects/colorbook/" data-product="colorbook"><div class="cover"><img class="project-art real-screenshot" src="assets/projects/screenshots/colorbook.webp" srcset="assets/projects/screenshots/colorbook-small.webp 640w, assets/projects/screenshots/colorbook.webp 1440w" sizes="(max-width: 820px) 100vw, 1000px" width="1440" height="855" alt="Colorbook — 界面截图 / Interface screenshot" loading="eager" decoding="async"></div><div class="body"><span class="tag red">iPad color-by-number</span><h3 class="title">Colorbook</h3><p>Choose a photo and Colorbook turns it into a numbered pixel grid with a color palette. Fill cells by number using touch or Apple Pencil.</p></div></a><a class="card reveal in" href="en/projects/contract/" data-product="contract"><div class="cover"><img class="project-art real-screenshot" src="assets/projects/screenshots/contract.webp" srcset="assets/projects/screenshots/contract-small.webp 640w, assets/projects/screenshots/contract.webp 1234w" sizes="(max-width: 820px) 100vw, 1000px" width="1234" height="854" alt="Contract — 界面截图 / Interface screenshot" loading="eager" decoding="async"></div><div class="body"><span class="tag red">Agent tool gateway</span><h3 class="title">Contract</h3><p>Connect the Contract gateway to an MCP-compatible client to access search, web and data tools. The gateway can switch providers according to its failover configuration.</p></div></a><a class="card reveal in" href="en/projects/vedundi/" data-product="vedundi"><div class="cover"><img class="project-art real-screenshot" src="assets/projects/screenshots/vedundi.webp" srcset="assets/projects/screenshots/vedundi-small.webp 640w, assets/projects/screenshots/vedundi.webp 1440w" sizes="(max-width: 820px) 100vw, 1000px" width="1440" height="855" alt="Legend of 4P Vedundi — 界面截图 / Interface screenshot" loading="eager" decoding="async"></div><div class="body"><span class="tag red">Dark fiction</span><h3 class="title">Legend of 4P Vedundi</h3><p>Open the reader and select the opening chapter of The Legend of 4P Vedundi, a dark web novel available in English and Chinese.</p></div></a><a class="card reveal in" href="en/projects/bsr/" data-product="bsr"><div class="cover"></div><div class="body"><span class="tag red">Campus marketplace demo</span><h3 class="title">BSR Hub &amp; Runner</h3><p>A Babson summer-school team project for trading and local errands. Explore BSR Hub and BSR Runner using fictional public demo data.</p></div></a><a class="card reveal in" href="en/projects/project-a/" data-product="project-a"><div class="cover"></div><div class="body"><span class="tag red">Cambridge 9618 revision</span><h3 class="title">Project A</h3><p>Practise active recall for Cambridge 9618 AS Computer Science. Write an answer, see which points you missed, and revisit difficult questions.</p></div></a><a class="card reveal in" href="en/projects/camaroom/" data-product="camaroom"><div class="cover"><img class="project-art real-screenshot" src="assets/projects/screenshots/camaroom.webp" srcset="assets/projects/screenshots/camaroom-small.webp 640w, assets/projects/screenshots/camaroom.webp 1440w" sizes="(max-width: 820px) 100vw, 1000px" width="1440" height="855" alt="Camaroom Web · Restar Solar 喀麦隆官网 — 界面截图 / Interface screenshot" loading="eager" decoding="async"></div><div class="body"><span class="tag red">Company website</span><h3 class="title">Camaroom Web — Restar Solar Cameroon Website</h3><p>Camaroom Web is the Restar Solar Cameroon website. It brings the company’s products, installation projects and contact options into one place.</p></div></a></div></details>
+<div class="grid" id="productList">
+    <article class="card reveal" id="project-dryrun">
+      <a class="cover" data-picture href="assets/projects/screenshots/dryrun.webp"><img class="project-art real-screenshot" src="assets/projects/screenshots/dryrun.webp" srcset="assets/projects/screenshots/dryrun-small.webp 640w, assets/projects/screenshots/dryrun.webp 1440w" sizes="(max-width: 620px) calc(100vw - 40px), (max-width: 800px) 45vw, (max-width: 1380px) 55vw, 760px" width="1440" height="855" alt="DryRun — Interface screenshot" loading="lazy" decoding="async"></a>
+      <a class="body" href="en/projects/dryrun/" data-product="dryrun">
+        <span class="tag red" style="align-self:flex-start">CIE CS revision</span>
+        <h3 class="title">DryRun</h3>
+        <p>Run Cambridge pseudocode in your browser. Step through a program to inspect variables and build a trace table, or practise flowcharts, logic and SQL.</p>
+        <div class="row"><span class="btn">View project →</span><small>Website</small></div>
+      </a>
+    </article>
+    <article class="card reveal" id="project-badminton">
+      <a class="cover" data-picture href="assets/projects/badminton-logo.webp"><img class="project-art badminton-logo" src="assets/projects/badminton-logo.webp" srcset="assets/projects/badminton-logo-small.webp 720w, assets/projects/badminton-logo.webp 1254w" sizes="(max-width: 620px) calc(59vw - 48px), 225px" width="1254" height="1254" alt="Powvy Badminton" loading="lazy" decoding="async"></a>
+      <a class="body" href="en/projects/badminton/" data-product="badminton">
+        <span class="tag red" style="align-self:flex-start">Badminton gear</span>
+        <h3 class="title">Powvy Badminton</h3>
+        <p>Find badminton clubs in Dubai, compare racket specifications and explore player profiles. Use the club directory to find addresses and contact each venue.</p>
+        <div class="row"><span class="btn">View project →</span><small>Website</small></div>
+      </a>
+    </article>
+    <article class="card reveal" id="project-jc-sports-day">
+      <a class="cover" data-picture href="assets/projects/screenshots/jc-sports-day.webp"><img class="project-art real-screenshot" src="assets/projects/screenshots/jc-sports-day.webp" srcset="assets/projects/screenshots/jc-sports-day-small.webp 640w, assets/projects/screenshots/jc-sports-day.webp 1440w" sizes="(max-width: 620px) calc(100vw - 40px), (max-width: 800px) 45vw, (max-width: 1380px) 30vw, 410px" width="1440" height="855" alt="JC Sports Day Scoring — Interface screenshot" loading="lazy" decoding="async"></a>
+      <a class="body" href="en/projects/jc-sports-day/" data-product="jc-sports-day">
+        <span class="tag red" style="align-self:flex-start">School sports scoring</span>
+        <h3 class="title">JC Sports Day Scoring</h3>
+        <p>Scorers enter finishing positions and the system applies the event’s points rules, then updates the public house leaderboard.</p>
+        <div class="row"><span class="btn">View project →</span><small>Website</small></div>
+      </a>
+    </article>
+    <article class="card reveal" id="project-trending">
+      <a class="cover" data-picture href="assets/projects/screenshots/trending.webp"><img class="project-art real-screenshot" src="assets/projects/screenshots/trending.webp" srcset="assets/projects/screenshots/trending-small.webp 640w, assets/projects/screenshots/trending.webp 1440w" sizes="(max-width: 620px) calc(100vw - 40px), (max-width: 800px) 45vw, (max-width: 1380px) 30vw, 410px" width="1440" height="855" alt="Powvy Trending — Interface screenshot" loading="lazy" decoding="async"></a>
+      <a class="body" href="en/projects/trending/" data-product="trending">
+        <span class="tag red" style="align-self:flex-start">Daily GitHub trending</span>
+        <h3 class="title">Powvy Trending</h3>
+        <p>Powvy Trending reads GitHub Trending and project READMEs each day. Browse the results by score, stars gained or category, and switch dates to see previous lists.</p>
+        <div class="row"><span class="btn">View project →</span><small>Website</small></div>
+      </a>
+    </article></div>
+<details class="more-projects"><summary>More projects</summary><div class="grid" id="moreProjectList">
+    <article class="card reveal" id="project-liangli">
+      <a class="cover" data-picture href="assets/projects/screenshots/liangli.webp"><img class="project-art real-screenshot" src="assets/projects/screenshots/liangli.webp" srcset="assets/projects/screenshots/liangli-small.webp 640w, assets/projects/screenshots/liangli.webp 1440w" sizes="(max-width: 620px) calc(100vw - 40px), (max-width: 800px) 45vw, (max-width: 1380px) 30vw, 410px" width="1440" height="855" alt="Powvy Habit — Interface screenshot" loading="lazy" decoding="async"></a>
+      <a class="body" href="en/projects/liangli/" data-product="liangli">
+        <span class="tag red" style="align-self:flex-start">Personal growth PWA</span>
+        <h3 class="title">Powvy Habit</h3>
+        <p>Plan today’s tasks, then start a focus timer. Tasks and flashcards are stored locally by default, with optional account sync for those items.</p>
+        <div class="row"><span class="btn">View project →</span><small>Website</small></div>
+      </a>
+    </article>
+    <article class="card reveal" id="project-philosophy">
+      <a class="cover" data-picture href="assets/projects/screenshots/philosophy.webp"><img class="project-art real-screenshot" src="assets/projects/screenshots/philosophy.webp" srcset="assets/projects/screenshots/philosophy-small.webp 640w, assets/projects/screenshots/philosophy.webp 1440w" sizes="(max-width: 620px) calc(100vw - 40px), (max-width: 800px) 45vw, (max-width: 1380px) 30vw, 410px" width="1440" height="855" alt="Chainsaw Man Philosophy — Interface screenshot" loading="lazy" decoding="async"></a>
+      <a class="body" href="en/projects/philosophy/" data-product="philosophy">
+        <span class="tag red" style="align-self:flex-start">Characters & philosophy</span>
+        <h3 class="title">Chainsaw Man Philosophy</h3>
+        <p>Look up Chainsaw Man characters and their story backgrounds, then explore Chinese-language interpretations of Tatsuki Fujimoto’s work.</p>
+        <div class="row"><span class="btn">View project →</span><small>Website</small></div>
+      </a>
+    </article>
+    <article class="card reveal" id="project-alevel">
+      <a class="cover" data-picture href="assets/projects/screenshots/alevel.webp"><img class="project-art real-screenshot" src="assets/projects/screenshots/alevel.webp" srcset="assets/projects/screenshots/alevel-small.webp 640w, assets/projects/screenshots/alevel.webp 1440w" sizes="(max-width: 620px) calc(100vw - 40px), (max-width: 800px) 45vw, (max-width: 1380px) 30vw, 410px" width="1440" height="855" alt="A-Level Survival Bureau — Interface screenshot" loading="lazy" decoding="async"></a>
+      <a class="body" href="en/projects/alevel/" data-product="alevel">
+        <span class="tag red" style="align-self:flex-start">A-Level study tools</span>
+        <h3 class="title">A-Level Survival Bureau</h3>
+        <p>Record a practice session and use it to plan your next review. The workspace covers A-Level Mathematics, Further Mathematics, Economics and Computer Science.</p>
+        <div class="row"><span class="btn">View project →</span><small>Website</small></div>
+      </a>
+    </article>
+    <article class="card reveal" id="project-powvy-ai-agent">
+      <a class="cover" data-picture href="assets/projects/screenshots/powvy-ai-agent.webp"><img class="project-art real-screenshot" src="assets/projects/screenshots/powvy-ai-agent.webp" srcset="assets/projects/screenshots/powvy-ai-agent-small.webp 640w, assets/projects/screenshots/powvy-ai-agent.webp 1440w" sizes="(max-width: 620px) calc(100vw - 40px), (max-width: 800px) 45vw, (max-width: 1380px) 30vw, 410px" width="1440" height="855" alt="Powvy AI Agent — Interface screenshot" loading="lazy" decoding="async"></a>
+      <a class="body" href="en/projects/powvy-ai-agent/" data-product="powvy-ai-agent">
+        <span class="tag red" style="align-self:flex-start">Local AI coding console</span>
+        <h3 class="title">Powvy AI Agent</h3>
+        <p>Register a project in Power and choose Claude Code or Codex for a task. Set acceptance criteria, start from the latest Git commit in a separate working directory, and review the changes.</p>
+        <div class="row"><span class="btn">View project →</span><small>Source · Installation required</small></div>
+      </a>
+    </article>
+    <article class="card reveal" id="project-power">
+      <a class="cover" data-picture href="assets/projects/screenshots/power.webp"><img class="project-art real-screenshot" src="assets/projects/screenshots/power.webp" srcset="assets/projects/screenshots/power-small.webp 640w, assets/projects/screenshots/power.webp 1440w" sizes="(max-width: 620px) calc(100vw - 40px), (max-width: 800px) 45vw, (max-width: 1380px) 30vw, 410px" width="1440" height="855" alt="Power — Interface screenshot" loading="lazy" decoding="async"></a>
+      <a class="body" href="en/projects/power/" data-product="power">
+        <span class="tag red" style="align-self:flex-start">Personal AI agent</span>
+        <h3 class="title">Power</h3>
+        <p>Use local Claude Code, Codex, Hermes and opencode from one Mac app. Choose an agent in a group chat and inspect its saved memory in Obsidian.</p>
+        <div class="row"><span class="btn">View project →</span><small>Source · Installation required</small></div>
+      </a>
+    </article>
+    <article class="card reveal" id="project-restsolar">
+      <a class="cover" data-picture href="assets/projects/screenshots/restsolar.webp"><img class="project-art real-screenshot" src="assets/projects/screenshots/restsolar.webp" srcset="assets/projects/screenshots/restsolar-small.webp 640w, assets/projects/screenshots/restsolar.webp 1440w" sizes="(max-width: 620px) calc(100vw - 40px), (max-width: 800px) 45vw, (max-width: 1380px) 30vw, 410px" width="1440" height="855" alt="Rest Solar Agent — Interface screenshot" loading="lazy" decoding="async"></a>
+      <a class="body" href="en/projects/restsolar/" data-product="restsolar">
+        <span class="tag red" style="align-self:flex-start">AI customer service</span>
+        <h3 class="title">Rest Solar Agent</h3>
+        <p>The Restar Solar support assistant answers stock and price questions. For enquiries that need a person, visitors can request a live agent to take over the conversation.</p>
+        <div class="row"><span class="btn">View project →</span><small>Website · Intermittent availability</small></div>
+      </a>
+    </article>
+    <article class="card reveal" id="project-usage">
+      <a class="cover" data-picture href="assets/projects/screenshots/usage.webp"><img class="project-art real-screenshot" src="assets/projects/screenshots/usage.webp" srcset="assets/projects/screenshots/usage-small.webp 640w, assets/projects/screenshots/usage.webp 820w" sizes="(max-width: 620px) calc(100vw - 40px), (max-width: 800px) 45vw, (max-width: 1380px) 30vw, 410px" width="820" height="464" alt="Claude Usage — Interface screenshot" loading="lazy" decoding="async"></a>
+      <a class="body" href="en/projects/usage/" data-product="usage">
+        <span class="tag red" style="align-self:flex-start">Token dashboard</span>
+        <h3 class="title">Claude Usage</h3>
+        <p>View Claude Code, Codex and DeepSeek token usage and costs from a local dashboard, command line or Mac widget.</p>
+        <div class="row"><span class="btn">View project →</span><small>Source · Installation required</small></div>
+      </a>
+    </article>
+    <article class="card reveal" id="project-powvynote">
+      <a class="cover" data-picture href="assets/projects/screenshots/powvynote.webp"><img class="project-art real-screenshot" src="assets/projects/screenshots/powvynote.webp" srcset="assets/projects/screenshots/powvynote-small.webp 640w, assets/projects/screenshots/powvynote.webp 1440w" sizes="(max-width: 620px) calc(100vw - 40px), (max-width: 800px) 45vw, (max-width: 1380px) 30vw, 410px" width="1440" height="855" alt="Powvy Note — Interface screenshot" loading="lazy" decoding="async"></a>
+      <a class="body" href="en/projects/powvynote/" data-product="powvynote">
+        <span class="tag red" style="align-self:flex-start">Notch notes · timetable</span>
+        <h3 class="title">Powvy Note</h3>
+        <p>Set up your timetable once and Powvy Note creates a fresh week of class notes. Find previous lessons and homework by class or date on Mac or Windows.</p>
+        <div class="row"><span class="btn">View project →</span><small>Mac & Windows</small></div>
+      </a>
+    </article>
+    <article class="card reveal" id="project-colorbook">
+      <a class="cover" data-picture href="assets/projects/screenshots/colorbook.webp"><img class="project-art real-screenshot" src="assets/projects/screenshots/colorbook.webp" srcset="assets/projects/screenshots/colorbook-small.webp 640w, assets/projects/screenshots/colorbook.webp 1440w" sizes="(max-width: 620px) calc(100vw - 40px), (max-width: 800px) 45vw, (max-width: 1380px) 30vw, 410px" width="1440" height="855" alt="Colorbook — Interface screenshot" loading="lazy" decoding="async"></a>
+      <a class="body" href="en/projects/colorbook/" data-product="colorbook">
+        <span class="tag red" style="align-self:flex-start">iPad color-by-number</span>
+        <h3 class="title">Colorbook</h3>
+        <p>Choose a photo and Colorbook turns it into a numbered pixel grid with a color palette. Fill cells by number using touch or Apple Pencil.</p>
+        <div class="row"><span class="btn">View project →</span><small>Website</small></div>
+      </a>
+    </article>
+    <article class="card reveal" id="project-contract">
+      <a class="cover" data-picture href="assets/projects/screenshots/contract.webp"><img class="project-art real-screenshot" src="assets/projects/screenshots/contract.webp" srcset="assets/projects/screenshots/contract-small.webp 640w, assets/projects/screenshots/contract.webp 1234w" sizes="(max-width: 620px) calc(100vw - 40px), (max-width: 800px) 45vw, (max-width: 1380px) 30vw, 410px" width="1234" height="854" alt="Contract — Interface screenshot" loading="lazy" decoding="async"></a>
+      <a class="body" href="en/projects/contract/" data-product="contract">
+        <span class="tag red" style="align-self:flex-start">Agent tool gateway</span>
+        <h3 class="title">Contract</h3>
+        <p>Connect the Contract gateway to an MCP-compatible client to access search, web and data tools. The gateway can switch providers according to its failover configuration.</p>
+        <div class="row"><span class="btn">View project →</span><small>Source · Installation required</small></div>
+      </a>
+    </article>
+    <article class="card reveal" id="project-vedundi">
+      <a class="cover" data-picture href="assets/projects/screenshots/vedundi.webp"><img class="project-art real-screenshot" src="assets/projects/screenshots/vedundi.webp" srcset="assets/projects/screenshots/vedundi-small.webp 640w, assets/projects/screenshots/vedundi.webp 1440w" sizes="(max-width: 620px) calc(100vw - 40px), (max-width: 800px) 45vw, (max-width: 1380px) 30vw, 410px" width="1440" height="855" alt="Legend of 4P Vedundi — Interface screenshot" loading="lazy" decoding="async"></a>
+      <a class="body" href="en/projects/vedundi/" data-product="vedundi">
+        <span class="tag red" style="align-self:flex-start">Dark fiction</span>
+        <h3 class="title">Legend of 4P Vedundi</h3>
+        <p>Open the reader and select the opening chapter of The Legend of 4P Vedundi, a dark web novel available in English and Chinese.</p>
+        <div class="row"><span class="btn">View project →</span><small>Website</small></div>
+      </a>
+    </article>
+    <article class="card reveal" id="project-bsr">
+      <a class="cover" data-picture href="assets/projects/screenshots/bsr.webp"><img class="project-art real-screenshot" src="assets/projects/screenshots/bsr.webp" srcset="assets/projects/screenshots/bsr-small.webp 640w, assets/projects/screenshots/bsr.webp 1440w" sizes="(max-width: 620px) calc(100vw - 40px), (max-width: 800px) 45vw, (max-width: 1380px) 30vw, 410px" width="1440" height="855" alt="BSR Hub & Runner — Interface screenshot" loading="lazy" decoding="async"></a>
+      <a class="body" href="en/projects/bsr/" data-product="bsr">
+        <span class="tag red" style="align-self:flex-start">Campus marketplace demo</span>
+        <h3 class="title">BSR Hub & Runner</h3>
+        <p>A Babson summer-school team project for trading and local errands. Explore BSR Hub and BSR Runner using fictional public demo data.</p>
+        <div class="row"><span class="btn">View project →</span><small>Website</small></div>
+      </a>
+    </article>
+    <article class="card reveal" id="project-project-a">
+      <a class="cover" data-picture href="assets/projects/screenshots/project-a.webp"><img class="project-art real-screenshot" src="assets/projects/screenshots/project-a.webp" srcset="assets/projects/screenshots/project-a-small.webp 640w, assets/projects/screenshots/project-a.webp 1440w" sizes="(max-width: 620px) calc(100vw - 40px), (max-width: 800px) 45vw, (max-width: 1380px) 30vw, 410px" width="1440" height="855" alt="Project A — Interface screenshot" loading="lazy" decoding="async"></a>
+      <a class="body" href="en/projects/project-a/" data-product="project-a">
+        <span class="tag red" style="align-self:flex-start">Cambridge 9618 revision</span>
+        <h3 class="title">Project A</h3>
+        <p>Practise active recall for Cambridge 9618 AS Computer Science. Write an answer, see which points you missed, and revisit difficult questions.</p>
+        <div class="row"><span class="btn">View project →</span><small>Website</small></div>
+      </a>
+    </article>
+    <article class="card reveal" id="project-camaroom">
+      <a class="cover" data-picture href="assets/projects/screenshots/camaroom.webp"><img class="project-art real-screenshot" src="assets/projects/screenshots/camaroom.webp" srcset="assets/projects/screenshots/camaroom-small.webp 640w, assets/projects/screenshots/camaroom.webp 1440w" sizes="(max-width: 620px) calc(100vw - 40px), (max-width: 800px) 45vw, (max-width: 1380px) 30vw, 410px" width="1440" height="855" alt="Camaroom Web — Restar Solar Cameroon Website — Interface screenshot" loading="lazy" decoding="async"></a>
+      <a class="body" href="en/projects/camaroom/" data-product="camaroom">
+        <span class="tag red" style="align-self:flex-start">Company website</span>
+        <h3 class="title">Camaroom Web — Restar Solar Cameroon Website</h3>
+        <p>Camaroom Web is the Restar Solar Cameroon website. It brings the company’s products, installation projects and contact options into one place.</p>
+        <div class="row"><span class="btn">View project →</span><small>Website</small></div>
+      </a>
+    </article></div></details>
 <!-- /seo:productList -->
   </div>
 </section>
 
 <!-- ================= Skills ================= -->
-<section id="skills" class="dark">
+<section id="skills" class="chapter">
   <div class="wrap">
     <div class="sec-head reveal">
-      <h2 data-i18n="hSkills"><small>EP.02 · OPEN SOURCE</small>Open source</h2>
-      <p data-i18n="pSkills">My public repos on GitHub. Click a card to open it — stars update live.</p>
+      <h2 data-i18n="hSkills"><small>CHAPTER 02</small>Open source</h2>
+      <p data-i18n="pSkills">Find the code, setup instructions and latest changes on GitHub.</p>
     </div>
-    <div class="grid" id="skillList"></div>
+    <div class="chapter-rule" data-chapter-rule aria-hidden="true"></div>
+    <!-- seo:skillList -->
+<div class="grid" id="skillList">
+    <article class="card skill reveal">
+      <a class="cover" data-picture href="assets/projects/screenshots/liangli.webp"><img class="project-art real-screenshot" src="assets/projects/screenshots/liangli.webp" srcset="assets/projects/screenshots/liangli-small.webp 640w, assets/projects/screenshots/liangli.webp 1440w" sizes="(max-width: 1040px) 116px, 190px" width="1440" height="855" alt="Powvy Habit — Interface screenshot" loading="lazy" decoding="async"></a>
+      <a class="body" href="https://github.com/zhixuanlucasfeng-cmyk/liangli" target="_blank" rel="noopener"><h3>Powvy Habit</h3><p>Source of Powvy Habit: a local-first growth PWA with tasks, focus, flashcards and life records.</p>
+        <div class="repo-meta"><span>GitHub ↗</span><span class="stars" data-repo="zhixuanlucasfeng-cmyk/liangli">☆ —</span></div>
+      </a>
+    </article>
+    <article class="card skill reveal">
+      <a class="cover" data-picture href="assets/projects/screenshots/hayakawa-mentality.webp"><img class="project-art real-screenshot" src="assets/projects/screenshots/hayakawa-mentality.webp" srcset="assets/projects/screenshots/hayakawa-mentality-small.webp 640w, assets/projects/screenshots/hayakawa-mentality.webp 1440w" sizes="(max-width: 1040px) 116px, 190px" width="1440" height="855" alt="hayakawa-mentality — Interface screenshot" loading="lazy" decoding="async"></a>
+      <a class="body" href="https://github.com/zhixuanlucasfeng-cmyk/hayakawa-mentality" target="_blank" rel="noopener"><h3>hayakawa-mentality</h3><p>A Codex skill for calm, sustained action: preparation, execution, commitments and reflection.</p>
+        <div class="repo-meta"><span>GitHub ↗</span><span class="stars" data-repo="zhixuanlucasfeng-cmyk/hayakawa-mentality">☆ —</span></div>
+      </a>
+    </article>
+    <article class="card skill reveal">
+      <a class="cover" data-picture href="assets/projects/screenshots/philosophy.webp"><img class="project-art real-screenshot" src="assets/projects/screenshots/philosophy.webp" srcset="assets/projects/screenshots/philosophy-small.webp 640w, assets/projects/screenshots/philosophy.webp 1440w" sizes="(max-width: 1040px) 116px, 190px" width="1440" height="855" alt="Chainsaw Man Philosophy — Interface screenshot" loading="lazy" decoding="async"></a>
+      <a class="body" href="https://github.com/zhixuanlucasfeng-cmyk/Chainsaw-man-philosophy" target="_blank" rel="noopener"><h3>Chainsaw-man-philosophy</h3><p>A Chinese-language Chainsaw Man character encyclopedia and philosophical readings of Fujimoto’s work.</p>
+        <div class="repo-meta"><span>GitHub ↗</span><span class="stars" data-repo="zhixuanlucasfeng-cmyk/Chainsaw-man-philosophy">☆ —</span></div>
+      </a>
+    </article>
+    <article class="card skill reveal">
+      <a class="cover" data-picture href="assets/projects/screenshots/power.webp"><img class="project-art real-screenshot" src="assets/projects/screenshots/power.webp" srcset="assets/projects/screenshots/power-small.webp 640w, assets/projects/screenshots/power.webp 1440w" sizes="(max-width: 1040px) 116px, 190px" width="1440" height="855" alt="Power — Interface screenshot" loading="lazy" decoding="async"></a>
+      <a class="body" href="https://github.com/zhixuanlucasfeng-cmyk/power" target="_blank" rel="noopener"><h3>power</h3><p>Your agents, one room. Group chat, persona packs and Obsidian memory.</p>
+        <div class="repo-meta"><span>GitHub ↗</span><span class="stars" data-repo="zhixuanlucasfeng-cmyk/power">☆ —</span></div>
+      </a>
+    </article>
+    <article class="card skill reveal">
+      <a class="cover" data-picture href="assets/projects/screenshots/contract.webp"><img class="project-art real-screenshot" src="assets/projects/screenshots/contract.webp" srcset="assets/projects/screenshots/contract-small.webp 640w, assets/projects/screenshots/contract.webp 1234w" sizes="(max-width: 1040px) 116px, 190px" width="1234" height="854" alt="Contract — Interface screenshot" loading="lazy" decoding="async"></a>
+      <a class="body" href="https://github.com/zhixuanlucasfeng-cmyk/contract" target="_blank" rel="noopener"><h3>contract</h3><p>One master key for every agent tool, with automatic failover and an MCP server.</p>
+        <div class="repo-meta"><span>GitHub ↗</span><span class="stars" data-repo="zhixuanlucasfeng-cmyk/contract">☆ —</span></div>
+      </a>
+    </article>
+    <article class="card skill reveal">
+      <a class="cover" data-picture href="assets/projects/screenshots/usage.webp"><img class="project-art real-screenshot" src="assets/projects/screenshots/usage.webp" srcset="assets/projects/screenshots/usage-small.webp 640w, assets/projects/screenshots/usage.webp 820w" sizes="(max-width: 1040px) 116px, 190px" width="820" height="464" alt="Claude Usage — Interface screenshot" loading="lazy" decoding="async"></a>
+      <a class="body" href="https://github.com/zhixuanlucasfeng-cmyk/claude-usage" target="_blank" rel="noopener"><h3>claude-usage</h3><p>Claude Code / Codex / DeepSeek token usage: CLI + desktop widget.</p>
+        <div class="repo-meta"><span>GitHub ↗</span><span class="stars" data-repo="zhixuanlucasfeng-cmyk/claude-usage">☆ —</span></div>
+      </a>
+    </article>
+    <article class="card skill reveal">
+      <a class="cover" data-picture href="assets/projects/screenshots/powvynote.webp"><img class="project-art real-screenshot" src="assets/projects/screenshots/powvynote.webp" srcset="assets/projects/screenshots/powvynote-small.webp 640w, assets/projects/screenshots/powvynote.webp 1440w" sizes="(max-width: 1040px) 116px, 190px" width="1440" height="855" alt="Powvy Note — Interface screenshot" loading="lazy" decoding="async"></a>
+      <a class="body" href="https://github.com/zhixuanlucasfeng-cmyk/powvy-note" target="_blank" rel="noopener"><h3>powvy-note</h3><p>Source of Powvy Note: hover-to-open notch notes for Mac + Windows, stored as local .md files.</p>
+        <div class="repo-meta"><span>GitHub ↗</span><span class="stars" data-repo="zhixuanlucasfeng-cmyk/powvy-note">☆ —</span></div>
+      </a>
+    </article>
+    <article class="card skill reveal">
+      <a class="cover" data-picture href="assets/projects/screenshots/dryrun.webp"><img class="project-art real-screenshot" src="assets/projects/screenshots/dryrun.webp" srcset="assets/projects/screenshots/dryrun-small.webp 640w, assets/projects/screenshots/dryrun.webp 1440w" sizes="(max-width: 1040px) 116px, 190px" width="1440" height="855" alt="DryRun — Interface screenshot" loading="lazy" decoding="async"></a>
+      <a class="body" href="https://github.com/zhixuanlucasfeng-cmyk/cie-cs-toolkit" target="_blank" rel="noopener"><h3>cie-cs-toolkit</h3><p>Source of DryRun: a CIE Computer Science revision tool, single file, zero deps.</p>
+        <div class="repo-meta"><span>GitHub ↗</span><span class="stars" data-repo="zhixuanlucasfeng-cmyk/cie-cs-toolkit">☆ —</span></div>
+      </a>
+    </article>
+    <article class="card skill reveal">
+      <a class="cover" data-picture href="assets/projects/screenshots/restsolar.webp"><img class="project-art real-screenshot" src="assets/projects/screenshots/restsolar.webp" srcset="assets/projects/screenshots/restsolar-small.webp 640w, assets/projects/screenshots/restsolar.webp 1440w" sizes="(max-width: 1040px) 116px, 190px" width="1440" height="855" alt="Rest Solar Agent — Interface screenshot" loading="lazy" decoding="async"></a>
+      <a class="body" href="https://github.com/zhixuanlucasfeng-cmyk/rest-solar-agent" target="_blank" rel="noopener"><h3>rest-solar-agent</h3><p>Solar-company AI support: FastAPI + rule engine + human takeover.</p>
+        <div class="repo-meta"><span>GitHub ↗</span><span class="stars" data-repo="zhixuanlucasfeng-cmyk/rest-solar-agent">☆ —</span></div>
+      </a>
+    </article>
+    <article class="card skill reveal">
+      <a class="cover" data-picture href="assets/projects/screenshots/jc-sports-day.webp"><img class="project-art real-screenshot" src="assets/projects/screenshots/jc-sports-day.webp" srcset="assets/projects/screenshots/jc-sports-day-small.webp 640w, assets/projects/screenshots/jc-sports-day.webp 1440w" sizes="(max-width: 1040px) 116px, 190px" width="1440" height="855" alt="JC Sports Day Scoring — Interface screenshot" loading="lazy" decoding="async"></a>
+      <a class="body" href="https://github.com/zhixuanlucasfeng-cmyk/jc-sports-day" target="_blank" rel="noopener"><h3>jc-sports-day</h3><p>Open-source sports-day scoring: events, results, live house standings, exports.</p>
+        <div class="repo-meta"><span>GitHub ↗</span><span class="stars" data-repo="zhixuanlucasfeng-cmyk/jc-sports-day">☆ —</span></div>
+      </a>
+    </article>
+    <article class="card skill reveal">
+      <a class="cover" data-picture href="assets/projects/screenshots/colorbook.webp"><img class="project-art real-screenshot" src="assets/projects/screenshots/colorbook.webp" srcset="assets/projects/screenshots/colorbook-small.webp 640w, assets/projects/screenshots/colorbook.webp 1440w" sizes="(max-width: 1040px) 116px, 190px" width="1440" height="855" alt="Colorbook — Interface screenshot" loading="lazy" decoding="async"></a>
+      <a class="body" href="https://github.com/zhixuanlucasfeng-cmyk/colorbook" target="_blank" rel="noopener"><h3>colorbook</h3><p>Source of Colorbook: turn photos into pixel color-by-number, processed on-device, works offline.</p>
+        <div class="repo-meta"><span>GitHub ↗</span><span class="stars" data-repo="zhixuanlucasfeng-cmyk/colorbook">☆ —</span></div>
+      </a>
+    </article></div>
+<!-- /seo:skillList -->
   </div>
 </section>
 
 <!-- ================= 文章 ================= -->
-<section id="articles">
+<section id="articles" class="chapter">
   <div class="wrap">
     <div class="sec-head reveal">
-      <h2 data-i18n="hArticles"><small>EP.03 · WRITING</small>Writing</h2>
-      <p data-i18n="pArticles">Project features, design choices and current boundaries.</p>
+      <h2 data-i18n="hArticles"><small>CHAPTER 03</small>Writing</h2>
+      <p data-i18n="pArticles">Notes on what I built and the choices behind it.</p>
     </div>
     <div class="chapter-rule" data-chapter-rule aria-hidden="true"></div>
     <!-- seo:postList -->
-<div class="grid" id="postList"><a class="card reveal in" href="en/articles/power/" data-post="power"><div class="cover"><img class="project-art real-screenshot" src="assets/projects/screenshots/power.webp" srcset="assets/projects/screenshots/power-small.webp 640w, assets/projects/screenshots/power.webp 1440w" sizes="(max-width: 820px) 100vw, 1000px" width="1440" height="855" alt="Power — 界面截图 / Interface screenshot" loading="eager" decoding="async"></div><div class="body"><span class="tag red">Project notes</span><h3 class="title">Power: a shared room for local AI agents</h3><p>One desktop workspace for agent CLIs, with group chat, persona packs and editable memory.</p></div></a><a class="card reveal in" href="en/articles/powy/" data-post="powy"><div class="cover"><img class="project-art real-screenshot" src="assets/projects/screenshots/liangli.webp" srcset="assets/projects/screenshots/liangli-small.webp 640w, assets/projects/screenshots/liangli.webp 1440w" sizes="(max-width: 820px) 100vw, 1000px" width="1440" height="855" alt="Powvy Habit — 界面截图 / Interface screenshot" loading="eager" decoding="async"></div><div class="body"><span class="tag red">Project notes</span><h3 class="title">Powvy Habit: tasks, focus and everyday life</h3><p>A personal growth PWA that challenges performative discipline, with local-first storage and optional, limited sync.</p></div></a><a class="card reveal in" href="en/articles/restar-solar/" data-post="restar-solar"><div class="cover"><img class="project-art real-screenshot" src="assets/projects/screenshots/camaroom.webp" srcset="assets/projects/screenshots/camaroom-small.webp 640w, assets/projects/screenshots/camaroom.webp 1440w" sizes="(max-width: 820px) 100vw, 1000px" width="1440" height="855" alt="Camaroom Web · Restar Solar 喀麦隆官网 — 界面截图 / Interface screenshot" loading="eager" decoding="async"></div><div class="body"><span class="tag red">Project notes</span><h3 class="title">Restar Solar: websites, support and product management</h3><p>A project for my family’s business serving African markets, with staff now using the admin tools to update products.</p></div></a><a class="card reveal in" href="en/articles/alevel/" data-post="alevel"><div class="cover"><img class="project-art real-screenshot" src="assets/projects/screenshots/alevel.webp" srcset="assets/projects/screenshots/alevel-small.webp 640w, assets/projects/screenshots/alevel.webp 1440w" sizes="(max-width: 820px) 100vw, 1000px" width="1440" height="855" alt="A-Level Survival Bureau — 界面截图 / Interface screenshot" loading="eager" decoding="async"></div><div class="body"><span class="tag red">Project notes</span><h3 class="title">A-Level: study plans grounded in practice records</h3><p>A-Level Survival Bureau organizes reviews and plans around practice evidence, distinguishing unknown topics from recorded performance.</p></div></a></div>
-
+<div class="grid" id="postList">
+    <article class="card post reveal" id="article-power">
+      <a class="cover" data-picture href="assets/projects/screenshots/power.webp"><img class="project-art real-screenshot" src="assets/projects/screenshots/power.webp" srcset="assets/projects/screenshots/power-small.webp 640w, assets/projects/screenshots/power.webp 1440w" sizes="(max-width: 620px) calc(100vw - 40px), (max-width: 800px) 45vw, (max-width: 1380px) 30vw, 410px" width="1440" height="855" alt="Power — Interface screenshot" loading="lazy" decoding="async"></a>
+      <a class="body" href="en/articles/power/" data-post="power">
+        <div class="meta"><span>#Project notes</span><span>2026-10-16</span></div>
+        <h3 class="title">Power: a shared room for local AI agents</h3>
+        <p>One desktop workspace for agent CLIs, with group chat, persona packs and editable memory.</p><span class="read-link">Read article →</span>
+      </a>
+    </article>
+    <article class="card post reveal" id="article-powy">
+      <a class="cover" data-picture href="assets/projects/screenshots/liangli.webp"><img class="project-art real-screenshot" src="assets/projects/screenshots/liangli.webp" srcset="assets/projects/screenshots/liangli-small.webp 640w, assets/projects/screenshots/liangli.webp 1440w" sizes="(max-width: 620px) calc(100vw - 40px), (max-width: 800px) 45vw, (max-width: 1380px) 30vw, 410px" width="1440" height="855" alt="Powvy Habit — Interface screenshot" loading="lazy" decoding="async"></a>
+      <a class="body" href="en/articles/powy/" data-post="powy">
+        <div class="meta"><span>#Project notes</span><span>2026-10-16</span></div>
+        <h3 class="title">Powvy Habit: tasks, focus and everyday life</h3>
+        <p>A personal growth PWA that challenges performative discipline, with local-first storage and optional, limited sync.</p><span class="read-link">Read article →</span>
+      </a>
+    </article>
+    <article class="card post reveal" id="article-restar-solar">
+      <a class="cover" data-picture href="assets/projects/screenshots/camaroom.webp"><img class="project-art real-screenshot" src="assets/projects/screenshots/camaroom.webp" srcset="assets/projects/screenshots/camaroom-small.webp 640w, assets/projects/screenshots/camaroom.webp 1440w" sizes="(max-width: 620px) calc(100vw - 40px), (max-width: 800px) 45vw, (max-width: 1380px) 30vw, 410px" width="1440" height="855" alt="Camaroom Web — Restar Solar Cameroon Website — Interface screenshot" loading="lazy" decoding="async"></a>
+      <a class="body" href="en/articles/restar-solar/" data-post="restar-solar">
+        <div class="meta"><span>#Project notes</span><span>2026-10-16</span></div>
+        <h3 class="title">Restar Solar: websites, support and product management</h3>
+        <p>A project for my family’s business serving African markets, with staff now using the admin tools to update products.</p><span class="read-link">Read article →</span>
+      </a>
+    </article>
+    <article class="card post reveal" id="article-alevel">
+      <a class="cover" data-picture href="assets/projects/screenshots/alevel.webp"><img class="project-art real-screenshot" src="assets/projects/screenshots/alevel.webp" srcset="assets/projects/screenshots/alevel-small.webp 640w, assets/projects/screenshots/alevel.webp 1440w" sizes="(max-width: 620px) calc(100vw - 40px), (max-width: 800px) 45vw, (max-width: 1380px) 30vw, 410px" width="1440" height="855" alt="A-Level Survival Bureau — Interface screenshot" loading="lazy" decoding="async"></a>
+      <a class="body" href="en/articles/alevel/" data-post="alevel">
+        <div class="meta"><span>#Project notes</span><span>2026-10-16</span></div>
+        <h3 class="title">A-Level: study plans grounded in practice records</h3>
+        <p>A-Level Survival Bureau organizes reviews and plans around practice evidence, distinguishing unknown topics from recorded performance.</p><span class="read-link">Read article →</span>
+      </a>
+    </article></div>
 <!-- /seo:postList -->
   </div>
 </section>
 
 <!-- ================= 关于我 ================= -->
-<section id="about" class="dark">
+<section id="about" class="chapter">
   <div class="wrap">
-    <div class="sec-head reveal"><h2 data-i18n="hAbout"><small>EP.04 · ABOUT</small>About me</h2></div>
+    <div class="sec-head reveal">
+      <h2 data-i18n="hAbout"><small>CHAPTER 04</small>About me</h2>
+      <p data-i18n="pAbout">Away from the keyboard, I enjoy badminton, music and writing.</p>
+    </div>
+    <div class="chapter-rule" data-chapter-rule aria-hidden="true"></div>
     <div class="about">
-      <div class="intro reveal" style="color:var(--ink)">
-        <div class="about-portrait"><img src="csm.png" width="1254" height="1254" loading="lazy" decoding="async" alt=""></div>
-        <div data-i18n="aboutIntro"><h3>Lucas · Powvy</h3>
-        <div class="facts"><span class="tag red">Jumeirah College</span><span class="tag">Dubai</span><span class="tag">AI · Business · Making</span></div>
-        <p>I'm Zhixuan Lucas Feng, usually Lucas. I study A-Level Mathematics, Further Mathematics, Computer Science and Economics at Jumeirah College.</p>
-        <p>I enjoy applying AI to real problems. I developed a website for my family's business serving African markets, with AI support, human customer service and product management. Staff have started using the admin tools to update products.</p>
-        <p>Outside my projects, I enjoy badminton, music and writing, and exploring where AI tools and business meet.</p></div>
+      <a class="about-portrait" data-picture href="assets/portrait.webp" data-i18n="portrait"><img src="assets/portrait.webp" srcset="assets/portrait-small.webp 960w, assets/portrait.webp 1254w" sizes="(max-width: 800px) min(70vw, 410px), 500px" width="1254" height="1254" loading="lazy" decoding="async" alt="Chainsaw Man portrait"></a>
+      <div class="intro">
+        <div data-i18n="aboutIntro"><h3>Lucas Feng <span>/ Powvy</span></h3>
+        <p>I go by Powvy online. A lot of my projects start with a problem I run into at school or at home and a tool I wish I had.</p></div>
+        <!-- seo:jobList -->
+<div class="timeline" id="jobList">
+    <div class="job reveal">
+      <div><div class="when">Now · A-Level student</div><h4>Jumeirah College</h4><p>Studying Mathematics, Further Mathematics, Computer Science and Economics in Dubai.</p></div>
+    </div>
+    <div class="job reveal">
+      <div><div class="when">Project work · Website & AI support development</div><h4>Restar Solar</h4><p>Developed a website and admin tools for my family’s business serving African markets. Staff have started using the tools to update products.</p></div>
+    </div></div>
+<!-- /seo:jobList -->
       </div>
-      <div class="timeline" id="jobList" style="color:var(--ink)"></div>
     </div>
   </div>
 </section>
 
 <!-- ================= 交流 ================= -->
-<section id="contact">
+<section id="contact" class="chapter">
   <div class="wrap">
     <div class="sec-head reveal">
-      <h2 data-i18n="hContact"><small>EP.05 · SAY HI</small>Let's talk</h2>
-      <p data-i18n="pContact">Questions about projects, feedback or collaboration.</p>
+      <h2 data-i18n="hContact"><small>CHAPTER 05</small>Let's talk</h2>
+      <p data-i18n="pContact">Got a question, a suggestion or an idea for a project?</p>
     </div>
+    <div class="chapter-rule" data-chapter-rule aria-hidden="true"></div>
     <div class="contact-panels">
       <div class="contact-panel contact-ai">
+        <a class="contact-mascot" data-picture href="assets/pochita.webp" data-i18n="mascot"><img src="assets/pochita.webp" alt="Pochita" loading="lazy" width="512" height="512"></a>
         <h3 data-i18n="contactAiTitle">Ask Powvy AI</h3>
         <p data-i18n="contactAiText">Get help finding and using projects. Replies come from the AI assistant.</p>
         <button class="btn" type="button" data-chat-open hidden data-i18n="contactAiAction">Open AI assistant</button>
@@ -419,8 +489,12 @@ dialog[open]{animation:slam .3s cubic-bezier(.2,.9,.3,1.4)}
 <!-- ================= 页脚 ================= -->
 <footer>
   <div class="wrap">
-    <div class="socials" id="socialList"></div>
-    <small>© <span id="year"></span> Powvy · 次回に続く…</small>
+    <small>© <span id="year"></span> Powvy</small>
+    <!-- seo:socialList -->
+<div class="socials" id="socialList">
+    <a href="https://github.com/zhixuanlucasfeng-cmyk" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.4-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.6 2.4 1.1 2.9.8.1-.7.4-1.1.6-1.3-2.2-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.8 1a9.6 9.6 0 0 1 5 0c1.9-1.3 2.8-1 2.8-1 .5 1.4.2 2.4.1 2.7.6.7 1 1.6 1 2.7 0 3.9-2.3 4.7-4.6 5 .4.3.7 1 .7 1.9v2.8c0 .3.2.6.7.5A10 10 0 0 0 12 2z" fill="currentColor"/></svg>GitHub</a></div>
+<!-- /seo:socialList -->
+    <a class="back-top" href="en/#top" data-i18n="backTop">Back to top ↑</a>
   </div>
 </footer>
 
@@ -446,198 +520,7 @@ dialog[open]{animation:slam .3s cubic-bezier(.2,.9,.3,1.4)}
 <div id="toast" role="status"></div>
 
 <script>
-/* =========================================================
-   A. 插画工具：电锯人 + 波奇塔（所有卡片共用，引用首屏 SVG）
-   buddy(prop, bg) —— prop 是角色旁边的道具，见 PROPS
-   ========================================================= */
-const INK = '#0d0d0d', RED = '#D7261E', ORG = '#F07A22', PAPER = '#EFEAE0';
-
-const PROPS = {
-  cover:  `<rect x="-14" y="-18" width="28" height="36" rx="2" fill="${RED}"/><path d="M-8 -8h16M-8 0h10M-8 8h6" stroke="#fff"/>`,
-  icon:   `<rect x="-16" y="-16" width="32" height="32" rx="6" fill="${RED}"/><path d="M0 -9l3 6 6.5 1-4.7 4.5 1.2 6.5L0 6 -6 9l1.2-6.5L-9.5 -2l6.5-1z" fill="#fff" stroke-width="2"/>`,
-  visual: `<path d="M0 -16a16 16 0 1 0 4 31c4-1 2-7 6-8 6-1 10-3 10-9 0-8-9-14-20-14z" fill="#fff"/><circle cx="-6" cy="-6" r="3" fill="${RED}"/><circle cx="5" cy="-8" r="3" fill="${ORG}"/><circle cx="-8" cy="5" r="3" fill="${INK}"/>`,
-  slides: `<rect x="-18" y="-18" width="36" height="24" fill="#fff"/><path d="M-11 0l6-7 5 4 8-9" fill="none" stroke="${RED}"/><path d="M0 6v12M-8 18h16"/>`,
-  poster: `<rect x="-14" y="-18" width="28" height="36" fill="${INK}"/><circle cx="0" cy="-4" r="7" fill="${RED}" stroke="${RED}"/><path d="M-7 10h14" stroke="#fff"/>`,
-  chat:   `<path d="M-18 -16h36v24h-20l-8 8v-8h-8z" fill="#fff"/><path d="M-10 -6h20M-10 0h12" stroke="${RED}"/>`,
-  group:  `<circle cx="-11" cy="-4" r="7" fill="#fff"/><circle cx="11" cy="-4" r="7" fill="#fff"/><circle cx="0" cy="-10" r="8" fill="${ORG}"/><path d="M-20 16q20-16 40 0"/>`,
-  coffee: `<path d="M-12 -6h22v14a8 8 0 0 1-8 8h-6a8 8 0 0 1-8-8z" fill="#fff"/><path d="M10 -2h4a4 4 0 0 1 0 8h-4" fill="none"/><path d="M-6 -18q3 4 0 8M2 -18q3 4 0 8" fill="none" stroke-width="2"/>`,
-  mic:    `<rect x="-6" y="-18" width="12" height="22" rx="6" fill="${INK}"/><path d="M-11 -2a11 11 0 0 0 22 0M0 9v9M-7 18h14" fill="none"/>`,
-  api:    `<rect x="-12" y="-6" width="24" height="18" rx="3" fill="${ORG}"/><path d="M-5 -6v-10M5 -6v-10M0 12v8"/>`,
-  magic:  `<path d="M-14 16L4 -2"/><path d="M8 -18l3 6 6.5 1-4.7 4.5 1.2 6.5L8 -3 2 0l1.2-6.5L-1.5 -11l6.5-1z" fill="#fff" stroke-width="2"/>`,
-  brush:  `<path d="M-14 16l16-16 6 6-16 16z" fill="#fff"/><path d="M4 -2l8-12 6 6-12 8" fill="${INK}"/>`,
-  note:   `<path d="M-6 12V-14l16-4v22" fill="none"/><circle cx="-10" cy="12" r="5" fill="#fff"/><circle cx="6" cy="6" r="5" fill="#fff"/>`,
-  code:   `<rect x="-18" y="-16" width="36" height="26" rx="2" fill="${INK}"/><path d="M-8 -7l-5 4 5 4M8 -7l5 4-5 4" stroke="${RED}" fill="none"/><path d="M-22 14h44"/>`,
-  card:   `<rect x="-18" y="-12" width="36" height="24" rx="3" fill="#fff"/><path d="M-18 -4h36" stroke-width="5"/><path d="M-10 6h8" stroke="${RED}"/>`,
-  bulb:   `<path d="M0 -18a12 12 0 0 0-7 22v5h14v-5a12 12 0 0 0-7-22z" fill="#fff"/><path d="M-5 14h10M-14 -20l3 3M14 -20l-3 3"/>`,
-  rocket: `<path d="M0 -20q12 10 6 28h-12q-6-18 6-28z" fill="#fff"/><circle cx="0" cy="-4" r="3" fill="${RED}"/><path d="M-6 8l-6 8M6 8l6 8M0 10v8"/>`
-};
-
-function buddy(prop, bg = PAPER) {
-  return `<svg viewBox="0 0 200 130" aria-hidden="true" preserveAspectRatio="xMidYMid slice">
-  <rect width="200" height="130" fill="${bg}"/>
-  <!-- 背景集中线 -->
-  <g stroke="${INK}" stroke-width="1" opacity=".18">${Array.from({length: 24}, (_, i) => {
-    const a = i / 24 * Math.PI * 2; return `<path d="M${100 + Math.cos(a) * 70} ${65 + Math.sin(a) * 50}L${100 + Math.cos(a) * 160} ${65 + Math.sin(a) * 120}"/>`;
-  }).join('')}</g>
-  <ellipse cx="100" cy="122" rx="80" ry="5" fill="${INK}" opacity=".15"/>
-  <!-- 电锯人 + 波奇塔：直接引用首屏插画里的 #csm / #dog -->
-  <g stroke="${INK}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none">
-    <use href="en/#csm" transform="translate(8 6) scale(.4)"/>
-    <use href="en/#dog" transform="translate(-10 -40) scale(.55)"/>
-  </g>
-  <g transform="translate(150 34)" stroke="${INK}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">${PROPS[prop] || ''}</g>
-</svg>`;
-}
-
-/* 产品演示图：统一的“窗口”外框 */
-function windowArt(inner) {
-  return `<svg viewBox="0 0 320 200" aria-hidden="true" preserveAspectRatio="xMidYMid slice">
-  <rect width="320" height="200" fill="${PAPER}"/>
-  <g stroke="${INK}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
-    <rect x="16" y="16" width="288" height="176" fill="#fff"/>
-    <path d="M16 40h288"/>
-    <circle cx="32" cy="28" r="3.5" fill="${RED}"/><circle cx="44" cy="28" r="3.5" fill="${INK}"/><circle cx="56" cy="28" r="3.5" fill="#fff"/>
-    ${inner}
-  </g></svg>`;
-}
-const ART = {
-  badminton: windowArt(`<g fill="none" stroke="${INK}" stroke-width="3" transform="rotate(25 115 100)"><ellipse cx="115" cy="82" rx="35" ry="47" fill="${ORG}"/><path d="M94 44v76M108 36v92M122 36v92M136 44v76M82 62h66M80 80h70M82 98h66M115 129v46"/><path d="M115 156v28" stroke-width="10"/></g><path d="M213 89l-21-39 15 5 9-15 8 15 15-5-19 39z" fill="#fff"/><path d="M213 89q-9 14 4 19q14-4 3-19" fill="${RED}"/><path d="M186 143h83M186 159h60" stroke="${INK}" stroke-width="6"/>`),
-  'jc-sports-day': windowArt(`
-    <rect x="30" y="54" width="58" height="124" fill="${INK}"/>
-    <path d="M42 72h34M42 92h34M42 112h34M42 132h34" stroke="#fff" stroke-width="4"/>
-    <rect x="102" y="54" width="112" height="124" fill="${PAPER}"/>
-    <path d="M114 76h88M114 98h88M114 120h88M114 142h88M142 64v104M178 64v104" stroke-width="2"/>
-    <circle cx="124" cy="76" r="6" fill="${RED}"/><circle cx="124" cy="98" r="6" fill="${ORG}"/>
-    <rect x="228" y="54" width="62" height="124" fill="#fff"/>
-    <path d="M240 78h36M240 104h30M240 130h24M240 156h18" stroke-width="6"/>
-    <text x="259" y="68" text-anchor="middle" font-size="10" font-weight="900" stroke="none" fill="${RED}">HOUSE</text>`),
-  liangli: windowArt(`
-    <rect x="34" y="56" width="150" height="116" fill="${PAPER}"/>
-    ${[0,1,2].map(i=>`<rect x="46" y="${70+i*30}" width="16" height="16" fill="${i===0?RED:PAPER}"/><path d="M74 ${78+i*30}h92"/>`).join('')}
-    <circle cx="238" cy="110" r="40" fill="${ORG}"/>
-    <path d="M238 82v28l18 12M226 58h24" fill="none"/>
-    <path d="M208 168h60" stroke="${RED}"/>`),
-  bsr: windowArt(`
-    <path d="M38 92l14-34h216l14 34z" fill="${RED}"/>
-    <path d="M60 92v82h200V92" fill="${PAPER}"/>
-    <rect x="82" y="114" width="58" height="60" fill="${ORG}"/>
-    <rect x="164" y="114" width="72" height="36" fill="${PAPER}"/>
-    <path d="M200 114v36M164 132h72M52 76h216"/>
-    <circle cx="124" cy="144" r="3" fill="${INK}"/>`),
-  philosophy: windowArt(`
-    <path d="M160 70q-48-24-116-8v104q68-16 116 8q48-24 116-8V62q-68-16-116 8z" fill="${PAPER}"/>
-    <path d="M160 70v104M62 90h70M62 108h58M62 126h66M62 144h42"/>
-    <circle cx="218" cy="110" r="30" fill="${ORG}"/>
-    <path d="M218 60v44l-8 10h16l-8 12" fill="${RED}"/>
-    <path d="M202 153h32"/>`),
-  solarhub: windowArt(`
-    <circle cx="160" cy="78" r="24" fill="${ORG}"/>
-    <path d="M160 102v20M68 140v-18h184v18M160 122v18" fill="none"/>
-    ${[68,160,252].map(x=>`<path d="M${x-24} 142h48l10 30h-68z" fill="${RED}"/><path d="M${x} 144v28M${x-28} 157h56"/>`).join('')}`),
-  'solar-countries': windowArt(`
-    ${['NG','SD','ML'].map((n,i)=>`<g transform="translate(${36+i*86} 60)"><path d="M0 18l33-18 33 18v94H0z" fill="${PAPER}"/><circle cx="33" cy="38" r="13" fill="${ORG}"/><path d="M8 64h50l6 24H2z" fill="${RED}"/><path d="M33 64v24M5 76h56"/><text x="33" y="106" text-anchor="middle" font-size="13" font-weight="900" stroke="none" fill="${INK}">${n}</text></g>`).join('')}`),
-  alevel: windowArt(`
-    <rect x="40" y="58" width="142" height="116" fill="${PAPER}"/>
-    <path d="M40 86h142M74 86v88M110 86v88M146 86v88M40 116h142M40 146h142"/>
-    <path d="M62 50v16M160 50v16"/>
-    <path d="M82 103l8 6 12-16M118 133l8 6 12-16" fill="none" stroke="${RED}"/>
-    <path d="M218 60h56v84h-56z" fill="${ORG}"/>
-    <path d="M230 82h32M230 98h24M230 114h28M210 160h72"/>`),
-
-  // Power：多 Agent 桌面应用，左侧角色列表 + 群聊
-  power: windowArt(`
-    <rect x="18" y="42" width="72" height="148" fill="${INK}" stroke="none"/>
-    ${['帕','蕾','玛','秋'].map((k,i)=>`<rect x="28" y="${52+i*34}" width="26" height="26" fill="${i===0?RED:'#fff'}" stroke="#fff" stroke-width="2"/><text x="41" y="${70+i*34}" text-anchor="middle" font-size="13" font-weight="900" stroke="none" fill="${i===0?'#fff':INK}">${k}</text><path d="M60 ${60+i*34}h22" stroke="#666" stroke-width="4"/>`).join('')}
-    <rect x="104" y="54" width="150" height="30" fill="#fff"/>
-    <text x="114" y="74" font-size="11" font-weight="700" stroke="none" fill="${INK}">@蕾塞 帮我回一下微信</text>
-    <rect x="140" y="96" width="150" height="44" fill="${RED}"/>
-    <text x="150" y="114" font-size="11" font-weight="800" stroke="none" fill="#fff">好的电次～草稿已写好</text>
-    <text x="150" y="130" font-size="10" stroke="none" fill="#fff">等你确认后发送 ✓</text>
-    <rect x="104" y="156" width="186" height="24" fill="#fff"/>
-    <path d="M276 162l6 6-6 6" fill="none"/>`),
-  // DryRun：CIE 计算机追踪表
-  dryrun: windowArt(`
-    <text x="36" y="64" font-size="12" font-weight="800" stroke="none" fill="${INK}">FOR i ← 1 TO 3</text>
-    <text x="36" y="80" font-size="12" stroke="none" fill="${INK}">  Total ← Total + i</text>
-    <rect x="36" y="94" width="248" height="86" fill="#fff"/>
-    <path d="M36 116h248M118 94v86M200 94v86M36 138h248M36 160h248" stroke-width="2"/>
-    ${['i','Total','OUTPUT'].map((t,i)=>`<text x="${77+i*82}" y="110" text-anchor="middle" font-size="11" font-weight="900" stroke="none" fill="${INK}">${t}</text>`).join('')}
-    ${[[1,1],[2,3],[3,6]].map((r,j)=>`<text x="77" y="${131+j*22}" text-anchor="middle" font-size="11" stroke="none" fill="${INK}">${r[0]}</text><text x="159" y="${131+j*22}" text-anchor="middle" font-size="11" stroke="none" fill="${j===2?RED:INK}" font-weight="${j===2?900:400}">${r[1]}</text>`).join('')}
-    <text x="241" y="175" text-anchor="middle" font-size="11" font-weight="900" stroke="none" fill="${RED}">6</text>`),
-  // Rest Solar：喀麦隆光伏 AI 客服
-  restsolar: windowArt(`
-    <circle cx="60" cy="74" r="14" fill="${ORG}"/>
-    <path d="M60 52v-6M60 102v-6M38 74h-6M88 74h-6M44 58l-4-4M76 58l4-4" stroke-width="2.5"/>
-    <rect x="86" y="56" width="190" height="34" fill="#fff"/>
-    <text x="96" y="78" font-size="11" font-weight="700" stroke="none" fill="${INK}">Bonjour ! Prix du panneau 450W ?</text>
-    <rect x="44" y="102" width="232" height="44" fill="${INK}"/>
-    <text x="54" y="120" font-size="11" font-weight="800" stroke="none" fill="${ORG}">☀ Rest Solar AI</text>
-    <text x="54" y="136" font-size="10.5" stroke="none" fill="#fff">En stock à Douala · TVA 19,25 % incluse</text>
-    <rect x="164" y="156" width="112" height="24" fill="${RED}"/>
-    <text x="220" y="172" text-anchor="middle" font-size="11" font-weight="800" stroke="none" fill="#fff">转人工客服 →</text>`),
-  // Claude Usage：token 柱状图
-  usage: windowArt(`
-    <text x="36" y="66" font-size="11" font-weight="700" stroke="none" fill="#666">TODAY</text>
-    <text x="36" y="92" font-size="26" font-weight="900" stroke="none" fill="${INK}">$4.20</text>
-    <text x="36" y="110" font-size="11" stroke="none" fill="${RED}" font-weight="800">1.8M tokens</text>
-    ${[40,62,30,78,52,90,68].map((h,i)=>`<rect x="${150+i*20}" y="${176-h}" width="14" height="${h}" fill="${i===6?RED:'#fff'}" stroke-width="2.5"/>`).join('')}
-    <path d="M144 178h146" />
-    <rect x="36" y="130" width="90" height="10" fill="#fff" stroke-width="2"/><rect x="36" y="130" width="62" height="10" fill="${ORG}" stroke-width="2"/>
-    <text x="36" y="125" font-size="9" stroke="none" fill="#666">5h 预计 68%</text>
-    <text x="36" y="158" font-size="10" stroke="none" fill="#666">Claude · Codex · DeepSeek</text>`),
-  // Powvy Note：从刘海落下的黑色便签面板
-  powvynote: windowArt(`
-    <path d="M70 40h180v108q0 14-14 14H84q-14 0-14-14z" fill="${INK}"/>
-    <path d="M128 40h64v8q0 6-6 6h-52q-6 0-6-6z" fill="#333" stroke="none"/>
-    <path d="M82 66h40M82 82h32M82 98h36" stroke="#666" stroke-width="5"/>
-    <rect x="78" y="58" width="48" height="16" fill="none" stroke="#888" stroke-width="2"/>
-    <path d="M136 60v94" stroke="#333" stroke-width="2"/>
-    <text x="148" y="76" font-size="12" font-weight="900" stroke="none" fill="#fff"># Today</text>
-    ${[0,1,2].map(i=>`<rect x="148" y="${88+i*20}" width="11" height="11" fill="${i===0?RED:INK}" stroke="#fff" stroke-width="2"/><path d="M168 ${94+i*20}h${[56,44,62][i]}" stroke="${i===0?'#777':'#fff'}" stroke-width="4"/>`).join('')}
-    <path d="M60 176l20-12M258 176l-20-12" stroke="${ORG}" stroke-width="3"/>`),
-  // 热榜：柱状图 + 星星
-  trending: windowArt(`
-    ${[96, 74, 62, 48, 40, 30].map((h, i) => `<rect x="${48 + i * 36}" y="${170 - h}" width="24" height="${h}" fill="${i < 1 ? RED : i < 3 ? ORG : '#fff'}"/>`).join('')}
-    <path d="M40 170h228"/>
-    <path d="M246 46l7 15 16 2-12 11 3 16-14-8-14 8 3-16-12-11 16-2z" fill="${RED}"/>`),
-  // Colorbook：像素数字填色
-  colorbook: windowArt(`
-    ${Array.from({length: 6 * 11}, (_, n) => { const r = n / 11 | 0, c = n % 11, v = (r * 3 + c * 5) % 4 + 1, done = c < 6;
-      return `<rect x="${44 + c * 22}" y="${50 + r * 22}" width="22" height="22" fill="${done ? [RED, ORG, INK, '#fff'][v - 1] : '#fff'}" stroke-width="1.5"/>${done ? '' : `<text x="${55 + c * 22}" y="${65 + r * 22}" text-anchor="middle" font-size="10" stroke="none" fill="#999">${v}</text>`}`; }).join('')}
-    <path d="M190 80l40 40" stroke-width="5"/><path d="M228 118l8 8" stroke="${RED}" stroke-width="6"/>`),
-  // Contract：一把 Key → 多个服务商
-  contract: windowArt(`
-    <rect x="36" y="94" width="86" height="32" fill="${INK}"/>
-    <text x="79" y="115" text-anchor="middle" font-size="13" font-weight="900" stroke="none" fill="${RED}">ct_••••</text>
-    ${['search','scrape','finance','social'].map((t,i)=>`<path d="M122 110 C150 110 150 ${62+i*34} 176 ${62+i*34}" fill="none" stroke-width="2.5"/><rect x="176" y="${50+i*34}" width="104" height="24" fill="${i===1?RED:'#fff'}"/><text x="228" y="${66+i*34}" text-anchor="middle" font-size="11" font-weight="800" stroke="none" fill="${i===1?'#fff':INK}">${t}</text>`).join('')}
-    <text x="36" y="150" font-size="10" stroke="none" fill="#666">15 tools · 39 providers</text>
-    <text x="36" y="166" font-size="10" stroke="none" fill="${RED}" font-weight="800">auto failover ↻</text>`),
-  // Legend of 4P Vedundi：暗黑小说
-  vedundi: `<svg viewBox="0 0 320 200" aria-hidden="true" preserveAspectRatio="xMidYMid slice">
-    <rect width="320" height="200" fill="${INK}"/>
-    <g stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M160 40q-40-12-96 0v130q56-12 96 0z" fill="#1d1d1d"/>
-      <path d="M160 40q40-12 96 0v130q-56-12-96 0z" fill="#1d1d1d"/>
-      <path d="M160 40v130"/>
-      <text x="112" y="104" text-anchor="middle" font-size="40" font-weight="900" stroke="none" fill="${RED}">4P</text>
-      <text x="112" y="128" text-anchor="middle" font-size="10" stroke="none" fill="#aaa" letter-spacing="2">VEDUNDI</text>
-      <path d="M180 76h56M180 92h50M180 108h58M180 124h40" stroke="#555" stroke-width="4"/>
-      <path d="M232 140q6 10 0 22q-4-8-10-6" fill="${RED}" stroke="${RED}" stroke-width="2"/>
-    </g></svg>`,
-  // Camaroom：企业官网 + 图库
-  camaroom: windowArt(`
-    <rect x="18" y="42" width="284" height="40" fill="${ORG}" stroke="none"/>
-    <text x="34" y="67" font-size="13" font-weight="900" stroke="none" fill="${INK}">Rest Solar · Cameroon</text>
-    ${[0,1,2,3].map(i=>`<rect x="${34+i*66}" y="96" width="56" height="44" fill="${i===1?RED:'#fff'}"/><path d="M${38+i*66} 134l14-16 10 10 8-6 16 12" fill="none" stroke-width="2"/>`).join('')}
-    <path d="M34 156h160M34 170h110" stroke="#ccc" stroke-width="7"/>
-    <rect x="224" y="152" width="62" height="24" fill="${INK}"/>
-    <text x="255" y="168" text-anchor="middle" font-size="10.5" font-weight="800" stroke="none" fill="#fff">Contact</text>`)
-};
-
-/* =========================================================
-   B. 内容数据（改内容只需改这里）
-   url 为空（'#'）的项目还没有公开地址
-   ========================================================= */
+// Source data shared by the browser and scripts/build-seo.py.
 const GH = 'https://github.com/zhixuanlucasfeng-cmyk/';
 const FEATURED_PROJECT_COUNT = 4;
 const products = [
@@ -824,26 +707,27 @@ const socials = [
    ========================================================= */
 const EN = {
   ui: {
-    skipMain: 'Skip to content',
-    nav1: 'Products', nav2: 'Open Source', nav3: 'Writing', nav4: 'About', nav5: 'Contact', nav6: 'Trending', navTools: 'Tools',
-    heroP: "Hi, I'm Lucas, also known as Powvy. I'm a student in Dubai building study tools, AI apps and open-source projects.",
-    heroArtwork: '<span class="saw-art"><img src="hero.png" width="1374" height="1145" fetchpriority="high" alt="Chainsaw Man and Pochita fan art. Chainsaws running. Activate to rev them up."></span>',
-    heroServiceCta: 'AI support →',
+    skipMain: 'Skip to content', backTop: 'Back to top ↑',
+    nav1: 'Projects', nav2: 'Open Source', nav3: 'Writing', nav4: 'About', nav5: 'Contact', nav6: 'Trending', navTools: 'Tools',
+    heroP: "Hi, I'm Lucas. I study in Dubai and build study tools, AI apps and open-source software.",
+    viewPicture: 'View image',
+    portrait: '<img src="assets/portrait.webp" srcset="assets/portrait-small.webp 960w, assets/portrait.webp 1254w" sizes="(max-width: 800px) min(70vw, 410px), 500px" width="1254" height="1254" loading="lazy" decoding="async" alt="Chainsaw Man portrait">',
+    mascot: '<img src="assets/pochita.webp" alt="Pochita" loading="lazy" width="512" height="512">',
+    heroArtwork: '<span class="saw-art"><picture><source media="(max-width: 800px), (max-height: 500px)" srcset="assets/hero-small.webp"><img src="assets/hero.webp" width="1373" height="1145" fetchpriority="high" decoding="async" alt="Chainsaw Man and Pochita"></picture></span>',
+    heroServiceCta: 'Get in touch ↗',
     heroHint: 'Browse projects ↓',
-    hProducts: '<small>EP.01 · PRODUCTS</small>Projects',
+    hProducts: '<small>CHAPTER 01</small>Projects',
     pProducts: 'From Cambridge pseudocode practice to school sports scoring.',
-    hSkills: '<small>EP.02 · OPEN SOURCE</small>Open source',
-    pSkills: 'My public repos on GitHub. Click a card to open it — stars update live.',
-    hArticles: '<small>EP.03 · WRITING</small>Writing',
-    pArticles: 'Project features, design choices and current boundaries.',
-    hAbout: '<small>EP.04 · ABOUT</small>About me',
-    aboutIntro: `<h3>Lucas · Powvy</h3>
-        <div class="facts"><span class="tag red">Jumeirah College</span><span class="tag">Dubai</span><span class="tag">AI · Business · Making</span></div>
-        <p>I'm Zhixuan Lucas Feng, usually Lucas. I study A-Level Mathematics, Further Mathematics, Computer Science and Economics at Jumeirah College.</p>
-        <p>I enjoy applying AI to real problems. I developed a website for my family's business serving African markets, with AI support, human customer service and product management. Staff have started using the admin tools to update products.</p>
-        <p>Outside my projects, I enjoy badminton, music and writing, and exploring where AI tools and business meet.</p>`,
-    hContact: "<small>EP.05 · SAY HI</small>Let's talk",
-    pContact: 'Questions about projects, feedback or collaboration.',
+    hSkills: '<small>CHAPTER 02</small>Open source',
+    pSkills: 'Find the code, setup instructions and latest changes on GitHub.',
+    hArticles: '<small>CHAPTER 03</small>Writing',
+    pArticles: 'Notes on what I built and the choices behind it.',
+    hAbout: '<small>CHAPTER 04</small>About me',
+    pAbout: 'Away from the keyboard, I enjoy badminton, music and writing.',
+    aboutIntro: `<h3>Lucas Feng <span>/ Powvy</span></h3>
+        <p>I go by Powvy online. A lot of my projects start with a problem I run into at school or at home and a tool I wish I had.</p>`,
+    hContact: "<small>CHAPTER 05</small>Let's talk",
+    pContact: 'Got a question, a suggestion or an idea for a project?',
     contactAiTitle: 'Ask Powvy AI',
     contactAiText: 'Get help finding and using projects. Replies come from the AI assistant.',
     contactAiAction: 'Open AI assistant',
@@ -990,55 +874,60 @@ const EN = {
 
 // 界面上零散的提示文字
 const UI = {
-  zh: { enter:'进入 →', open:'进入', features:'核心功能', saved:'已保存到本地', copied:'链接已复制', copyFail:'复制失败，请手动复制地址栏', starsLoading:'加载中', starsUnavailable:'暂不可用', starsCached:'缓存', original:'原文链接', langBtn:'EN' },
-  en: { enter:'Enter →', open:'Open', features:'Key features', saved:'Saved to your device', copied:'Link copied', copyFail:"Couldn't copy — please copy the address bar", starsLoading:'Loading', starsUnavailable:'Unavailable', starsCached:'Cached', original:'Original link', langBtn:'中' }
+  zh: { enter:'查看项目 →', open:'进入', features:'核心功能', saved:'已保存到本地', copied:'链接已复制', copyFail:'复制失败，请手动复制地址栏', starsLoading:'加载中', starsUnavailable:'暂不可用', starsCached:'缓存', original:'原文链接', langBtn:'EN' },
+  en: { enter:'View project →', open:'Open', features:'Key features', saved:'Saved to your device', copied:'Link copied', copyFail:"Couldn't copy — please copy the address bar", starsLoading:'Loading', starsUnavailable:'Unavailable', starsCached:'Cached', original:'Original link', langBtn:'中' }
 };
 
-const EN_ART = {
-  power: ART.power.replace('@蕾塞 帮我回一下微信', '@Reze Draft a WeChat reply')
-    .replace('好的电次～草稿已写好', 'Draft ready, Denji!').replace('等你确认后发送 ✓', 'Send after your approval ✓'),
-  restsolar: ART.restsolar.replace('转人工客服 →', 'Talk to an agent →')
-};
-const PROJECT_COVERS = {"powvynote": {"width": 1440, "height": 855}, "powvy-ai-agent": {"width": 1440, "height": 855}, "liangli": {"width": 1440, "height": 855}, "alevel": {"width": 1440, "height": 855}, "jc-sports-day": {"width": 1440, "height": 855}, "restsolar": {"width": 1440, "height": 855}, "power": {"width": 1440, "height": 855}, "dryrun": {"width": 1440, "height": 855}, "philosophy": {"width": 1440, "height": 855}, "camaroom": {"width": 1440, "height": 855}, "vedundi": {"width": 1440, "height": 855}, "usage": {"width": 820, "height": 464}, "trending": {"width": 1440, "height": 855}, "colorbook": {"width": 1440, "height": 855}, "contract": {"width": 1234, "height": 854}};
-const productArt = (id, detail = false, featured = false) => {
-  if (id === 'badminton') return `<img class="project-art badminton-logo" src="assets/projects/badminton-logo.png" width="1280" height="1280" alt="Powvy Badminton" loading="${detail ? 'eager' : 'lazy'}" decoding="async">`;
+const PROJECT_COVERS = {"hayakawa-mentality":{"width":1440,"height":855}, "bsr": {"width": 1440, "height": 855}, "project-a": {"width": 1440, "height": 855}, "powvynote": {"width": 1440, "height": 855}, "powvy-ai-agent": {"width": 1440, "height": 855}, "liangli": {"width": 1440, "height": 855}, "alevel": {"width": 1440, "height": 855}, "jc-sports-day": {"width": 1440, "height": 855}, "restsolar": {"width": 1440, "height": 855}, "power": {"width": 1440, "height": 855}, "dryrun": {"width": 1440, "height": 855}, "philosophy": {"width": 1440, "height": 855}, "camaroom": {"width": 1440, "height": 855}, "vedundi": {"width": 1440, "height": 855}, "usage": {"width": 820, "height": 464}, "trending": {"width": 1440, "height": 855}, "colorbook": {"width": 1440, "height": 855}, "contract": {"width": 1234, "height": 854}};
+const productArt = (id, {detail = false, featured = false, thumbnail = false, lang = 'zh'} = {}) => {
+  const src = id === 'badminton' ? 'assets/projects/badminton-logo.webp' : `assets/projects/screenshots/${id}.webp`;
+  const cover = image => `<a class="cover" data-picture href="${src}">${image}</a>`;
+  if (id === 'badminton') return cover(`<img class="project-art badminton-logo" src="${src}" srcset="assets/projects/badminton-logo-small.webp 720w, ${src} 1254w" sizes="${detail ? '(max-width: 480px) 92vw, 440px' : '(max-width: 620px) calc(59vw - 48px), 225px'}" width="1254" height="1254" alt="Powvy Badminton" loading="${detail ? 'eager' : 'lazy'}" decoding="async">`);
   const shot = PROJECT_COVERS[id];
   if (!shot) return '';
-  const name = products.find(p => p.id === id)?.name || id;
-  const sizes = detail ? '(max-width: 820px) 100vw, 1000px'
-    : featured ? '(max-width: 660px) calc(100vw - 32px), (max-width: 1200px) 61vw, 700px'
-    : '(max-width: 600px) 100vw, 500px';
-  return `<img class="project-art real-screenshot" src="assets/projects/screenshots/${id}.webp" srcset="assets/projects/screenshots/${id}-small.webp 640w, assets/projects/screenshots/${id}.webp ${shot.width}w" sizes="${sizes}" width="${shot.width}" height="${shot.height}" alt="${name} — 界面截图 / Interface screenshot" loading="${detail ? 'eager' : 'lazy'}" decoding="async">`;
+  const name = (lang === 'en' && EN.products[id]?.name) || products.find(p => p.id === id)?.name || id;
+  const sizes = detail ? '(max-width: 1080px) 93vw, 990px'
+    : thumbnail ? '(max-width: 1040px) 116px, 190px'
+    : featured ? '(max-width: 620px) calc(100vw - 40px), (max-width: 800px) 45vw, (max-width: 1380px) 55vw, 760px'
+    : '(max-width: 620px) calc(100vw - 40px), (max-width: 800px) 45vw, (max-width: 1380px) 30vw, 410px';
+  return cover(`<img class="project-art real-screenshot" src="${src}" srcset="assets/projects/screenshots/${id}-small.webp 640w, ${src} ${shot.width}w" sizes="${sizes}" width="${shot.width}" height="${shot.height}" alt="${name} — ${lang === 'en' ? 'Interface screenshot' : '界面截图'}" loading="${detail ? 'eager' : 'lazy'}" decoding="async">`);
 };
-const postArt = id => productArt(({power:'power',powy:'liangli','restar-solar':'camaroom',alevel:'alevel'})[id],true);
-const skillArt = s => {
+const postArt = (id, options) => productArt(({power:'power',powy:'liangli','restar-solar':'camaroom',alevel:'alevel'})[id], options);
+const skillArt = (s, lang) => {
   const id = ({'Powvy Habit':'liangli','Chainsaw-man-philosophy':'philosophy','claude-usage':'usage','powvy-note':'powvynote','cie-cs-toolkit':'dryrun','rest-solar-agent':'restsolar'})[s.name] || s.name;
-  return productArt(id) || '<span class="source-cover">SKILL / '+s.name+'</span>';
+  return productArt(id, {lang, thumbnail:true});
 };
+function projectAccess(p, language = lang) {
+  const en = language === 'en';
+  if(p.id==='restsolar') return {badge:en?'Website · Intermittent availability':'网站 · 偶发繁忙',note:en?'The chat works, but intermittent rate limits and timeouts were observed on 10 Nov 2026. If unavailable, try again later or use the direct service link below.':'2026 年 11 月 10 日复查：聊天可用，但观察到间歇性限流与超时。如遇繁忙，请稍后再试，或尝试下方备用直达入口。'};
+  if (p.id === 'powvynote') return {badge: en ? 'Mac & Windows' : 'Mac 和 Windows', note: ''};
+  if (p.url.startsWith('https://github.com/')) return {
+    badge: en ? 'Source · Installation required' : '源码 · 需要安装',
+    note: en ? 'This is a locally installed tool. The link opens its source and setup instructions, not an online app.' : '这是需要在本机安装的工具。入口提供源码与安装说明，不是在线运行的网页应用。'
+  };
+  return {badge: en ? 'Website' : '网站', note: ''};
+}
 let lang = document.documentElement.lang === 'en' ? 'en' : 'zh';
 const t = k => UI[lang][k];
 const tr = (kind, key, item) => lang === 'en' ? { ...item, ...(EN[kind][key] || {}) } : item;
 
-// 静态文字：首次运行时记下中文原文，切换时整体替换
-const ZH_UI = {};
-document.querySelectorAll('[data-i18n]').forEach(el => { ZH_UI[el.dataset.i18n] = el.innerHTML; });
-// 轨道使用 hero.png 的原始像素坐标，随 SVG viewBox 一起缩放。
+// The three rails share the illustration’s pixel coordinates at every size.
 function addSawChains() {
   const paths = [
-    'M298 381 L145 109 Q120 58 155 30 Q183 14 208 60 L346 333 Q361 363 335 385 Z',
-    'M616 175 L891 51 Q920 39 932 63 Q945 91 916 116 L697 210 Q662 178 616 175 Z',
-    'M877 574 C926 538 977 452 1036 418 L1172 339 Q1204 320 1220 346 Q1238 379 1202 405 L902 577 Q884 585 877 574 Z'
+    'M320 391 C239 278 163 158 136 90 Q115 36 152 26 Q187 17 212 73 C253 159 282 269 320 391 Z',
+    'M620 170 L894 45 Q935 28 945 65 Q954 95 925 112 L708 209 Q682 170 620 170 Z',
+    'M887 565 Q935 542 1014 431 L1190 329 Q1222 310 1240 343 Q1257 377 1225 404 L887 565 Z'
   ];
   const ns = 'http://www.w3.org/2000/svg';
   const svg = document.createElementNS(ns, 'svg');
-  svg.setAttribute('viewBox', '0 0 1374 1145');
+  svg.setAttribute('viewBox', '0 0 1373 1145');
   svg.setAttribute('class', 'saw-chains');
   svg.setAttribute('aria-hidden', 'true');
   // 头部锯链在橙色外壳后折返，避免锯齿穿过额头。
   const headClip = document.createElementNS(ns, 'clipPath');
   headClip.id = 'head-chain-clip';
   const exposedBlade = document.createElementNS(ns, 'path');
-  exposedBlade.setAttribute('d', 'M600 150 L960 20 L970 145 L710 216 Q671 174 610 168 Z');
+  exposedBlade.setAttribute('d', 'M608 153 L978 0 L975 145 L711 222 Q685 173 617 167 Z');
   headClip.appendChild(exposedBlade);
   svg.appendChild(headClip);
   paths.forEach((d, index) => {
@@ -1046,44 +935,26 @@ function addSawChains() {
     rail.setAttribute('d', d);
     rail.setAttribute('fill', 'none');
     rail.setAttribute('stroke', '#0d0d0d');
-    rail.setAttribute('stroke-width', '6');
+    rail.setAttribute('stroke-linejoin', 'round');
     const track = document.createElementNS(ns, 'g');
     if (index === 1) track.setAttribute('clip-path', 'url(#head-chain-clip)');
     svg.appendChild(track);
     track.appendChild(rail);
-    const length = rail.getTotalLength(), count = Math.round(length / 24), duration = length / 180;
-    for (let i = 0; i < count; i++) {
-      const tooth = document.createElementNS(ns, 'path');
-      tooth.setAttribute('class', 'chain-tooth');
-      tooth.setAttribute('d', 'M-7 3 L-4 -8 L6 -8 L2 0 L7 3 Z');
-      tooth.setAttribute('fill', '#EFEAE0');
-      tooth.setAttribute('stroke', '#0d0d0d');
-      tooth.setAttribute('stroke-width', '2');
-      tooth.style.offsetPath = `path("${d}")`;
-      tooth.style.offsetDistance = `${i / count * 100}%`;
-      tooth.style.animationDuration = `${duration}s`;
-      tooth.style.animationDelay = `${-i / count * duration}s`;
-      track.appendChild(tooth);
-    }
+    // Repeat one link per pitch on the rail; the last link meets the first exactly.
+    const links = Math.round(rail.getTotalLength() / 25);
+    const chain = rail.cloneNode();
+    chain.setAttribute('pathLength', links * 25);
+    chain.setAttribute('stroke', '#fff3d4');
+    chain.setAttribute('stroke-width', '5');
+    chain.setAttribute('stroke-dasharray', '9 16');
+    chain.setAttribute('class', 'chain-tooth');
+    rail.setAttribute('stroke-width', '10');
+    track.appendChild(chain);
   });
   document.querySelector('.saw-art').appendChild(svg);
 }
-function setChainSpeed(rate) {
-  document.querySelectorAll('.chain-tooth').forEach(tooth => {
-    tooth.getAnimations().forEach(animation => animation.updatePlaybackRate(rate));
-  });
-}
-function applyStatic() {
-  document.documentElement.lang = lang === 'en' ? 'en' : 'zh-CN';
-  updatePowvySEO(lang);
-  document.querySelectorAll('[data-i18n]').forEach(el => {
-    el.innerHTML = (lang === 'en' ? EN.ui : ZH_UI)[el.dataset.i18n];
-  });
-  document.getElementById('langBtn').textContent = t('langBtn');
-  addSawChains();
-  if (document.getElementById('hero').classList.contains('rev')) setChainSpeed(4);
-}
-applyStatic();
+// Both languages are pre-rendered. Keep the original image requests alive.
+addSawChains();
 
 /* =========================================================
    C. 渲染各模块
@@ -1096,105 +967,60 @@ let starsState = 'loading', starsLoading = false, nextStarsAttempt = 0;
 const fmt = n => n >= 1000 ? (n / 1000).toFixed(1).replace(/\.0$/, '') + 'k' : String(n);
 function starLabel(repo) {
   if (Object.hasOwn(STARS, repo)) return '★ ' + fmt(STARS[repo]) + (starsState === 'unavailable' ? ' · ' + t('starsCached') : '');
-  return '★ ' + t(starsState === 'loading' ? 'starsLoading' : 'starsUnavailable');
+  return starsState === 'loading' ? '☆ …' : '☆ —';
 }
 function renderStars() {
-  document.querySelectorAll('.stars').forEach(el => { el.textContent = starLabel(el.dataset.repo); });
+  document.querySelectorAll('.stars').forEach(el => {
+    el.textContent = starLabel(el.dataset.repo);
+    el.title = Object.hasOwn(STARS, el.dataset.repo) ? 'GitHub stars' : t('starsUnavailable');
+    el.setAttribute('aria-label', el.title + ' ' + el.textContent);
+  });
 }
-function projectAccess(p) {
-  const en = lang === 'en';
-  if(p.id==='restsolar') return {badge:en?'Website · Intermittent availability':'网站 · 偶发繁忙',note:en?'The chat works, but intermittent rate limits and timeouts were observed on 10 Nov 2026. If unavailable, try again later or use the direct service link below.':'2026 年 11 月 10 日复查：聊天可用，但观察到间歇性限流与超时。如遇繁忙，请稍后再试，或尝试下方备用直达入口。'};
-  if (p.url.startsWith('https://github.com/')) return {
-    badge: en ? 'Source · Installation required' : '源码 · 需要安装',
-    note: en ? 'This is a locally installed tool. The link opens its source and setup instructions, not an online app.' : '这是需要在本机安装的工具。入口提供源码与安装说明，不是在线运行的网页应用。'
-  };
-  return {badge: en ? 'Website' : '网站', note: ''};
-}
-function render() {
-const projectCards = products.map(x => tr('products', x.id, x)).map(p => `
-  <a class="card reveal" href="${pageURL('product', p.id)}" data-product="${p.id}">
-    <div class="cover">${productArt(p.id, false, p.id === 'dryrun')}</div>
-    <div class="body">
-      <span class="tag red" style="align-self:flex-start">${p.tag}</span>
-      <h3 class="title">${p.name}</h3>
-      <p>${p.desc}</p>
-      <div class="row"><span class="btn">${t('enter')}</span><small>${projectAccess(p).badge}</small></div>
-    </div>
-  </a>`);
-$('#productList').innerHTML = projectCards.slice(0, FEATURED_PROJECT_COUNT).join('');
-$('#moreProjectList').innerHTML = projectCards.slice(FEATURED_PROJECT_COUNT).join('');
-
-$('#skillList').innerHTML = skills.map(x => tr('skills', x.name, x)).map((s, i) => s.repos ? `
-  <div class="card skill reveal">
-    <div class="cover">${skillArt(s)}</div>
-    <div class="body"><h3>${s.name}</h3><p>${s.desc}</p>
-      <div class="repo-links">${s.repos.map(r => `<a href="https://github.com/${r.repo}" target="_blank" rel="noopener">${r.name}<span class="stars" data-repo="${r.repo}">${starLabel(r.repo)}</span></a>`).join('')}</div>
-    </div>
-  </div>` : `
-  <a class="card skill reveal" href="https://github.com/${s.repo}" target="_blank" rel="noopener">
-    <span class="stars" data-repo="${s.repo}">${starLabel(s.repo)}</span>
-    <div class="cover">${skillArt(s)}</div>
-    <div class="body"><h3>${s.name}</h3><p>${s.desc}</p></div>
-  </a>`).join('');
-
-$('#postList').innerHTML = posts.map(x => tr('posts', x.id, x)).map(p => `
-  <a class="card post reveal" href="${pageURL('post', p.id)}" data-post="${p.id}">
-    <div class="cover">${postArt(p.id)}</div>
-    <div class="body">
-      <div class="meta"><span>#${p.tag}</span><span>${p.date}</span></div>
-      <h3 class="title">${p.title}</h3>
-      <p>${p.summary}</p>
-    </div>
-  </a>`).join('');
-
-$('#jobList').innerHTML = jobs.map(x => tr('jobs', x.name, x)).map((j, i) => `
-  <div class="job reveal">
-    ${buddy(j.prop, i % 2 ? PAPER : RED)}
-    <div><div class="when">${j.when} · ${j.role}</div><h4>${j.name}</h4><p>${j.desc}</p></div>
-  </div>`).join('');
-
-$('#socialList').innerHTML = socials.map(x => tr('socials', x.name, x)).map(s => `
-  <a href="${s.href}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true">${s.icon}</svg>${s.name}</a>`).join('');
-}
-render();
+renderStars();
 $('#year').textContent = new Date().getFullYear();
 
-/* =========================================================
-   D. 首屏互动：透明图片视差 + 点击震动
-   ========================================================= */
-const hero = $('#hero'), heroArt = $('#heroArt');
-/* 血溅效果：随机红色墨点 + 随机拟声词 */
-const SFX = ['ブン!!', 'ギャリギャリ', 'ドッ', 'ヴヴン!', 'ザシュ'];
-function splat(x, y) {
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  const dots = Array.from({ length: 14 }, () => {
-    const a = Math.random() * Math.PI * 2, d = 10 + Math.random() * 55, r = 3 + Math.random() * 10;
-    return `<circle cx="${70 + Math.cos(a) * d}" cy="${70 + Math.sin(a) * d}" r="${r * (1 - d / 90)}"/>`;
-  }).join('');
-  const el = document.createElement('div');
-  el.className = 'splat';
-  el.style.left = x + 'px'; el.style.top = y + 'px';
-  el.innerHTML = `<svg viewBox="0 0 140 140" fill="${RED}"><circle cx="70" cy="70" r="20"/>${dots}</svg><span>${SFX[Math.random() * SFX.length | 0]}</span>`;
-  document.body.appendChild(el);
-  setTimeout(() => el.remove(), 1100);
+// Keep the selected chapter in sync when following links or scrolling to the footer.
+const navLinks = [...document.querySelectorAll('#nav ul a[href*="#"]')];
+const chapters = navLinks.map(link => document.querySelector(link.hash));
+let previousChapter;
+function currentChapter() {
+  const top = document.getElementById('nav').offsetHeight + innerHeight * .22;
+  const bottom = Math.ceil(scrollY + innerHeight) >= document.documentElement.scrollHeight;
+  const active = bottom ? chapters.at(-1) : chapters.findLast(s => s.getBoundingClientRect().top <= top);
+  if (previousChapter === active) return;
+  previousChapter = active;
+  navLinks.forEach((link,i) => {
+    if (chapters[i] === active) link.setAttribute('aria-current','location');
+    else link.removeAttribute('aria-current');
+  });
 }
-
-/* =========================================================
-   E. 导航：当前模块高亮 + 进入视口淡入
-   ========================================================= */
-// Keep anchor offsets and the hero below the wrapped navigation in either language.
-new ResizeObserver(([entry]) => {
-  document.documentElement.style.setProperty('--nav-h', `${entry.target.getBoundingClientRect().height}px`);
-}).observe(document.getElementById('nav'));
-const navLinks = [...document.querySelectorAll('.nav ul a')];
-const spy = new IntersectionObserver(entries => {
-  for (const en of entries) if (en.isIntersecting)
-    navLinks.forEach(a => a.classList.toggle('active', a.hash === '#' + en.target.id && en.target.id !== 'hero'));
-}, { rootMargin: '-45% 0px -50% 0px' });          // 视口中线所在的模块即“当前模块”
-document.querySelectorAll('main > section').forEach(s => spy.observe(s));
-
-const rv = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); rv.unobserve(e.target); } }), { threshold: .12 });
-document.querySelectorAll('.reveal').forEach(el => rv.observe(el));
+for (const event of ['scroll','resize','pageshow']) addEventListener(event, currentChapter, {passive:true});
+currentChapter();
+const more = document.querySelector('.more-projects');
+const summary = more.querySelector('summary');
+const moreLabel = summary.textContent;
+const updateMore = () => {
+  const n = products.length - FEATURED_PROJECT_COUNT;
+  summary.textContent = more.open ? (lang === 'en' ? 'Show fewer projects' : '收起项目') : moreLabel + ' (' + n + ')';
+};
+const collapse = document.createElement('button');
+collapse.type = 'button';
+collapse.className = 'collapse-projects';
+collapse.textContent = lang === 'en' ? 'Show fewer projects ↑' : '收起项目 ↑';
+more.append(collapse);
+collapse.onclick = () => {
+  more.open = false;
+  summary.focus({preventScroll:true});
+  summary.scrollIntoView({block:'center'});
+};
+function revealProject() {
+  const target = document.getElementById(location.hash.slice(1));
+  if (target?.matches('#moreProjectList > .card')) more.open = true;
+}
+revealProject();
+addEventListener('hashchange', revealProject);
+more.addEventListener('toggle', updateMore);
+updateMore();
 
 /* =========================================================
    F. GitHub 星标：加载时拉取，之后每 10 分钟刷新
@@ -1245,17 +1071,17 @@ const transition = fn => (document.startViewTransition && !matchMedia('(prefers-
 const named = (el, on) => { if (!el) return;
   el.querySelector('.cover').style.viewTransitionName = on ? 'hero-cover' : '';
   el.querySelector('.title').style.viewTransitionName = on ? 'hero-title' : ''; };
-const cardOf = c => c && document.querySelector(`[data-${c.kind}="${c.id}"]`);
+const cardOf = c => c && document.querySelector(`[data-${c.kind}="${c.id}"]`)?.closest(".card");
 
 function fillDetail(kind, item) {
   item = tr(kind === 'post' ? 'posts' : 'products', item.id, item);
   if (kind === 'post') {
-    dCover.innerHTML = buddy(item.prop, item.bg);
+    dCover.innerHTML = postArt(item.id, {lang, detail:true});
     dTitle.textContent = item.title;
     $('#dMeta').innerHTML = `<span class="tag red">${item.tag}</span><span>${item.date}</span><span>Powvy</span>`;
     $('#dBody').innerHTML = item.body;
   } else {
-    dCover.innerHTML = productArt(item.id, true);
+    dCover.innerHTML = productArt(item.id, {lang, detail:true});
     dTitle.textContent = item.name;
     $('#dMeta').innerHTML = `<span class="tag red">${item.tag}</span>`;
     $('#dBody').innerHTML = `<p>${item.desc}</p><h2>${t('features')}</h2><ul>${item.features.map(f => `<li>${f}</li>`).join('')}</ul>
@@ -1355,18 +1181,25 @@ function toast(msg) {
 }
 
 /* =========================================================
-   I. 中 / EN 切换：替换静态文字 + 重新渲染卡片 / 详情页
+   I. 中 / EN 切换时保留当前位置
    ========================================================= */
-$('#langBtn').onclick = () => {
+$('#langBtn').onclick = event => {
+  if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+  event.preventDefault();
   const next = lang === 'en' ? 'zh' : 'en';
   try { localStorage.setItem('powvy-lang', next); } catch (e) {}
-  location.href = new URL((next === 'en' ? 'en/' : './') + location.hash, document.baseURI).href;
+  const card = [...document.querySelectorAll('.card[id]')].find(el => {
+    const {top, bottom} = el.getBoundingClientRect();
+    return top < innerHeight * .4 && bottom > innerHeight * .4;
+  });
+  const anchor = card ? '#' + card.id : previousChapter ? '#' + previousChapter.id : '';
+  location.href = new URL((next === 'en' ? 'en/' : './') + anchor, document.baseURI).href;
 };
 
 route();   // 直接打开分享链接（带 #/post/xxx）时首屏就进入详情
 </script>
 <script src="assets/vendor/gsap.min.js" defer></script>
-<script src="assets/preview-motion.js?v=20261126-2" defer></script>
-<script src="assets/chat.js?v=20261126-2" defer></script>
+<script src="assets/preview-motion.js" defer></script>
+<script src="assets/chat.js" defer></script>
 </body>
 </html>

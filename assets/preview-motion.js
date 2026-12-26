@@ -2,17 +2,30 @@
 (() => {
   const art = document.querySelector('#heroArt');
   if (!art) return;
+  const image = art.querySelector('img');
   const en = document.documentElement.lang === 'en';
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const button = document.createElement('button');
   button.type = 'button';
   button.className = 'motion-toggle';
-  art.after(button);
+  const controls = document.createElement('div');
+  const hint = document.createElement('span');
+  controls.className = 'saw-controls';
+  controls.append(hint, button);
+  document.querySelector('.art-actions').prepend(controls);
+  const label = en ? 'Tap to rev' : '点击插画加速';
+  function showRev(active) {
+    controls.classList.toggle('boost', active);
+    hint.textContent = active ? (en ? 'Revving ×4' : '正在加速 ×4') : label;
+  }
   let paused = reduced.matches, visible = true, rev;
   const speed = {rate: 1};
-  const animations = () => [...document.querySelectorAll('.chain-tooth')].flatMap(el => el.getAnimations());
+  const animations = () => art.getAnimations({subtree:true});
   function sync() {
-    const stopped = paused || !visible || document.hidden;
+    const ready = image.complete && image.naturalWidth > 0;
+    const retry = art.querySelector('.saw-art').dataset.failed;
+    art.classList.toggle('ready', ready);
+    const stopped = !ready || paused || !visible || document.hidden;
     if (stopped && rev) {
       rev.kill();
       rev = undefined;
@@ -20,30 +33,49 @@
       updateSpeed();
     }
     animations().forEach(animation => stopped ? animation.pause() : animation.play());
-    button.hidden = reduced.matches;
-    art.disabled = paused || reduced.matches;
-    button.textContent = paused ? (en ? 'Play chainsaws' : '播放电锯动画') : (en ? 'Pause chainsaws' : '暂停电锯动画');
+    controls.hidden = !ready || reduced.matches;
+    hint.hidden = paused;
+    if (!rev) showRev(false);
+    const action = retry || (ready && !paused ? label : '');
+    art.setAttribute('aria-label', action ? image.alt + ' · ' + action : image.alt);
+    button.dataset.paused = String(paused);
+    art.disabled = !retry && (!ready || paused || reduced.matches);
+    button.textContent = paused ? (en ? 'Play chainsaws' : '播放电锯') : (en ? 'Pause' : '暂停');
   }
   function updateSpeed() { animations().forEach(a => a.updatePlaybackRate(speed.rate)); }
   button.addEventListener('click', () => { paused = !paused; sync(); });
   reduced.addEventListener('change', () => { paused = reduced.matches; sync(); });
+  image.addEventListener('load', sync);
+  image.addEventListener('error', sync);
   document.addEventListener('visibilitychange', sync);
   const observer = new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; sync(); });
   observer.observe(art);
   art.addEventListener('click', () => {
-    if (paused || !visible || reduced.matches || !window.gsap) return;
+    if (!art.classList.contains('ready') || paused || !visible || reduced.matches) return;
     rev?.kill();
-    rev = gsap.timeline().to(speed, {rate:4,duration:.18,ease:'power2.out',onUpdate:updateSpeed})
+    showRev(true);
+    if (!window.gsap) {
+      speed.rate = 4;
+      updateSpeed();
+      const timer = setTimeout(() => {
+        rev = undefined;
+        speed.rate = 1;
+        updateSpeed();
+        showRev(false);
+      }, 1000);
+      rev = {kill: () => clearTimeout(timer)};
+      return;
+    }
+    rev = gsap.timeline({onComplete: () => { rev = undefined; showRev(false); }}).to(speed, {rate:4,duration:.18,ease:'power2.out',onUpdate:updateSpeed})
       .to(speed,{rate:1,duration:1.1,ease:'power2.inOut',onUpdate:updateSpeed},'+=.35');
   });
   sync();
   if (!window.gsap) return;
   const media = gsap.matchMedia();
   media.add('(prefers-reduced-motion: no-preference)', () => {
-    gsap.timeline({defaults:{duration:.65,ease:'power3.out',clearProps:'transform,opacity'}})
-      .from('.hero h1 > *',{y:24,opacity:0,stagger:.09})
-      .from('.hero p, .hero-actions',{y:14,opacity:0,stagger:.08},'-.35')
-      .from('.hero .art',{y:20,opacity:0,duration:.85},.18);
+    gsap.from('.byline, .hero h1 > *, .hero-actions', {
+      y:14, stagger:.045, duration:.42, ease:'power3.out', clearProps:'transform'
+    });
 
     const chapters = new IntersectionObserver((entries) => {
       for (const {target, isIntersecting} of entries) {

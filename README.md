@@ -15,7 +15,7 @@ I deploy AI support for product businesses: it answers product questions, captur
 Lucas（Powvy）的中英双语个人网站，采用漫画墨线、网点纸和黑红配色。
 
 - **产品与开源**：AI 工具、学习应用、企业网站及公开 GitHub 仓库。
-- **项目文章**：Power、Powy、Restar Solar 和 A-Level Survival Bureau 的介绍。
+- **项目文章**：Power、Powvy Habit、Restar Solar 和 A-Level Survival Bureau 的介绍。
 - **关于我**：个人简介、学习与项目经历；社交入口目前仅保留 GitHub。
 - 支持中英切换、项目与文章详情、保存和分享；星标请求失败时显示兜底状态。
 
@@ -33,18 +33,18 @@ python3 -m http.server 8765 --bind 127.0.0.1
 
 ### 文件与部署
 
-- `index.html`：页面、内联 CSS、原生 JavaScript 及中英双语内容。
-- `hero.png`：首屏透明插画。
-- `csm.png`：“关于我”透明插画。
+- `index.html` 保存中英文内容，`scripts/home-cards.js` 生成首页卡片。修改后按下文的构建步骤更新静态页面。
+- `assets/site.css` 与 `assets/nav.js` 管理全站导航、配色和本地字体。
+- `assets/hero.webp`、`assets/portrait.webp`、`assets/pochita.webp` 分别用于首屏、关于我和联系区。Credit 插画位于 `credit/power.webp`。
 
-GitHub Pages 从 `main` 分支根目录发布，推送后自动更新。图片使用相对路径，部署时需与 HTML 一起保留。字体与 GitHub 星标需要联网；前端不包含 GitHub token。
+GitHub Pages 从 `main` 分支根目录发布。字体随网站提供，GitHub 星标需要联网，前端不包含 GitHub token。
 
 ## English
 
 Lucas (Powvy)'s bilingual personal website, with manga-inspired ink lines, halftone textures and a black-and-red palette.
 
 - **Products and open source:** AI tools, study apps, company websites and public GitHub repositories.
-- **Project articles:** introductions to Power, Powy, Restar Solar and A-Level Survival Bureau.
+- **Project articles:** introductions to Power, Powvy Habit, Restar Solar and A-Level Survival Bureau.
 - **About:** a short biography, education and project experience. GitHub is currently the only social link.
 - Chinese/English switching, product and article details, saving and sharing, and a fallback when GitHub star counts are unavailable.
 
@@ -62,17 +62,17 @@ Open [the local page](http://127.0.0.1:8765/). Press `Ctrl+C` to stop the server
 
 ### Files and deployment
 
-- `index.html`: the page, inline CSS, vanilla JavaScript and bilingual content.
-- `hero.png`: transparent hero illustration.
-- `csm.png`: transparent illustration in the About section.
+- `index.html` holds the bilingual content. After editing, run the build below to regenerate the cards from `scripts/home-cards.js` and the static pages.
+- `assets/site.css` and `assets/nav.js` provide the shared navigation, colors and local fonts.
+- `assets/hero.webp`, `assets/portrait.webp` and `assets/pochita.webp` appear on the cover, About and Contact sections. The Credit illustration lives in `credit/power.webp`.
 
-GitHub Pages publishes from the root of `main` and updates after a push. Keep the images alongside the HTML so relative paths work. Fonts and GitHub star counts need an internet connection; no GitHub token is included in the frontend.
+GitHub Pages publishes from the root of `main`. GitHub star counts require an internet connection. The browser uses no GitHub token.
 
 ## Website AI chat / 网站 AI 聊天
 
-The Contact section and floating chat button open a bilingual AI assistant using public project information. It follows the site language and links to the existing WhatsApp contact for a human reply. It does not send messages on Lucas’s behalf.
+The Contact section and the chat button in the navigation bar open a bilingual AI assistant using public project information. It follows the site language and links to the existing WhatsApp contact for a human reply. It does not send messages on Lucas’s behalf.
 
-「交流」和悬浮聊天入口已接入中英双语 AI 助手，只使用公开项目资料；需要本人回复时引导至 WhatsApp，不自动转发聊天。服务配置、限流和测试方法见 [chat-api/README.md](chat-api/README.md)。
+「联系」和导航栏里的聊天按钮已接入中英双语 AI 助手，只使用公开项目资料；需要本人回复时引导至 WhatsApp，不自动转发聊天。服务配置、限流和测试方法见 [chat-api/README.md](chat-api/README.md)。
 
 ### 访客留言 / Visitor messages
 
@@ -100,8 +100,26 @@ node --test tests/seo-metadata.test.mjs
 
 项目与文章静态页面 / Static detail pages
 
-`python3 scripts/build-seo.py` 从首页数据生成 16 个项目、4 篇文章的中英文独立页面，并更新包含 44 个网址的网站地图。修改内容后请重新运行。
+`python3 scripts/build-seo.py` 从首页数据生成项目和文章的中英文独立页面，同时更新网站地图。修改内容后请重新运行。
 
 The build generates bilingual static project and article pages from the homepage data, including canonical URLs, language alternatives and sharing metadata. Run it after content changes.
 
 精选工具 / Useful tools: `/tools/` and `/en/tools/`. Edit the bilingual entries in `scripts/tools_pages.py`, then run `python3 scripts/build-seo.py`. Each entry links to its official site; descriptions do not claim personal testing. The sitemap now includes 46 URLs.
+
+### 界面测试 / UI tests
+
+安装项目依赖后，保持本地预览运行。在另一个终端使用相同的端口。测试在独立浏览器中运行，模拟剪贴板和用量接口，不发送真实消息。
+
+With the dependencies installed and the preview running, use the same port in a second terminal. Tests use an isolated browser with a simulated clipboard and usage feed. No messages are sent.
+
+```sh
+export POWVY_TEST_ORIGIN=http://127.0.0.1:8765
+node tests/project-access.mjs
+node tests/site-ui.mjs
+node tests/pictures.mjs
+node tests/mobile-images.mjs
+```
+
+更换插画或项目截图后，用安装了 `cwebp` 的环境运行 `node scripts/build-mobile-images.mjs`，更新手机图和弱网预览。日常预览不需要重新生成。
+
+After replacing artwork or screenshots, run `node scripts/build-mobile-images.mjs` with `cwebp` installed to refresh the mobile images and embedded previews. Regular local previews use the checked-in files.

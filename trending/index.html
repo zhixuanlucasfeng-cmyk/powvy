@@ -24,222 +24,24 @@
 <link rel="icon" type="image/png" sizes="192x192" href="../favicon.png?v=2">
 <link rel="apple-touch-icon" href="../favicon.png?v=2">
 <meta name="claude:viewport-fit-sides" content="cover">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=ZCOOL+QingKe+HuangYou&display=swap">
-<style>
-/* Layout: manga page in the Powvy site style — ink nav bar, speed-line hero, one tilted panel per repo */
-:root {
-  --ink: #0d0d0d; --red: #d7261e; --orange: #f07a22; --paper: #efeae0; --white: #fff; --muted: #4a4a4a;
-  --display: "Dela Gothic One", "ZCOOL QingKe HuangYou", sans-serif;
-  --cn: "ZCOOL QingKe HuangYou", "Dela Gothic One", sans-serif;
-  --font: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
-  --tone: radial-gradient(rgba(0,0,0,.13) 1px, transparent 1.5px) 0 0/6px 6px;
-  --tone-w: radial-gradient(rgba(255,255,255,.12) 1px, transparent 1.5px) 0 0/6px 6px;
-  color-scheme: light;
-}
-* { box-sizing: border-box; margin: 0; }
-body { font-family: var(--font); color: var(--ink); background: var(--tone), var(--paper); line-height: 1.65; -webkit-font-smoothing: antialiased; }
-a { color: inherit; }
-:focus-visible { outline: 3px solid var(--red); outline-offset: 3px; }
-::selection { background: var(--red); color: #fff; }
-.wrap { max-width: 1120px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/trending.css">
+<script src="../assets/nav.js" defer></script>
+<script src="../assets/pictures.js" defer></script>
+<link rel="stylesheet" href="../assets/chat.css"><script src="../assets/chat.js" defer></script>
 
-/* Shared Powvy navigation: Trending is a section of the personal site. */
-.nav { position: sticky; top: 0; z-index: 50; background: var(--ink); color: #fff; border-bottom: 4px solid var(--red); }
-.nav .wrap { min-height: 56px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
-.logo { flex: none; font-family: var(--display); font-size: 24px; letter-spacing: .02em; text-decoration: none; }
-.logo span { color: var(--red); }
-.nav-r { display: flex; align-items: center; gap: 10px; min-width: 0; }
-.nav ul { display: flex; min-width: 0; gap: 2px; list-style: none; padding: 0; overflow-x: auto; scrollbar-width: none; }
-.nav ul a { display: block; padding: 4px 14px; font-family: var(--cn); font-size: 19px; color: #bbb; white-space: nowrap; text-decoration: none; }
-.nav ul a:hover { color: #fff; }
-.nav ul a[aria-current] { background: var(--red); color: #fff; transform: skew(-12deg); }
-.lang { flex: none; border: 2px solid #fff; color: #fff; background: none; font: 900 14px var(--font); padding: 2px 10px; cursor: pointer; }
-.lang:hover { background: var(--red); }
-.date { display: inline-block; margin-bottom: 20px; font: 700 13px var(--font); border: 2px solid var(--ink); background: var(--paper); padding: 3px 10px; }
-@media (max-width: 640px) {
-  .nav .wrap { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px 12px; padding-top: 8px; padding-bottom: 6px; }
-  .nav-r { display: contents; }
-  .nav ul { grid-column: 1 / -1; grid-row: 2; flex-wrap: wrap; overflow: visible; }
-  .nav ul a { padding: 4px 9px; font-size: 17px; }
-  .lang { grid-column: 2; grid-row: 1; }
-}
-
-/* hero with speed lines */
-.hero { position: relative; overflow: hidden; border-bottom: 6px solid var(--ink); padding-block: 44px 40px; }
-.hero::before { content: ""; position: absolute; inset: -20%; pointer-events: none;
-  background: repeating-conic-gradient(from 0deg at 75% 50%, var(--ink) 0deg .5deg, transparent .5deg 4.5deg);
-  -webkit-mask: radial-gradient(circle at 75% 50%, transparent 20%, #000 64%); mask: radial-gradient(circle at 75% 50%, transparent 20%, #000 64%); opacity: .14; }
-.hero .wrap { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 32px; align-items: center; }
-.hero h1 { font-family: var(--display); font-weight: 400; font-size: clamp(44px, 7vw, 92px); line-height: .98; transform: rotate(-2deg); text-wrap: balance; }
-.hero h1 em { font-style: normal; color: var(--red); -webkit-text-stroke: 2px var(--ink); text-shadow: 5px 5px 0 var(--ink); }
-.bubble { margin-top: 26px; max-width: 30em; background: #fff; border: 3px solid var(--ink); padding: 12px 16px; position: relative; font-size: 15.5px; }
-.bubble::after { content: ""; position: absolute; left: 36px; top: -14px; width: 22px; height: 14px; background: #fff; border: 3px solid var(--ink); border-bottom: 0; clip-path: polygon(0 100%, 30% 0, 100% 100%); }
-.stats { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 22px; }
-.stat { background: #fff; border: 3px solid var(--ink); padding: 6px 16px 4px; box-shadow: 5px 5px 0 var(--ink); rotate: -1deg; }
-.stat:nth-child(2) { rotate: .8deg; }
-.stat b { display: block; font-family: var(--display); font-weight: 400; font-size: 26px; line-height: 1.1; font-variant-numeric: tabular-nums; }
-.stat:first-child b { color: var(--red); }
-.stat span { font-size: 12px; font-weight: 800; color: var(--muted); }
-.panel { position: relative; background: #fff; border: 4px solid var(--ink); box-shadow: 10px 10px 0 var(--red); padding: 16px 14px 8px; }
-.panel h2 { font-family: var(--cn); font-weight: 400; font-size: 24px; line-height: 1; margin: 0 0 6px 4px; }
-.panel svg { display: block; width: 100%; height: auto; }
-.sfx { position: absolute; font-family: var(--display); color: var(--red); -webkit-text-stroke: 2px var(--ink); text-shadow: 4px 4px 0 var(--ink); pointer-events: none; line-height: 1; }
-.sfx.a { top: -26px; right: -8px; font-size: clamp(30px, 4vw, 46px); transform: rotate(10deg); }
-
-/* toolbar */
-.toolbar { margin-block: 34px 26px; display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: center; background: var(--ink); color: #fff; padding: 12px 16px; border-left: 8px solid var(--red); }
-.toolbar label { display: inline-flex; align-items: center; gap: 8px; font-family: var(--cn); font-size: 19px; cursor: pointer; white-space: nowrap; }
-.toolbar .search { flex: 1 1 220px; min-width: 0; }
-input[type=search], select { font: 700 15px var(--font); color: var(--ink); background: #fff; border: 3px solid #fff; padding: 5px 10px; border-radius: 0; width: 100%; }
-select { width: auto; cursor: pointer; }
-.box { appearance: none; -webkit-appearance: none; width: 22px; height: 22px; flex: none; border: 3px solid #fff; background: transparent; cursor: pointer; display: grid; place-items: center; transform: skew(-8deg); }
-.box:checked { background: var(--red); }
-.box:checked::after { content: "✕"; color: #fff; font: 900 14px/1 var(--font); }
-/* AI news / GitHub switch: [data-gh] and [data-news] only show in their own mode */
-body.news [data-gh], body:not(.news) [data-news] { display: none !important; }
-.modes { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 22px; }
-.modes button { font: 400 22px var(--display); color: var(--ink); background: #fff; border: 3px solid var(--ink); padding: 4px 18px 2px; cursor: pointer; transform: skew(-8deg); transition: transform .15s, box-shadow .15s; }
-.modes button[aria-pressed=true] { background: var(--ink); color: #fff; box-shadow: 5px 5px 0 var(--red); }
-.modes button:hover { transform: skew(-8deg) translateY(-2px); }
-.brief { list-style: none; padding: 4px 4px 8px; counter-reset: b; display: grid; gap: 10px; }
-.brief li { counter-increment: b; display: grid; grid-template-columns: 34px minmax(0, 1fr) auto; gap: 10px; align-items: baseline; border-bottom: 2px dashed rgba(0,0,0,.18); padding-bottom: 8px; }
-.brief li::before { content: counter(b); font: 400 24px/1 var(--display); color: var(--red); -webkit-text-stroke: 1px var(--ink); }
-.brief a { font-weight: 800; font-size: 15px; line-height: 1.4; text-decoration: none; }
-.brief a:hover { color: var(--red); }
-.brief b { font: 400 15px var(--display); font-variant-numeric: tabular-nums; }
-.why { margin-top: 10px; border-left: 4px solid var(--red); padding-left: 10px; font-size: 14.5px; }
-.why b { font-family: var(--cn); font-weight: 400; font-size: 17px; margin-right: 6px; }
-.srcs { margin-top: 10px; font-size: 13px; color: var(--muted); }
-.srcs a { font-weight: 800; color: var(--ink); }
-.srcs a:hover { color: var(--red); }
-.heat { font: 400 20px var(--display); }
-.heat small { font: 800 12px var(--font); color: var(--muted); display: block; }
-.tabs { display: flex; flex-wrap: wrap; gap: 0; }
-.tabs button { font: 400 19px var(--cn); color: #fff; background: none; border: 3px solid #fff; padding: 3px 14px; cursor: pointer; }
-.tabs button + button { border-left: 0; }
-.tabs button[aria-pressed=true] { background: var(--red); }
-.chips { display: flex; flex-wrap: wrap; gap: 8px; margin: -12px 0 26px; }
-.chip { font: 800 13.5px var(--font); border: 2px solid var(--ink); background: #fff; color: var(--ink); padding: 2px 10px; cursor: pointer; }
-.chip b { font-family: var(--display); font-weight: 400; color: var(--red); margin-left: 4px; }
-.chip[aria-pressed=true] { background: var(--ink); color: #fff; transform: skew(-8deg); }
-.card .box { border-color: var(--ink); background: #fff; }
-.card .box:checked { background: var(--red); }
-
-/* cards = manga panels */
-.list { display: grid; gap: 30px; }
-.card { --r: -.5deg; display: grid; grid-template-columns: 96px minmax(0, 1fr) 240px; gap: 10px 24px; background: #fff; border: 3px solid var(--ink); padding: 20px 22px; rotate: var(--r); transition: rotate .15s, transform .15s, box-shadow .15s; }
-.card:nth-child(even) { --r: .45deg; }
-.card:nth-child(3n) { --r: -.2deg; }
-.card:hover { rotate: 0deg; transform: translateY(-5px); box-shadow: 8px 8px 0 var(--red), 8px 8px 0 3px var(--ink); }
-.card.picked { box-shadow: 8px 8px 0 var(--red), 8px 8px 0 3px var(--ink); }
-.rankbox { position: relative; width: 96px; height: 96px; border: 3px solid var(--ink); background: var(--tone), var(--paper); display: grid; place-items: center; overflow: hidden; }
-.rankbox::before { content: ""; position: absolute; inset: -30%; background: repeating-conic-gradient(var(--ink) 0deg .6deg, transparent .6deg 7deg); opacity: .22; -webkit-mask: radial-gradient(circle, transparent 28%, #000 70%); mask: radial-gradient(circle, transparent 28%, #000 70%); }
-.rankbox b { position: relative; font-family: var(--display); font-weight: 400; font-size: 42px; line-height: 1; color: #fff; -webkit-text-stroke: 2px var(--ink); text-shadow: 3px 3px 0 var(--ink); }
-.rankbox.top b { color: var(--red); }
-.rankbox small { position: absolute; top: 4px; left: 6px; font-family: var(--display); font-size: 10px; letter-spacing: .1em; }
-.main { min-width: 0; }
-.title a { font-family: var(--display); font-weight: 400; font-size: 23px; line-height: 1.2; text-decoration: none; overflow-wrap: anywhere; }
-.title a .owner { color: var(--muted); font-size: .72em; }
-.title a:hover { color: var(--red); }
-.desc { margin: 4px 0 10px; color: var(--muted); font-size: 14.5px; overflow-wrap: anywhere; }
-.tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
-.tag { max-width: 100%; overflow-wrap: anywhere; display: inline-block; border: 2px solid var(--ink); padding: 0 9px; font-size: 12.5px; font-weight: 800; background: #fff; white-space: normal; }
-.tag.red { background: var(--red); color: #fff; transform: skew(-10deg); font-variant-numeric: tabular-nums; }
-.tag.ink { background: var(--ink); color: #fff; }
-.tag.orange { background: var(--orange); }
-dl.facts { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 6px 14px; }
-dl.facts dt { font-family: var(--cn); font-size: 18px; line-height: 1.4; white-space: nowrap; }
-dl.facts dt::before { content: "■ "; color: var(--red); font-size: .7em; vertical-align: 2px; }
-dl.facts dd { font-size: 14.5px; overflow-wrap: anywhere; }
-dl.facts ul { padding-left: 1.2em; }
-dl.facts li::marker { color: var(--red); font-weight: 900; }
-dl.facts dd.warn { border-left: 4px solid var(--red); padding-left: 10px; }
-dl.facts dd.warn ul { padding-left: 1em; }
-code { font: 700 13px ui-monospace, "SF Mono", Menlo, monospace; background: var(--paper); border: 1px solid #ccc; padding: 0 5px; }
-
-.side { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
-.score { display: flex; align-items: center; gap: 12px; }
-.score .big { background: var(--red); border: 3px solid var(--ink); padding: 4px 14px 2px; transform: skew(-10deg); box-shadow: 4px 4px 0 var(--ink); }
-.score .big b { display: block; font-family: var(--display); font-weight: 400; font-size: 34px; line-height: 1; color: #fff; -webkit-text-stroke: 1.5px var(--ink); font-variant-numeric: tabular-nums; }
-.score small { display: block; font-size: 12px; font-weight: 800; color: var(--muted); }
-.score .pushed { font-family: var(--display); font-size: 13px; font-variant-numeric: tabular-nums; }
-.bars svg { width: 100%; height: auto; display: block; }
-.pick { align-self: flex-start; display: inline-flex; align-items: center; gap: 8px; font-family: var(--cn); font-size: 19px; cursor: pointer; }
-
-/* excluded + footer */
-details.excl { margin-top: 44px; background: var(--tone-w), var(--ink); color: #fff; border: 3px solid var(--ink); padding: 16px 20px; }
-details.excl summary { cursor: pointer; font-family: var(--cn); font-size: 24px; list-style: none; }
-details.excl summary::-webkit-details-marker { display: none; }
-details.excl summary::before { content: "▶ "; color: var(--red); font-size: .7em; }
-details.excl[open] summary::before { content: "▼ "; }
-.excl-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 290px), 1fr)); gap: 8px 20px; margin-top: 14px; }
-.excl-grid div { font-size: 13px; overflow-wrap: anywhere; }
-.excl-grid a { font-weight: 800; }
-.excl-grid a:hover { color: var(--red); }
-.excl-grid span { color: #bbb; }
-details.how { margin-top: 20px; background: #fff; color: var(--ink); box-shadow: 8px 8px 0 var(--red); }
-/* Orca-style feature rows: pitch + link on the left, a visual on the right */
-.how-tag { margin: 14px 0 6px; text-align: center; }
-.how-tag strong { display: block; font-family: var(--display); font-weight: 400; font-size: clamp(22px, 3vw, 30px); line-height: 1.2; text-wrap: balance; }
-.how-tag p { color: var(--muted); font-size: 14.5px; max-width: 40em; margin: 6px auto 0; }
-.how-tag a.go { display: inline-block; margin-top: 10px; font-family: var(--cn); font-size: 20px; text-decoration: underline 3px var(--red); text-underline-offset: 4px; }
-.how-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px 32px; align-items: center; padding-block: 22px; border-top: 2px dashed rgba(0,0,0,.18); }
-.how-row h3 { font-family: var(--display); font-weight: 400; font-size: 22px; line-height: 1.2; margin-bottom: 6px; }
-.how-row p { font-size: 14.5px; }
-.how-row a.doc { display: inline-block; margin-top: 8px; font-weight: 800; font-size: 14px; }
-.how-row a.doc:hover { color: var(--red); }
-.how-row b { color: var(--red); }
-.viz { background: var(--tone), var(--paper); border: 3px solid var(--ink); box-shadow: 6px 6px 0 var(--ink); padding: 16px; display: grid; gap: 8px; font-size: 13px; font-weight: 800; }
-.viz .step { display: grid; grid-template-columns: 74px minmax(0, 1fr); gap: 10px; align-items: center; background: #fff; border: 2px solid var(--ink); padding: 6px 10px; }
-.viz .step b, .viz .big { font: 400 20px var(--display); color: var(--red); font-variant-numeric: tabular-nums; }
-.viz .arrow { text-align: center; font: 400 16px/1 var(--display); }
-.viz .funnel { margin-inline: auto; background: var(--ink); color: #fff; border: 2px solid var(--ink); padding: 6px 12px; display: flex; justify-content: space-between; gap: 12px; }
-.viz .funnel b { font: 400 18px var(--display); color: #fff; }
-.viz .funnel:last-child { background: var(--red); }
-.viz .stack { display: flex; height: 40px; border: 3px solid var(--ink); }
-.viz .stack span { display: grid; place-items: center; color: #fff; border-right: 3px solid var(--ink); font: 400 15px var(--display); }
-.viz .stack span:last-child { border-right: 0; }
-.viz .legend { display: flex; justify-content: space-around; flex-wrap: wrap; gap: 4px 10px; }
-.viz .srcs-in { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; }
-.viz .srcs-in span { background: #fff; border: 2px solid var(--ink); padding: 0 8px; }
-.viz .event { display: flex; justify-content: space-between; align-items: center; gap: 10px; background: #fff; border: 3px solid var(--ink); padding: 8px 12px; }
-@media (max-width: 760px) { .how-row { grid-template-columns: minmax(0, 1fr); } }
-footer { margin-top: 56px; background: var(--tone), var(--red); border-top: 6px solid var(--ink); padding-block: 36px 40px; }
-footer .wrap { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; justify-content: space-between; }
-footer .big { font-family: var(--display); font-size: clamp(30px, 5vw, 54px); line-height: 1; color: #fff; -webkit-text-stroke: 2px var(--ink); text-shadow: 5px 5px 0 var(--ink); transform: rotate(-1.5deg); }
-footer small { display: block; font-weight: 800; margin-top: 10px; }
-.btn { display: inline-flex; align-items: center; gap: 6px; border: 3px solid var(--ink); padding: 5px 16px; font-family: var(--cn); font-size: 19px; background: var(--ink); color: #fff; cursor: pointer; transition: background .15s, transform .15s; }
-.btn:hover { background: #fff; color: var(--ink); transform: skew(-8deg); }
-.empty { text-align: center; padding: 36px; font-family: var(--cn); font-size: 22px; background: #fff; border: 3px dashed var(--ink); }
-
-@media (max-width: 880px) {
-  .hero .wrap { grid-template-columns: minmax(0, 1fr); }
-  .card { grid-template-columns: 72px minmax(0, 1fr); }
-  .rankbox { width: 72px; height: 72px; }
-  .rankbox b { font-size: 32px; }
-  .side { grid-column: 1 / -1; flex-direction: row; flex-wrap: wrap; align-items: center; gap: 12px 20px; }
-  .bars { flex: 1 1 230px; }
-}
-@media (max-width: 480px) {
-  .card { padding: 16px 14px; }
-  dl.facts { grid-template-columns: minmax(0, 1fr); }
-  .nav .date { font-size: 11px; }
-}
-@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
-</style>
-
-<nav class="nav"><div class="wrap">
-  <a class="logo" href="../" aria-label="Powvy · Home / 首页">POWVY<span>!</span></a>
-  <div class="nav-r"><ul>
-    <li><a href="../#products" data-i18n="nav1">产品</a></li>
-    <li><a href="../#skills" data-i18n="nav2">开源</a></li>
-    <li><a href="../#articles" data-i18n="nav3">文章</a></li>
-    <li><a href="../#about" data-i18n="nav4">关于我</a></li>
-    <li><a href="../#contact" data-i18n="nav5">交流</a></li>
-    <li><a href="./" data-i18n="nav6" aria-current="page">热榜</a></li>
-  </ul><button class="lang" id="lang" type="button" aria-label="切换语言 / Switch language"></button></div>
+<nav class="mast" data-localize aria-label="主导航"><div class="mast-inner">
+  <a class="mast-logo" href="/">POWVY<span>!</span></a>
+  <div class="mast-actions"><ul>
+    <li><a href="/#products">项目</a></li>
+    <li><a href="/#skills">开源</a></li>
+    <li><a href="/#articles">文章</a></li>
+    <li><a href="/#about">关于我</a></li>
+    <li><a href="/#contact">联系</a></li>
+    <li><a href="/trending/" data-trend aria-current="page">热榜</a></li>
+    <li><a href="/tools/" data-tools>精选工具</a></li>
+    <li><a href="/credit/">Credit</a></li>
+  </ul><button class="lang" id="lang" type="button" aria-label="切换语言 / Switch language">EN</button></div>
 </div></nav>
 
 <section class="hero">
@@ -252,7 +54,7 @@ footer small { display: block; font-weight: 800; margin-top: 10px; }
       <div class="stats" id="stats"></div>
     </div>
     <div class="panel">
-      <span class="sfx a">ドン!</span>
+      <span class="sfx a" aria-hidden="true">ドン!</span>
       <h2 id="chart"></h2>
       <svg id="overview" data-gh viewBox="0 0 560 250" role="img" aria-label="各项目综合分柱状图"></svg>
       <ol class="brief" id="brief" data-news></ol>
@@ -269,6 +71,7 @@ footer small { display: block; font-weight: 800; margin-top: 10px; }
     <label><span data-i18n="day">日期</span> <select id="day" aria-label="Day"></select></label>
     <label data-gh><input type="checkbox" class="box" id="f-picked"> <span data-i18n="picked">只看我挑的</span></label>
   </div>
+  <p id="day-status" role="status"></p>
   <div class="chips" id="cats" data-gh></div>
 
   <main class="list" id="list"></main>
@@ -287,7 +90,9 @@ footer small { display: block; font-weight: 800; margin-top: 10px; }
 <footer>
   <div class="wrap">
     <div><div class="big" data-i18n="big">挑一个，开干!</div><small id="rule"></small><small id="credit"></small></div>
-    <button class="btn" id="copy" type="button">复制结构化 JSON</button>
+    <div class="foot-actions"><button class="btn" id="copy" type="button">复制结构化 JSON</button>
+      <a class="btn" id="home" href="/">返回首页 ↑</a></div>
+    <textarea id="fallback" readonly hidden aria-label="JSON"></textarea>
   </div>
 </footer>
 
@@ -313,8 +118,8 @@ const fmt = n => n >= 1000 ? (n / 1000).toFixed(n >= 100000 ? 0 : 1) + "k" : Str
 let lang = "zh";
 try { lang = localStorage.getItem("powvy-lang") || (navigator.language.startsWith("zh") ? "zh" : "en"); } catch {}
 const T = {
-  zh: { nav1: "产品", nav2: "开源", nav3: "文章", nav4: "关于我", nav5: "交流", nav6: "热榜", h1: "今日 GitHub<br><em>热门</em>速报", chart: "综合分 Top 15", search: "搜索名称、类型、技术栈…", zh: "中文榜", picked: "只看我挑的",
-    o1: "综合分排名", o2: "新增 Star 排名", day: "日期", allCats: "全部", allLangs: "全部语言", loadErr: "这一天的数据加载失败", big: "挑一个，开干!", copy: "复制结构化 JSON", copied: "已复制 ✓", selected: "已选中，按 ⌘C 复制",
+  zh: { h1: "今日 GitHub<br><em>热门</em>速报", chart: "综合分 Top 15", search: "搜索名称、类型、技术栈…", zh: "中文榜", picked: "只看我挑的",
+    o1: "综合分排名", o2: "新增 Star 排名", day: "日期", allCats: "全部", allLangs: "全部语言", loadErr: "加载失败，已保留原来的榜单。请重新选择日期。", big: "挑一个，开干!", copy: "复制结构化 JSON", copied: "已复制 ✓", selected: "已选中，按 ⌘C 复制",
     today: "今日", stack: "技术栈", usage: "怎么用", hl: "亮点", warn: "注意", meta: "综合分 · 最近提交", pick: "挑这个", empty: "……什么都没有。换个筛选条件试试。",
     lede: (t, n, m) => `扫了全语言榜、中文榜和各语言榜共 ${t} 个项目，今日新增不足 ${m} 星、一年没更新、合集教程类全部砍掉，剩下 ${n} 个，读完 README 打分分类。`,
     stats: ["入选", "被砍", "单日最高"], excl: n => `被砍掉的 ${n} 个项目`, dims: ["受欢迎", "活跃度", "易用性", "传播性"],
@@ -325,8 +130,8 @@ const T = {
     ruleN: "精选分 0–100 = 份量、增量、证据、共振、可用性，按事件类型加权；热度 = 报道它的独立来源数", noNews: "这一天还没有 AI 热点。",
     credit: "AI 热点的信源和评分标准参考了开源项目 ",
     how: "这页是怎么做出来的" },
-  en: { nav1: "Products", nav2: "Open Source", nav3: "Writing", nav4: "About", nav5: "Contact", nav6: "Trending", h1: "GitHub<br><em>Trending</em> Today", chart: "Overall score · top 15", search: "Search name, type, stack…", zh: "Chinese", picked: "My picks only",
-    o1: "Overall ranking", o2: "Stars gained ranking", day: "Day", allCats: "All", allLangs: "All languages", loadErr: "Couldn't load that day", big: "Pick one. Ship it!", copy: "Copy JSON", copied: "Copied ✓", selected: "Selected, press ⌘C",
+  en: { h1: "GitHub<br><em>Trending</em> Today", chart: "Overall score · top 15", search: "Search name, type, stack…", zh: "Chinese", picked: "My picks only",
+    o1: "Overall ranking", o2: "Stars gained ranking", day: "Day", allCats: "All", allLangs: "All languages", loadErr: "Couldn't load that date. The previous list is still here. Select a date to retry.", big: "Pick one. Ship it!", copy: "Copy JSON", copied: "Copied ✓", selected: "Selected, press ⌘C",
     today: "today", stack: "Stack", usage: "How to use", hl: "Highlights", warn: "Watch out", meta: "Overall · last push", pick: "Pick this", empty: "…nothing here. Try another filter.",
     lede: (t, n, m) => `Scanned ${t} repos from the all-language, Chinese and per-language boards. Dropped anything under ${m} stars today, stale for a year, or just a collection or tutorial. ${n} left, scored and sorted from their READMEs.`,
     stats: ["picked", "cut", "top day"], excl: n => `${n} repos that got cut`, dims: ["Popular", "Active", "Easy", "Viral"],
@@ -469,7 +274,7 @@ function how(d) {
     `<div class="step"><b>00:15</b><span>${L.v.fetch}</span></div><div class="arrow">▼</div><div class="step"><b>09:00</b><span>${L.v.ana}</span></div><div style="text-align:center;color:var(--muted)">${L.v.tz}</div>`,
     [[L.v.scan, d.total_fetched, 100], [L.v.cand, cand, 78], [L.v.kept, d.projects.length, 56]].map(([k, v, pct]) => `<div class="funnel" style="width:${pct}%"><span>${k}</span><b>${v}</b></div>`).join(""),
     `<div class="stack">${keys.map((k, i) => `<span style="flex:${w[k]};background:${colors[i]}">${Math.round(w[k] * 100)}%</span>`).join("")}</div><div class="legend">${L.v.dims.map((x, i) => `<span><span style="color:${colors[i]}">■</span> ${x}</span>`).join("")}</div>`,
-    top ? `<div class="srcs-in">${top.sources.slice(0, 5).map(s => `<span>${esc(s.source)}</span>`).join("")}</div><div class="arrow">▼</div><div class="event"><span>${esc(top.title[lang] || top.title.zh)}</span><span class="big">${top.score}</span></div>`
+    top ? `<div class="srcs-in">${[...new Set(top.sources.map(s => s.source))].slice(0, 5).map(name => `<span>${esc(name)}</span>`).join("")}</div><div class="arrow">▼</div><div class="event"><span>${esc(top.title[lang] || top.title.zh)}</span><span class="big">${top.score}</span></div>`
         : `<div class="srcs-in"><span>18 ${L.v.src}</span></div><div class="arrow">▼</div><div class="event"><span>${L.v.ev}</span><span class="big">≥60</span></div>`,
   ];
   return `<div class="how-tag"><strong>${L.tag}</strong><p>${L.sub}</p><a class="go" href="${SK}" target="_blank" rel="noopener"><code>github-trending-analyzer</code> ${L.go}</a></div>`
@@ -480,10 +285,17 @@ function applyLang() {
   const d = DATA, n = d.projects.length;
   document.documentElement.lang = lang === "en" ? "en" : "zh-CN";
   document.title = t("title");
-  document.querySelectorAll("[data-i18n]").forEach(el => el.innerHTML = t(el.dataset.i18n));
+  document.querySelectorAll("[data-i18n]").forEach(el => el.textContent = t(el.dataset.i18n));
   document.querySelectorAll("[data-i18n-ph]").forEach(el => el.placeholder = t(el.dataset.i18nPh));
-  $("#lang").textContent = t("toggle");
+  $("#lang").textContent = lang === "en" ? "中" : "EN";
+  $("#day").setAttribute("aria-label", t("day"));
+  $("#lng").setAttribute("aria-label", lang === "en" ? "Programming language" : "编程语言");
+  $("#q").setAttribute("aria-label", lang === "en" ? "Search" : "搜索");
+  $("#overview").setAttribute("aria-label", t("chart"));
+  $("#home").textContent = lang === "en" ? "Back to home ↑" : "返回首页 ↑";
+  $("#home").href = lang === "en" ? "/en/" : "/";
   $("#copy").textContent = t("copy");
+  if ($("#day-status").dataset.failed) $("#day-status").textContent = t("loadErr");
   const ns = d.news || [], news = mode === "news";
   document.body.classList.toggle("news", news);
   $("#modes").querySelectorAll("button").forEach(b => { b.textContent = t(b.dataset.mode === "news" ? "mNews" : "mGh"); b.setAttribute("aria-pressed", b.dataset.mode === mode); });
@@ -522,8 +334,30 @@ function init() {
   $("#day").innerHTML = DAYS.map(x => `<option>${x}</option>`).join("");
   show();
   $("#day").addEventListener("change", async e => {
-    try { DATA = await (await fetch(`data/${e.target.value}.json`)).json(); show(); }
-    catch { e.target.value = DATA.date; $("#list").innerHTML = `<div class="empty">${t("loadErr")}</div>`; }
+    const field = e.target, day = field.value, status = $("#day-status"), previous = DATA;
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 12000);
+    field.disabled = true;
+    delete status.dataset.failed;
+    status.textContent = lang === "en" ? "Loading…" : "正在加载…";
+    try {
+      const response = await fetch(`data/${day}.json`, { signal:controller.signal });
+      if (!response.ok) throw Error(response.status);
+      const next = await response.json();
+      if (next.date !== day || !Array.isArray(next.projects) || !Array.isArray(next.excluded) || !next.weights) throw Error("Invalid day");
+      DATA = next;
+      show();
+      status.textContent = "";
+      $("#fallback").hidden = true;
+    } catch {
+      if (DATA !== previous) { DATA = previous; show(); }
+      field.value = DATA.date;
+      status.dataset.failed = "true";
+      status.textContent = t("loadErr");
+    } finally {
+      field.disabled = false;
+      clearTimeout(timer);
+    }
   });
   $("#sort").addEventListener("click", e => {
     const k = e.target.dataset.k; if (!k) return;
@@ -556,8 +390,9 @@ function init() {
   });
   $("#copy").addEventListener("click", async () => {
     const txt = JSON.stringify(DATA, null, 2), btn = $("#copy");
+    $("#fallback").hidden = true;
     try { await navigator.clipboard.writeText(txt); btn.textContent = t("copied"); }
-    catch { const ta = document.createElement("textarea"); ta.value = txt; document.body.append(ta); ta.select(); btn.textContent = t("selected"); }
+    catch { const ta = $("#fallback"); ta.hidden = false; ta.value = txt; ta.select(); btn.textContent = t("selected"); }
     setTimeout(() => btn.textContent = t("copy"), 2400);
   });
 }

@@ -25,38 +25,95 @@
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="/favicon.png">
   <link rel="apple-touch-icon" href="/favicon.png">
+  <link rel="stylesheet" href="../assets/site.css">
+  <script src="../assets/nav.js" defer></script>
+<script src="../assets/pictures.js" defer></script>
+<link rel="stylesheet" href="../assets/chat.css"><script src="../assets/chat.js" defer></script>
   <style>
-    :root{color-scheme:dark;--cream:#fff1df;--ash:#cbb9b3;--red:#ff3d52;--gold:#efb94f;--pale:#d9d0b5;--panel:#160f12}
     *{box-sizing:border-box}
-    html,body{margin:0;min-height:100%;background:#090708;color:var(--cream);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
-    body{min-height:100vh;min-height:100svh;display:grid;place-items:center;padding:max(18px,env(safe-area-inset-top)) max(18px,env(safe-area-inset-right)) max(18px,env(safe-area-inset-bottom)) max(18px,env(safe-area-inset-left));overflow-x:hidden}
-    body::before{content:"";position:fixed;inset:0;background:radial-gradient(circle at 70% 15%,#7d243a55,transparent 42%),radial-gradient(circle at 10% 90%,#5b071755,transparent 38%);pointer-events:none}
-    .shell{position:relative;width:min(1320px,96vw);aspect-ratio:16/9;min-height:620px;border:1px solid #ff6675aa;border-radius:24px;overflow:hidden;box-shadow:0 30px 100px #000c,0 0 0 1px #fff1 inset;background:var(--panel)}
-    .art{position:absolute;inset:0;background:url("power.webp") center/cover no-repeat;transform:scale(1.002)}
-    .shade{position:absolute;inset:0;background:linear-gradient(90deg,transparent 0 40%,#160f12bb 54%,#32131be8 100%),linear-gradient(0deg,#09070833,#09070800 55%)}
-    .top{position:absolute;z-index:3;inset:28px 32px auto;display:flex;justify-content:space-between;align-items:center;gap:20px}
-    .brand{font-size:clamp(18px,1.6vw,25px);font-weight:900;letter-spacing:-.04em}.brand b{color:var(--red);font-size:.64em;letter-spacing:.09em;margin-left:10px}
-    .links{display:flex;align-items:center;gap:10px}.links a,.live{border:1px solid #fff2;border-radius:999px;background:#0c080aa8;backdrop-filter:blur(12px);padding:9px 14px;color:var(--cream);text-decoration:none;font-size:12px;font-weight:800}
-    .live{display:flex;align-items:center;gap:8px}.dot{width:8px;height:8px;border-radius:50%;background:#777}.dot.on{background:#42df80;box-shadow:0 0 12px #42df80}.dot.stale{background:var(--gold)}
-    .content{position:absolute;z-index:2;right:4.2%;top:17%;width:42%;display:flex;flex-direction:column;gap:18px}
-    .hero-row{display:flex;align-items:end;justify-content:space-between;gap:18px}.total{font-size:clamp(70px,8vw,126px);line-height:.82;font-weight:900;letter-spacing:-.075em;font-variant-numeric:tabular-nums}.when{text-align:right;color:var(--ash);font-weight:800;font-size:clamp(13px,1.1vw,18px);line-height:1.45;white-space:nowrap}
-    .sub{font-size:clamp(16px,1.35vw,22px);font-weight:750;color:var(--ash)}
-    .mix{height:20px;border-radius:999px;background:#3b2b2e;overflow:hidden;display:flex;box-shadow:0 1px #fff2 inset}.mix span{min-width:3px;transition:width .5s ease}.claude{background:var(--red)}.codex{background:var(--gold)}.deepseek{background:var(--pale)}
-    .models{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.model .name{display:flex;align-items:center;gap:8px;color:var(--ash);font-size:12px;font-weight:900;letter-spacing:.04em}.swatch{width:15px;height:5px;border-radius:5px}.model .value{margin-top:7px;font-size:clamp(28px,2.8vw,44px);font-weight:900;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
-    .limits{display:grid;gap:4px;color:#e0d1c9;font-size:clamp(12px,1vw,16px);font-weight:700}
-    .week{margin-bottom:16px;height:115px;display:flex;align-items:end;gap:clamp(12px,2.3vw,34px);padding-top:8px}.day{height:100%;flex:1;display:flex;align-items:end;justify-content:center;position:relative}.bar{width:min(30px,70%);min-height:5px;border-radius:6px 6px 1px 1px;overflow:hidden;display:flex;flex-direction:column-reverse;background:#fff1}.bar i{display:block;width:100%}.day label{position:absolute;top:100%;margin-top:7px;color:#b9a7a3;font-size:10px;font-weight:800}.day:last-child label{color:var(--cream)}
-    .foot{display:flex;justify-content:space-between;gap:16px;color:#b9a7a3;font-size:12px;font-weight:700}.error{color:#ff8c98}
-    @media (max-width:900px){body{padding:0}.shell{width:100%;min-height:100svh;aspect-ratio:auto;border:0;border-radius:0}.art{background-position:38% top}.shade{background:linear-gradient(0deg,#160f12 0 49%,#160f1299 62%,transparent 82%)}.top{inset:20px 20px auto}.links a{display:none}.content{left:20px;right:20px;top:auto;bottom:30px;width:auto;gap:14px}.hero-row{align-items:end}.total{font-size:clamp(64px,18vw,105px)}.week{height:90px}.foot{font-size:11px}}
-    @media (max-width:520px){.brand b{display:block;margin:1px 0 0}.content{bottom:20px}.total{font-size:19vw}.when{font-size:12px}.models{gap:8px}.model .name{font-size:10px}.model .value{font-size:25px}.limits{font-size:11px}.week{gap:8px;height:72px}.day label{font-size:9px}.foot span:first-child{display:none}}
+    body{margin:0;background:var(--tone),var(--paper);color:var(--paper);font:16px/1.5 var(--font);-webkit-font-smoothing:antialiased}
+    .shell{--light:#d5d2ca;position:relative;background:var(--ink);margin:clamp(22px,3.5vw,54px) auto;isolation:isolate;border:var(--panel);box-shadow:6px 6px var(--red)}
+    .art,.shade{position:absolute;inset:0;z-index:-1}
+    .art{display:block;background:url("power.webp") left center/auto 100% no-repeat}
+    .shade{pointer-events:none;background:linear-gradient(90deg,transparent 34%,var(--ink) 55%)}
+    .top{position:absolute;inset:30px 36px auto;display:flex;justify-content:space-between;align-items:center;gap:10px}
+    .brand{margin:0;font:400 clamp(22px,2.3vw,32px)/1.15 var(--display);letter-spacing:-.04em;text-transform:uppercase;background:var(--ink);color:var(--paper);padding:6px 14px 9px;box-shadow:4px 4px 0 var(--red)}
+    .live,.foot{font:700 13px/1.6 var(--mono)}
+    .live{display:flex;align-items:center;gap:8px;background:var(--ink);padding:6px 10px;white-space:nowrap}
+    .dot{width:9px;height:9px;border-radius:50%;background:#959490}
+    .dot.on{background:#71da8f}.dot.stale{background:#ffc766}
+    .content{min-width:0;overflow-wrap:anywhere;position:relative;margin-left:auto;width:47%;padding:108px clamp(24px,3vw,44px) 36px 0;display:grid;gap:18px;font-variant-numeric:tabular-nums}
+    .hero-row,.foot{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:10px}
+    .total{font-size:clamp(58px,7vw,104px);font-weight:850;letter-spacing:-.07em;line-height:.95}
+    .when{text-align:right;font-size:15px;font-weight:700}
+    .sub{font-weight:600;min-height:3em}
+    .sub,.when,.foot,.model .name{color:var(--light)}
+    .mix{height:15px;display:flex;background:#373530}
+    .mix span{transition:width .4s}
+    .claude{background:#ff503f}.codex{background:#ffbe54}.deepseek{background:#f7f4eb}
+    .models{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+    .model .name{display:flex;align-items:center;gap:6px;font:700 13px var(--mono)}
+    .swatch{width:11px;height:11px}
+    .value{font-size:clamp(24px,2.4vw,38px);line-height:1.3;font-weight:800;letter-spacing:-.04em}
+    .limits{display:grid;gap:4px;font-size:15px;font-weight:550;border-block:1px solid #ffffff47;padding-block:12px}
+    .week{margin-bottom:16px;height:110px;display:flex;align-items:end;gap:10px;background:repeating-linear-gradient(to top,#ffffff25 0 1px,transparent 1px 33.33%)}
+    .week:empty{display:none}
+    .day{height:100%;flex:1;display:flex;align-items:end;justify-content:center;position:relative}
+    .bar{width:min(32px,75%);display:flex;flex-direction:column;justify-content:flex-end}
+    .day span{position:absolute;top:100%;padding-top:6px;font:600 12px var(--mono)}
+    .foot{font-size:12px}
+    #retry{background:var(--paper);border:0;padding:10px 18px;color:var(--ink);min-height:44px;justify-self:start;font:700 15px var(--font);cursor:pointer}
+    @media(max-width:1000px){
+      .shell{max-width:650px;--banner:80px}
+      .top{inset:20px 20px auto}
+      .art{position:relative;margin-top:var(--banner);aspect-ratio:1.48;background-size:cover;background-position:left top}
+      .shade{top:var(--banner);bottom:auto;width:100%;aspect-ratio:1.48;background:linear-gradient(transparent 75%,var(--ink))}
+      .content{width:100%;margin:0;padding:12px 26px 26px}
+      .total{font-size:clamp(52px,13vw,85px)}
+    }
+    @media(max-width:560px){
+      .shell{--banner:59px;margin-block:18px max(34px,env(safe-area-inset-bottom));box-shadow:4px 4px var(--red)}
+      .art,.shade{aspect-ratio:1.35}
+      .top{inset:14px 12px auto}
+      .brand{font-size:clamp(14px,4.3vw,21px);padding:5px 8px 7px}
+      .live{font-size:10px;gap:5px;padding:5px}
+      .foot{font-family:var(--font)}
+      .content{padding:6px 16px 20px;gap:14px}
+      .hero-row{align-items:center}
+      .total{font-size:clamp(40px,13.5vw,67px)}
+      .when,.sub,.limits{font-size:14px}
+      .model .name,.day span{font-size:10px}
+      .model .name{gap:4px}
+      .models,.week{gap:4px}
+      .value{font-size:clamp(21px,6vw,26px)}
+      .swatch{width:7px;height:7px}
+      .foot{font-size:11px}
+    }
   </style>
 </head>
 <body>
-  <main class="shell" aria-label="Powvy Credit live token usage">
-    <div class="art" role="img" aria-label="Power themed illustration"></div><div class="shade"></div>
-    <header class="top"><div class="brand">powvy credit <b>POWER</b></div><div class="links"><a href="/">POWVY.ORG</a><div class="live"><span class="dot" id="dot"></span><span id="state">CONNECTING</span></div></div></header>
+<nav class="mast" data-localize aria-label="主导航"><div class="mast-inner">
+  <a class="mast-logo" href="/">POWVY<span>!</span></a>
+  <div class="mast-actions"><ul>
+    <li><a href="/#products">项目</a></li>
+    <li><a href="/#skills">开源</a></li>
+    <li><a href="/#articles">文章</a></li>
+    <li><a href="/#about">关于我</a></li>
+    <li><a href="/#contact">联系</a></li>
+    <li><a href="/trending/" data-trend>热榜</a></li>
+    <li><a href="/tools/" data-tools>精选工具</a></li>
+    <li><a href="/credit/" aria-current="page">Credit</a></li>
+  </ul><button class="lang" id="lang" type="button" aria-label="切换语言 / Switch language">EN</button></div>
+</div></nav>
+  <main class="shell wrap">
+    <a class="art" data-picture href="power.webp" aria-label="Power"></a><div class="shade"></div>
+    <header class="top"><h1 class="brand">powvy credit</h1>
+      <div class="live" role="status"><span class="dot" id="dot"></span><span id="state">CONNECTING</span></div>
+    </header>
     <section class="content">
-      <div class="hero-row"><strong class="total" id="total">—</strong><div class="when">tokens today<br><span id="date">—</span></div></div>
+      <div class="hero-row"><strong class="total" id="total">—</strong><div class="when"><span id="today">tokens today</span><br><span id="date">—</span></div></div>
       <div class="sub" id="sub">Loading public usage…</div>
+      <button id="retry" type="button" hidden>Retry</button>
       <div class="mix" aria-label="Token share"><span class="claude" id="mixClaude"></span><span class="codex" id="mixCodex"></span><span class="deepseek" id="mixDeepseek"></span></div>
       <div class="models">
         <div class="model"><div class="name"><i class="swatch claude"></i>CLAUDE</div><div class="value" id="claude">—</div></div>
@@ -65,7 +122,7 @@
       </div>
       <div class="limits"><div id="claudeFiveHour">Claude 5 小时 · 等待更新</div><div id="claudeWeekly">Claude 本周 · 等待更新</div><div id="codexLimit">Codex limit: —</div></div>
       <div class="week" id="week" aria-label="Last seven days"></div>
-      <div class="foot"><span id="updated">Waiting for data</span><span>PUBLIC LIVE VIEW · 7 DAYS</span></div>
+      <div class="foot"><span id="updated">Waiting for data</span><span id="period">7 DAYS</span></div>
     </section>
   </main>
   <script>
@@ -73,40 +130,112 @@
     const $=id=>document.getElementById(id);
     const compact=n=>n>=1e9?(n/1e9).toFixed(1)+'B':n>=1e6?(n/1e6).toFixed(1)+'M':n>=1e3?(n/1e3).toFixed(1)+'K':String(n||0);
     const pct=n=>Number.isFinite(+n)?Math.round(+n)+'%':'—';
-    const resetTime=new Intl.DateTimeFormat('zh-CN',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit',hourCycle:'h23'});
+    let en = !navigator.language.startsWith('zh'), snapshot, offline = false, busy = false;
+    try { en = (localStorage.getItem('powvy-lang') || (en ? 'en' : 'zh')) === 'en'; } catch {}
+    const l = (zh, english) => en ? english : zh;
+    const timestamp = date => new Intl.DateTimeFormat(l('zh-CN','en-GB'),{
+      month:'short', day:'numeric', hour:'2-digit', minute:'2-digit', hourCycle:'h23'
+    }).format(date);
+    function translate(){
+      if(document.documentElement.lang!==l('zh-CN','en')) document.documentElement.lang=l('zh-CN','en');
+      $('lang').textContent=l('EN','中');
+      $('today').textContent=l('今日 tokens','tokens today');
+      $('period').textContent=l('近 7 天','LAST 7 DAYS');
+      $('week').setAttribute('aria-label',$('period').textContent);
+      document.querySelector('.mix').setAttribute('aria-label',l('模型用量占比','Token share'));
+      $('retry').textContent=l('重试','Retry');
+      if(snapshot) render(snapshot);
+      else {
+        $('state').textContent=l('正在连接','CONNECTING');
+        $('sub').textContent=l('正在读取公开用量…','Loading public usage…');
+        $('updated').textContent=l('等待数据','Waiting for data');
+        $('claudeFiveHour').textContent=l('Claude 5 小时','Claude 5h')+' · —';
+        $('claudeWeekly').textContent=l('Claude 本周','Claude weekly')+' · —';
+        $('codexLimit').textContent=l('Codex 本周','Codex weekly')+' · —';
+      }
+      $('retry').hidden=!offline;
+      if(offline) {
+        $('state').textContent=l('离线','OFFLINE');
+        $('dot').className='dot';
+        if(!snapshot) $('sub').textContent=l('暂时无法读取公开用量。','Public usage is temporarily unavailable.');
+      }
+    }
+    $('lang').onclick=()=>{
+      en=!en;
+      try { localStorage.setItem('powvy-lang',en?'en':'zh'); } catch {}
+      translate();
+    };
     function claudeLimitText(title, limit, snapshotTime, now){
-      if(!Number.isFinite(limit?.used_percent)) return `${title} · 等待更新`;
+      if(!Number.isFinite(limit?.used_percent)) return title+l(' · 等待更新',' · awaiting update');
       const reset=Date.parse(limit.resets_at);
-      if(reset<=now) return `${title} · 已重置，等待更新`;
+      if(reset<=now) return title+l(' · 已重置，等待更新',' · reset, awaiting update');
       const saved=Date.parse(limit.saved_at||snapshotTime);
       const stale=!Number.isFinite(saved)||now-saved>30*60*1000;
       const remaining=100-Math.min(100,Math.max(0,limit.used_percent));
-      const resetText=Number.isFinite(reset)?`${resetTime.format(reset)} 重置`:'重置时间待更新';
-      return `${title} · 剩余 ${pct(remaining)}${stale?'（旧记录）':''} · ${resetText}`;
+      const resetText=Number.isFinite(reset)?l(`${timestamp(reset)} 重置`,`resets ${timestamp(reset)}`):l('重置时间待更新','reset time pending');
+      return `${title} · ${l('剩余 ','')}${pct(remaining)}${l('',' left')}${stale?l('（旧记录）',' (older data)'):''} · ${resetText}`;
     }
     function render(data){
       const t=data.today||{}, values=[+t.claude||0,+t.codex||0,+t.deepseek||0], total=values.reduce((a,b)=>a+b,0);
       $('total').textContent=compact(total); $('claude').textContent=compact(values[0]); $('codex').textContent=compact(values[1]); $('deepseek').textContent=compact(values[2]);
-      $('date').textContent=new Intl.DateTimeFormat(undefined,{month:'short',day:'numeric'}).format(new Date());
+      $('date').textContent=new Intl.DateTimeFormat(l('zh-CN','en-GB'),{month:'short',day:'numeric'}).format(new Date());
       const power=+data.power?.tokens||0, powerShare=total?power/total*100:0;
       const value=data.codex_api_value, priced=value?.priced_tokens;
-      let codexCost=values[1]>0?'Codex API 等值待更新':'Codex API 等值 · 今日暂无用量';
+      let codexCost=values[1]>0?l('Codex API 等值待更新','Codex API equivalent pending'):l('Codex API 等值 · 今日暂无用量','Codex API · no usage today');
       if(Number.isFinite(value?.usd)&&Number.isFinite(priced)&&priced>0){
-        const coverage=priced<values[1]?`（已计 ${compact(priced)} tokens）`:'';
-        codexCost=`Codex API 等值约 $${value.usd.toFixed(2)}${coverage}`;
+        const coverage=priced<values[1]?l(`（已计 ${compact(priced)} tokens）`,` (priced ${compact(priced)} tokens)`):'';
+        codexCost=`${l('Codex API 等值约','Codex API equivalent ≈')} $${value.usd.toFixed(2)}${coverage}`;
       }
       $('sub').textContent=`Claude $${(+t.claude_cost||0).toFixed(2)}  ·  ${codexCost}  ·  Power ${compact(power)} / ${Math.round(powerShare)}%`;
       const sum=total||1; $('mixClaude').style.width=values[0]/sum*100+'%'; $('mixCodex').style.width=values[1]/sum*100+'%'; $('mixDeepseek').style.width=values[2]/sum*100+'%';
       const cl=data.claude_limit||{}, now=Date.now();
-      $('claudeFiveHour').textContent=claudeLimitText('Claude 5 小时',cl.five_hour,cl.saved_at,now);
-      $('claudeWeekly').textContent=claudeLimitText('Claude 本周',cl.seven_day,cl.saved_at,now);
-      $('codexLimit').textContent=`Codex · week ${pct(data.codex_limit?.used_percent)} used`;
+      $('claudeFiveHour').textContent=claudeLimitText(l('Claude 5 小时','Claude 5h'),cl.five_hour,cl.saved_at,now);
+      $('claudeWeekly').textContent=claudeLimitText(l('Claude 本周','Claude weekly'),cl.seven_day,cl.saved_at,now);
+      $('codexLimit').textContent=l('Codex 本周 · 已用 ','Codex weekly · ')+pct(data.codex_limit?.used_percent)+l('',' used');
       const week=(data.week||[]).slice(-7), max=Math.max(1,...week.map(d=>(+d.claude||0)+(+d.codex||0)+(+d.deepseek||0)));
-      $('week').replaceChildren(...week.map(d=>{const all=(+d.claude||0)+(+d.codex||0)+(+d.deepseek||0), day=document.createElement('div');day.className='day';day.innerHTML=`<div class="bar" style="height:${Math.max(8,all/max*100)}%"><i class="claude" style="height:${all?(+d.claude||0)/all*100:0}%"></i><i class="codex" style="height:${all?(+d.codex||0)/all*100:0}%"></i><i class="deepseek" style="height:${all?(+d.deepseek||0)/all*100:0}%"></i></div><label>${d.d.slice(5)}</label>`;return day;}));
-      const saved=cl.saved_at?new Date(cl.saved_at):new Date(); $('updated').textContent=`UPDATED ${saved.toLocaleString([], {month:'short',day:'numeric',hour:'2-digit',minute:'2-digit'})}`;
-      const age=Date.now()-saved.getTime(); $('dot').className='dot '+(age<12*60*1000?'on':'stale'); $('state').textContent=age<12*60*1000?'LIVE':'LAST SNAPSHOT';
+      $('week').replaceChildren(...week.map(d=>{
+        const day=document.createElement('div'), bar=document.createElement('div'), label=document.createElement('span');
+        const all=(+d.claude||0)+(+d.codex||0)+(+d.deepseek||0);
+        day.className='day';
+        day.title=`${d.d} · ${compact(all)} tokens`;
+        bar.className='bar';
+        bar.style.height=(all/max*100)+'%';
+        for(const model of ['claude','codex','deepseek']){
+          const segment=document.createElement('i');
+          segment.className=model;
+          segment.style.height=(all?(+d[model]||0)/all*100:0)+'%';
+          bar.append(segment);
+        }
+        label.textContent=String(d.d).slice(5);
+        day.append(bar,label);
+        return day;
+      }));
+      const saved=Date.parse(cl.saved_at), fresh=Number.isFinite(saved)&&Date.now()-saved<12*60*1000;
+      $('updated').textContent=Number.isFinite(saved)?l('更新时间 ','UPDATED ')+timestamp(saved):l('时间未知','Update time unknown');
+      $('dot').className='dot '+(fresh?'on':'stale');
+      $('state').textContent=fresh?l('实时','LIVE'):l('上次记录','LAST SNAPSHOT');
     }
-    async function loadUsage(){try{const r=await fetch(DATA_URL+'?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw Error(r.status);render(await r.json())}catch(e){$('state').textContent='OFFLINE';$('sub').classList.add('error');$('sub').textContent='Public usage feed is temporarily unavailable.'}}
+    async function loadUsage(){
+      if(busy) return;
+      busy=$('retry').disabled=true;
+      const controller=new AbortController();
+      const timer=setTimeout(()=>controller.abort(),12000);
+      try {
+        const r=await fetch(DATA_URL+'?t='+Date.now(),{cache:'no-store',signal:controller.signal});
+        if(!r.ok)throw Error(r.status);
+        const data=await r.json();
+        if(!data?.today || !Array.isArray(data.week))throw Error('Invalid snapshot');
+        snapshot=data;
+        offline=false;
+      } catch { offline=true; }
+      finally {
+        clearTimeout(timer);
+        busy=$('retry').disabled=false;
+        translate();
+      }
+    }
+    $('retry').onclick=loadUsage;
+    translate();
     loadUsage(); setInterval(loadUsage, 60000);
     if('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');
   </script>

@@ -11,8 +11,20 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 source = (ROOT / 'index.html').read_text()
 # The site already owns these translations; don't maintain a second copy.
-js = source[source.index('const INK ='):source.index("let lang = 'zh';") if "let lang = 'zh';" in source else source.index('let lang = document.documentElement.lang')]
-result = subprocess.run(['node', '-e', 'const vm=require(\'node:vm\');let s=\'\';process.stdin.on(\'data\',c=>s+=c);process.stdin.on(\'end\',()=>console.log(JSON.stringify(vm.runInNewContext(s+";let lang=\'zh\';({ui:EN.ui, EN, products, posts, featuredCount:FEATURED_PROJECT_COUNT, covers:Object.fromEntries(products.map(p=>[p.id,productArt(p.id,true)])), postCovers:Object.fromEntries(posts.map(p=>[p.id,postArt(p.id)]))})",{}, {timeout:1000}))));'],input=js,text=True,capture_output=True,check=True)
+js = source[source.index('const GH ='):source.index('let lang = document.documentElement.lang')]
+js += (ROOT / 'scripts/home-cards.js').read_text()
+js += """
+({
+  ui:EN.ui, EN, products, posts, featuredCount:FEATURED_PROJECT_COUNT,
+  lists:{zh:homeCards('zh'),en:homeCards('en')}
+})
+"""
+runner = """
+const source = require("node:fs").readFileSync(0, "utf8");
+const data = require("node:vm").runInNewContext(source, {}, {timeout:1000});
+process.stdout.write(JSON.stringify(data));
+"""
+result = subprocess.run(['node','-e',runner],input=js,text=True,capture_output=True,check=True)
 data = json.loads(result.stdout)
 translations = data['ui']
 
@@ -51,7 +63,8 @@ for attr in ['<link rel="canonical" href=', '<meta property="og:url" content=']:
 text=text.replace('property="og:locale" content="zh_CN"','property="og:locale" content="en_US"',1).replace('property="og:locale:alternate" content="en_US"','property="og:locale:alternate" content="zh_CN"',1)
 # A base URL fixes assets, while hash links must remain on the English page.
 text=text.replace('href="#','href="en/#')
-text=text.replace('id="langBtn" aria-label="切换语言 / Switch language">EN','id="langBtn" aria-label="切换语言 / Switch language">中',1)
+text=text.replace('id="langBtn" href="en/" hreflang="en"', 'id="langBtn" href="./" hreflang="zh-Hans"',1)
+text=text.replace('aria-label="切换语言 / Switch language">EN</a>', 'aria-label="切换语言 / Switch language">中</a>',1)
 text=text.replace('href="tools/"','href="en/tools/"')
 (ROOT/'en').mkdir(exist_ok=True)
 (ROOT/'en/index.html').write_text(text)
