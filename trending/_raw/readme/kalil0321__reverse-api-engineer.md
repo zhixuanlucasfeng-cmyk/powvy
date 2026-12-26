@@ -119,6 +119,7 @@ Settings live in `~/.reverse-api/config.json` and can be edited via `/settings` 
   "claude_code_model": "claude-sonnet-5-6",
   "claude_setting_sources": [],
   "manual_browser": null,
+  "editor": null,
   "ollama_auto_start": true,
   "ollama_base_url": "http://127.0.0.1:11434",
   "opencode_auto_start": true,
@@ -191,12 +192,12 @@ The reduction keeps names that read as structure, so a username written in lower
 `reverse-api-engineer` opens a full-screen session; `agent` and `engineer` open it too when run in a terminal, and stay plain with `--json` or `--no-interactive`. Type `/` for the commands:
 - `/model`, `/effort`, `/mode`: switch the model, how hard it thinks, and the mode (also Shift+Tab, ctrl+e).
 - `/engineer [run_id]`: the run engineer mode works on, by default the latest with a HAR.
-- `/settings`: SDK, agent provider, models, output and sync, changed in place in the session.
+- `/settings`: SDK, agent provider, models, output and sync, changed in place in the session. "Open files with" picks what a click on a folder or a file opens: Cursor, VS Code, Windsurf, Zed or the system's own app (`editor` in the config).
 - `/history`: past runs with their details, to resume or re-engineer.
 - `/resume [run_id]`: show a past run's conversation as it was and continue it where it stopped, on any SDK. Works for agent and engineer runs from this version on, which save their SDK session.
 - `/output` (ctrl+o): everything from the session, unfolded. `/open`: the latest client.
 - `/help` (or `/commands`): what rae does, its modes, commands and keys.
-- `/new`, `/clear`, `/exit` (or `/quit`).
+- `/new` (or `/clear`): a clean page. `/exit` (or `/quit`).
 
 Scriptable subcommands (pipe to `jq`):
 
@@ -217,7 +218,7 @@ reverse-api-engineer batch sites.txt -p "list every open job of {url}: title, to
   --parallel 4 --max-cost 0.50 --max-total-cost 10 > results.ndjson
 ```
 
-`sites.txt` holds a URL a line, or a JSON object with `url`, its own `prompt` if needed, and anything else you want back as `input` in its result. Each finished run is one NDJSON line: the fields below plus `outcome` (`ok`, `partial`, `unverified` when nothing shows the list to be complete, `empty`, `not_found`, `blocked`, `budget`, `error`), `reason`, `cost_usd`, `duration_s`, `model`, `rae_version` and `output_dir`. The last line is a summary. `--resume results.ndjson` skips the sites an earlier batch succeeded on.
+`sites.txt` holds a URL a line, or a JSON object with `url`, its own `prompt` if needed, and anything else you want back as `input` in its result. Each finished run is one NDJSON line: the fields below plus `outcome` (`ok`, `partial`, `unverified` when nothing shows the list to be complete, `empty`, `not_found`, `blocked`, `unreachable` when it did not answer or is down, `budget`, `error`), `reason`, `cost_usd`, `duration_s`, `model`, `rae_version` and `output_dir`. The last line is a summary. `--resume results.ndjson` skips the sites an earlier batch succeeded on.
 
 `--effort high` sets how hard the model thinks for that command, on `agent`, `engineer` and `batch`; a level the model does not take is refused.
 
@@ -256,11 +257,12 @@ Pass `--no-interactive` (and/or `--json`) to skip prompts. With `--json`, stdout
 | Field | Holds |
 |---|---|
 | `outcome`, `reason` | `ok`, `partial`, `empty`, `not_found` (the site does not have what was asked) or `blocked`, and why |
+| `blocked_by`, `to_unblock` | When `blocked`: `dns`, `timeout`, `refused`, `challenge` (a check meant for a person, such as a captcha), `login`, `site_down` (down for everyone, worth another try later) or `other`; and what could get through, such as a run without `--headless` in your own Chrome |
 | `endpoints` | `{method, url, body, purpose}` of each call the client makes, as an example that worked |
 | `platform` | `{vendor, tenant, url}`: the product behind the site and the site's id on it |
 | `auth`, `access` | What the client needs; `access.needs` is `http`, `browser_tls`, `session` or `browser` |
 | `pagination` | `{type, param, page_size}` |
-| `items` | `{count, repeated, limited, site_total, total_source, complete, check}`: what the client returned against what the site has; `limited` when the check fetched only part on purpose. `complete` is `true` when the site's total or `check` (`{method, source, count}`: the page after the last one, the site's own end marker, the text after a single page's last item, or a second source) shows it, `false` when the client cannot return every item, and `null` when nothing settles it |
+| `items` | `{count, repeated, limited, listed, lists, site_total, total_source, complete, check}`: what the client returned against what the site has; `limited` when the check fetched only part on purpose, `listed` then being how many items the list's pages gave without opening each: the size of the list, `count` being only the part opened. `lists` is `{found, read}` when the task covers several, such as one per country. `complete` is `true` when the site's total or `check` (`{method, source, count}`: the page after the last one, the site's own end marker, the text after a single page's last item, or a second source) shows it, `false` when the client cannot return every item, and `null` when nothing settles it |
 | `item`, `detail` | `{id_field, url_template}` of an item, and `{source, request}` for its full content |
 | `fields`, `sample` | For each field, how many items have a value (`filled`) and how many of those are not what its name says (`wrong`); and the first 3 items as returned |
 | `other_sources` | `{type, url}` of other places with the same data: sitemap, JSON-LD, RSS |

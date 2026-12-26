@@ -32,7 +32,9 @@
 
 📡 Your own AI-powered news radar. Generates daily briefings in English & Chinese. | 构建你专属的 AI 新闻雷达
 
-[📖 Live Demo](https://thysrael.github.io/Horizon/) · [✨ What's New](#whats-new) · [📋 Configuration Guide](https://thysrael.github.io/Horizon/configuration) · [💬 QQ Group](#community) · [简体中文](README_zh.md) · [日本語](README_ja.md)
+[📖 Live Demo](https://thysrael.github.io/Horizon/) · [✨ What's New](#whats-new) · [📋 Configuration Guide](https://thysrael.github.io/Horizon/configuration) · [💬 QQ Group](#community)
+
+**English** · [简体中文](docs/i18n/README.zh.md) · [日本語](docs/i18n/README.ja.md) · [Français](docs/i18n/README.fr.md)
 
 </div>
 
@@ -127,8 +129,8 @@ Pin a profile to a source, pass a candidate list, or let AI choose automatically
 | **RSS / Atom** | Any RSS or Atom feed (with optional full-text extraction) | — |
 | **Reddit** | Subreddits + user posts | Yes (top N comments) |
 | **Telegram** | Public channel messages | — |
-| **Twitter / X** | User timelines + keyword searches (Apify) | Yes (top N replies) |
-| **GitHub** | User events & repo releases | — |
+| **Twitter / X** | User timelines (Apify or [Playwright](docs/twitter-cookies.md)); keyword searches (Apify only) | Top N replies (Apify only) |
+| **GitHub** | User events, repo releases & Trending | — |
 | **OpenBB** | Financial company news by watchlist/provider | — |
 | **GDELT** | News matching a search query | — |
 | **Google News** | News search via RSS | — |
@@ -304,6 +306,7 @@ For the full reference, see the [Configuration Guide](docs/configuration.md).
 | [Upgrading to 2.0](docs/upgrading.md) | Step-by-step migration guide from pre-profile (`1.x`) configurations |
 | [Scoring](docs/scoring.md) | How Horizon evaluates and ranks items on a 0–10 scale |
 | [Scrapers](docs/scrapers.md) | Source scraper details and extension notes |
+| [Twitter / X Cookie Guide](docs/twitter-cookies.md) | Fetch user timelines with Playwright and a logged-in X account, without Apify fees |
 | [Extractors](docs/extractors.md) | Full-text article extraction (`trafilatura`, Firecrawl, Outcrawl, SpecStream) |
 | [MCP Tools](src/mcp/README.md) | Tool reference for MCP-compatible clients |
 | [Agent Skill](docs/agent-skill.md) | Use an AI assistant to configure, run, customize, schedule, and extend Horizon |
