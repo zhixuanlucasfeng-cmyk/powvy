@@ -31,6 +31,7 @@ def build_tools(root):
 <meta property="og:title" content="{title}"><meta property="og:description" content="{desc}"><meta property="og:url" content="https://powvy.org/{path}"><meta property="og:type" content="website"><meta property="og:image" content="https://powvy.org/assets/social/powvy.png"><meta property="og:locale" content="{'en_US' if en else 'zh_CN'}">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{title}"><meta name="twitter:description" content="{desc}"><meta name="twitter:image" content="https://powvy.org/assets/social/powvy.png">
 <link rel="icon" href="favicon.ico?v=2"><link rel="stylesheet" href="assets/site.css"><script src="assets/nav.js" defer></script>
+<script src="assets/analytics.js" defer></script>
 <script src="assets/pictures.js" defer></script>
 <link rel="stylesheet" href="assets/chat.css"><script src="assets/chat.js" defer></script><link rel="stylesheet" href="assets/detail.css"><link rel="stylesheet" href="assets/tools.css"><script src="assets/tools.js" defer></script></head>
 <body>{site_nav(en,other,'tools')}

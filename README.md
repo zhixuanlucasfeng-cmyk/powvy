@@ -123,3 +123,13 @@ node tests/mobile-images.mjs
 更换插画或项目截图后，用安装了 `cwebp` 的环境运行 `node scripts/build-mobile-images.mjs`，更新手机图和弱网预览。日常预览不需要重新生成。
 
 After replacing artwork or screenshots, run `node scripts/build-mobile-images.mjs` with `cwebp` installed to refresh the mobile images and embedded previews. Regular local previews use the checked-in files.
+
+## 访问统计 / Web Analytics
+
+[Cloudflare Web Analytics](https://dash.cloudflare.com/?to=/:account/web-analytics) → `powvy.org` → 选择日期范围，按天查看 Visits 和 Page views。Visits 统计直接进入或从其他网站进入的访问次数，无法按真人去重。仪表盘需要站点管理权限。
+
+The public pages use a manual Cloudflare beacon on `https://powvy.org` only. Visits count entries from direct links and other sites. Page views count page loads. A returning reader can make multiple visits. The dashboard is private.
+
+`assets/analytics.js` 只包含网页公开标识。预览站点、留言后台、连接诊断页和声明拒绝跟踪的浏览器不发送统计请求。勿同时启用自动注入。运行 `node tests/analytics.mjs` 可离线检查接入。
+
+The loader uses only the public site ID. Local previews, the inbox, connection diagnostics and browsers sending Do Not Track or Global Privacy Control are excluded. Keep automatic injection off. Run `node tests/analytics.mjs` to check coverage without sending traffic.

@@ -101,6 +101,7 @@ def build_pages(root, zh_home, en_home, data):
 <link rel="icon" href="favicon.ico?v=2"><link rel="apple-touch-icon" href="favicon.png?v=2">
 <link rel="stylesheet" href="assets/site.css"><link rel="stylesheet" href="assets/detail.css">
 <script src="assets/nav.js" defer></script>
+<script src="assets/analytics.js" defer></script>
 <script src="assets/pictures.js" defer></script>
 <link rel="stylesheet" href="assets/chat.css"><script src="assets/chat.js" defer></script>
 <meta property="og:type" content="{'article' if kind=='articles' else 'website'}"><meta property="og:site_name" content="Powvy">
