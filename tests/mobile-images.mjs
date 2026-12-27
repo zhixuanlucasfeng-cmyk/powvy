@@ -16,18 +16,17 @@ try {
     await p.route(/^https:/, r => r.abort());
     let release;
     const gate = new Promise(resolve => {release = resolve;});
-    let failNote = true;
+    let failPortrait = true;
     await p.route('**/assets/**/*.webp*', async r => {
       const file = new URL(r.request().url()).pathname.split('/').pop();
       requests.push(file);
-      if (file.startsWith('hero') || file.startsWith('badminton-logo')) await gate;
-      if (file.startsWith('powvynote') && failNote) return r.abort();
-      if (file === 'badminton-logo-small.webp') return r.abort();
+      if (file.startsWith('hero')) await gate;
+      if (file.startsWith('portrait') && failPortrait) return r.abort();
       return r.continue();
     });
     await p.goto(origin + path, {waitUntil:'domcontentloaded'});
     const hero = p.locator('#heroArt'), logo = p.locator('#project-badminton .cover');
-    const note = p.locator('.skill .cover[href$="/powvynote.webp"]');
+    const portrait = p.locator('.about-portrait');
     await p.evaluate(() => document.fonts.load('400 40px "Dela Gothic One"'));
     const artBox = await hero.boundingBox();
     assert.ok(artBox.height > 200);
@@ -37,12 +36,13 @@ try {
     const preview = el => getComputedStyle(el,'::before').backgroundImage.includes('image/webp');
     assert.ok(await p.locator('.saw-art').evaluate(preview));
     await logo.scrollIntoViewIfNeeded();
-    assert.ok(await logo.evaluate(preview));
+    assert.ok(await logo.locator('img').evaluate(async i => {
+      await i.decode();
+      return i.naturalWidth === 720 && i.currentSrc.startsWith('data:image/webp');
+    }), 'Badminton must not need an image request');
     release();
     const decoded = loc => loc.locator('img').evaluate(async i => {await i.decode();return i.currentSrc;});
     assert.ok((await decoded(hero)).endsWith('/hero-small.webp'));
-    await logo.locator('img[src$="badminton-logo.webp"]:not([srcset])').waitFor();
-    assert.ok((await decoded(logo)).endsWith('/badminton-logo.webp'));
     assert.equal(requests.filter(x => x==='hero-small.webp').length,1);
     assert.ok(!requests.includes('hero.webp'), 'mobile must not also fetch the full-size hero');
     await hero.scrollIntoViewIfNeeded();
@@ -50,19 +50,19 @@ try {
     assert.equal((await hero.boundingBox()).height,artBox.height);
     await hero.tap();
     await p.locator('.saw-controls.boost').waitFor();
-    await note.scrollIntoViewIfNeeded();
-    await p.waitForFunction(() => document.querySelector('.skill .cover[href$="/powvynote.webp"][data-failed]'));
-    assert.ok(await note.evaluate(preview));
-    failNote = false;
+    await portrait.scrollIntoViewIfNeeded();
+    await p.waitForFunction(() => document.querySelector('.about-portrait[data-failed]'));
+    assert.ok(await portrait.evaluate(el => getComputedStyle(el).backgroundImage.includes('image/webp')));
+    failPortrait = false;
     await p.evaluate(() => dispatchEvent(new Event('online')));
-    await p.waitForFunction(() => !document.querySelector('.skill .cover[href$="/powvynote.webp"][data-pending]'));
-    assert.ok((await decoded(note)).includes('/powvynote'));
-    await note.tap();
+    await p.waitForFunction(() => !document.querySelector('.about-portrait[data-pending]'));
+    assert.ok((await decoded(portrait)).includes('/portrait'));
+    await portrait.tap();
     await p.locator('.picture-stage img').waitFor();
     await p.locator('.picture-close').tap();
     // A school Wi-Fi interruption can leave the browser online but break both sizes.
     let blocked = true;
-    await p.route(/\/(?:hero|powvynote)(?:-small)?\.webp(?:\?|$)/,
+    await p.route(/\/(?:hero|portrait)(?:-small)?\.webp(?:\?|$)/,
       r => blocked ? r.abort() : r.continue());
     await p.reload();
     await p.locator('.saw-art[data-failed]').waitFor();
@@ -75,13 +75,13 @@ try {
     await p.locator('.picture-stage img').waitFor();
     await p.locator('.picture-close').tap();
     blocked = true;
-    await note.scrollIntoViewIfNeeded();
-    await p.waitForFunction(() => document.querySelector('.skill .cover[href$="/powvynote.webp"][data-failed]'));
-    assert.ok(await note.evaluate(el => getComputedStyle(el,'::after').display !== 'none'));
+    await portrait.scrollIntoViewIfNeeded();
+    await p.waitForFunction(() => document.querySelector('.about-portrait[data-failed]'));
+    assert.ok(await portrait.evaluate(el => getComputedStyle(el,'::after').display !== 'none'));
     blocked = false;
-    await note.tap();
-    await p.waitForFunction(() => !document.querySelector('.skill .cover[href$="/powvynote.webp"][data-pending]'));
-    assert.ok((await decoded(note)).includes('/powvynote'));
+    await portrait.tap();
+    await p.waitForFunction(() => !document.querySelector('.about-portrait[data-pending]'));
+    assert.ok((await decoded(portrait)).includes('/portrait'));
     assert.equal(await p.locator('dialog[open]').count(),0);
     await hero.tap();
     await p.locator('.saw-chains').waitFor();
@@ -91,25 +91,50 @@ try {
     assert.ok(await p.locator('.hero-actions').evaluate(el => el.getBoundingClientRect().bottom <= innerHeight));
     assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth === innerWidth));
 
-    // The A-Level card starts inside closed <details>. Both image requests may fail on a phone.
-    await p.route(/\/alevel(?:-small)?\.webp(?:\?|$)/, r => r.abort());
+    // Every project, open-source and article cover must work with the image host blocked.
+    await p.route('**/assets/projects/**', r => r.abort());
     await p.setViewportSize({width,height});
-    for (const route of ['', 'projects/alevel/', 'articles/alevel/']) {
-      await p.goto(origin + path + route, {waitUntil:'domcontentloaded'});
-      if (!route) await p.locator('.more-projects summary').tap();
-      const covers = p.locator('a.cover[href$="/alevel.webp"]');
-      assert.equal(await covers.count(), route ? 1 : 2);
+    await p.goto(origin + path, {waitUntil:'domcontentloaded'});
+    await p.locator('.more-projects summary').tap();
+    const details = await p.locator('[data-product], [data-post]').evaluateAll(links => links.map(a => a.href));
+    assert.equal(details.length, 22);
+    for (const url of [p.url(), ...details]) {
+      const home = url === origin + path;
+      if (!home) await p.goto(url, {waitUntil:'domcontentloaded'});
+      const covers = p.locator('main a.cover[data-picture]');
+      assert.equal(await covers.count(), home ? 33 : 1, url);
       for (const cover of await covers.all()) {
         await cover.scrollIntoViewIfNeeded();
-        await decoded(cover);
-        assert.ok(await cover.locator('img').evaluate(i =>
-          i.naturalWidth >= 640 && i.clientHeight > 150 && getComputedStyle(i).opacity === '1'));
+        const src = await decoded(cover);
+        const original = await cover.evaluate(a => a.href);
+        assert.ok(src.startsWith('data:image/webp;base64,'), original);
+        assert.ok(await cover.locator('img').evaluate((i, home) =>
+          i.naturalWidth >= (home ? 640 : Number(i.getAttribute('width'))) &&
+          i.clientHeight >= (i.closest('.skill') ? 40 : 150) && getComputedStyle(i).opacity === '1', home), original);
         await cover.tap();
-        await p.locator('.picture-stage img').waitFor();
-        assert.equal(await p.locator('.picture-bar a').evaluate(a => a.href), origin + '/assets/projects/screenshots/alevel.webp');
+        const photo = p.locator('.picture-stage img');
+        await photo.waitFor();
+        assert.ok(await photo.evaluate((i, src) => i.currentSrc === src, src), original);
+        assert.equal(await p.locator('.picture-bar a').evaluate(a => a.href), original);
         await p.locator('.picture-close').tap();
       }
     }
+    // If a policy rejects inline images too, the labeled retry must not collapse in WebKit.
+    const notePage = origin + path + 'projects/powvynote/';
+    await p.route(notePage, async r => {
+      const response = await r.fetch();
+      await r.fulfill({response, headers:{...response.headers(), 'content-security-policy':"img-src 'self'"}});
+    }, {times:1});
+    await p.goto(notePage, {waitUntil:'domcontentloaded'});
+    const failed = p.locator('.cover[data-failed]');
+    await failed.waitFor();
+    assert.ok((await failed.boundingBox()).height > 150);
+    assert.equal(await failed.getAttribute('data-failed'), path === '/' ? '重试' : 'Retry');
+    await p.route('**/powvynote.webp*', r => r.continue(), {times:1});
+    await failed.tap();
+    await p.locator('.cover:not([data-pending]) img').waitFor();
+    assert.ok((await decoded(p.locator('main .cover'))).includes('powvynote.webp'));
+
     // A hanging request never fires "error". The preview must be usable before it finishes.
     let sendOriginal;
     const originalReady = new Promise(resolve => { sendOriginal = resolve; });
@@ -126,6 +151,6 @@ try {
     await p.locator('.picture-close').tap();
     assert.deepEqual(errors,[]);
     await p.close();
-    console.log('PASS', width, path, 'slow start, cover failover, manual and automatic recovery, rev, full-size Note, rotation, offline A-Level covers and slow original');
+    console.log('PASS', width, path, 'slow start, cover failover, recovery, rev, rotation, 55 offline covers and slow original');
   }
 } finally { await browser.close(); }

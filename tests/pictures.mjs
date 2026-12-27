@@ -42,6 +42,8 @@ try {
         const photo = viewer.locator('img');
         await photo.waitFor({state:'visible'});
         assert.equal(await photo.evaluate(e => e.src),url);
+        const width = await link.evaluate(a => a.querySelector('img.project-art')?.getAttribute('width'));
+        if (width) await page.waitForFunction(w => document.querySelector('.picture-stage img').naturalWidth === w, Number(width));
         assert.ok(await photo.evaluate(e => e.naturalWidth > 0 && e.clientWidth > 0 && e.clientHeight > 0));
         assert.equal(await viewer.locator('a').evaluate(e => e.href),url);
         if (path.startsWith('/en/')) assert.doesNotMatch(await viewer.innerText(), /[\u4e00-\u9fff]/);
@@ -84,11 +86,11 @@ try {
       const cover = page.locator('#project-jc-sports-day .cover');
       await cover.scrollIntoViewIfNeeded();
       const small = await cover.locator('img').evaluate(async image => {await image.decode(); return image.currentSrc;});
-      assert.ok(small.endsWith('-small.webp'));
+      assert.ok(small.startsWith('data:image/webp;base64,'));
       await page.route('**/jc-sports-day.webp', r => r.abort());
       await click(cover);
       await viewer.locator('img').waitFor({state:'visible'});
-      assert.equal(await viewer.locator('img').evaluate(e => e.src),small);
+      assert.ok(await viewer.locator('img').evaluate((e, small) => e.currentSrc === small, small));
       await click(viewer.locator('.picture-close'));
     }
     await page.close();

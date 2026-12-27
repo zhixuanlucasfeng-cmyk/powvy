@@ -86,7 +86,7 @@ document.addEventListener('click', event => {
   status.textContent = loading;
   photo.hidden = true;
   // Embedded covers can be zoomed immediately, even if the original stalls.
-  if (thumb?.currentSrc.startsWith('data:')) {
+  if (thumb?.srcset.startsWith('data:image/')) {
     photo.srcset = thumb.srcset;
   } else if (thumb?.naturalWidth && thumb.currentSrc !== link.href) {
     stage.style.backgroundImage = `url("${thumb.currentSrc}")`;
@@ -99,6 +99,7 @@ document.addEventListener('click', event => {
     // Keep the thumbnail selected until the full image is available.
     if (photo.srcset && photo.naturalWidth < Number(thumb.getAttribute('width'))) {
       const full = new Image();
+      full.fetchPriority = 'high';
       full.onload = () => { if (viewer.open) photo.removeAttribute('srcset'); };
       full.src = link.href;
     }

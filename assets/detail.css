@@ -18,6 +18,7 @@ h1{font:400 clamp(32px,4.3vw,58px)/1.22 var(--display);margin:16px 0 30px;letter
 html:lang(zh) h1{font-weight:700}
 h2{font-size:clamp(22px,2.5vw,28px);line-height:1.35;margin:34px 0 14px;letter-spacing:-.03em}
 .cover{display:block;border:var(--panel);box-shadow:var(--stamp);overflow:hidden;background:var(--ink);margin-bottom:34px}
+.cover[data-pending]{min-height:min(52vw,420px)}
 .cover img{width:100%;height:auto;display:block}
 .cover .badminton-logo{object-fit:contain;max-height:440px;background:#101810;padding:18px}
 .prose{max-width:760px;margin-inline:auto;overflow-wrap:anywhere}

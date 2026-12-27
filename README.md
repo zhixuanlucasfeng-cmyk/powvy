@@ -120,9 +120,9 @@ node tests/pictures.mjs
 node tests/mobile-images.mjs
 ```
 
-更换插画或项目截图后，用安装了 `cwebp` 的环境运行 `node scripts/build-mobile-images.mjs`，更新手机图和弱网预览。日常预览不需要重新生成。
+更换插画或项目截图后，先运行 `node scripts/build-mobile-images.mjs`（需要 `cwebp`），再运行 `python3 scripts/build-seo.py`。中英文首页内嵌缩略图，项目和文章详情页内嵌原图。日常预览不需要重新生成。
 
-After replacing artwork or screenshots, run `node scripts/build-mobile-images.mjs` with `cwebp` installed to refresh the mobile images and embedded previews. Regular local previews use the checked-in files.
+After replacing artwork or screenshots, run `node scripts/build-mobile-images.mjs` with `cwebp` installed, then `python3 scripts/build-seo.py`. Both homepages embed thumbnails. Project and article pages embed the originals. Regular local previews use the checked-in files.
 
 ## 访问统计 / Web Analytics
 
