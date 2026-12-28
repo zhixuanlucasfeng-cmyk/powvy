@@ -8,6 +8,9 @@ try {
   const errors = [];
   page.on('pageerror', e => errors.push(e.message));
   await page.route(/^https:\/\//, route => route.abort());
+  await page.addInitScript(() => {
+    Object.defineProperty(navigator,'share',{value: async data => {window.shared = data;}});
+  });
   for (const language of ['zh','en']) {
     const home = origin + (language === 'en' ? '/en/' : '/');
     await page.goto(home);
@@ -33,6 +36,19 @@ try {
       }
       if (['jc-sports-day','restsolar','alevel'].includes(id))
         assert.equal(await page.locator('.connection a').getAttribute('href'),'connection.html');
+      if (id === 'dryrun') {
+        const answer = page.locator('#trace table');
+        assert.ok(!await answer.isVisible());
+        await page.locator('#trace summary').click();
+        assert.ok(await answer.isVisible());
+        assert.deepEqual(await answer.locator('tbody td:last-child').allTextContents(),['3','8','19']);
+        await page.locator('#share').click();
+        assert.equal(await page.evaluate(() => window.shared.url),'https://powvy.org'+new URL(href).pathname);
+        await page.locator('#share-trace').click();
+        const shared = await page.evaluate(() => window.shared);
+        assert.equal(shared.url,'https://powvy.org'+new URL(href).pathname+'#trace');
+        assert.equal(shared.text,await page.locator('#trace-question').textContent());
+      }
       assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth > innerWidth),false,id);
     }
     // Previously shared hash URLs must still resolve to the permanent reader.

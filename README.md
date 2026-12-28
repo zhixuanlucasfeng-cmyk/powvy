@@ -2,6 +2,13 @@
 
 [访问网站 / Visit the website](https://powvy.org/)
 
+| 直接试试 | Try it |
+| --- | --- |
+| [猜一段循环的输出，核对追踪表](https://powvy.org/projects/dryrun/#trace) | [Predict the output and check your trace table](https://powvy.org/en/projects/dryrun/#trace) |
+| [安排 A-Level 复习](https://powvy.org/projects/alevel/) | [Plan your A-Level revision](https://powvy.org/en/projects/alevel/) |
+| [查找迪拜羽毛球馆](https://powvy.org/projects/badminton/) | [Find a badminton club in Dubai](https://powvy.org/en/projects/badminton/) |
+| [浏览 GitHub 热榜和 AI 新闻](https://powvy.org/trending/) | [Explore GitHub Trending and AI news](https://powvy.org/trending/) |
+
 ## Multilingual AI customer service
 
 I deploy AI support for product businesses: it answers product questions, captures leads, follows price and inventory rules, and hands conversations to a human when needed. English, French and Chinese; a usable first version in seven days.
@@ -123,6 +130,10 @@ node tests/mobile-images.mjs
 更换插画或项目截图后，先运行 `node scripts/build-mobile-images.mjs`（需要 `cwebp`），再运行 `python3 scripts/build-seo.py`。中英文首页内嵌缩略图，项目和文章详情页内嵌原图。日常预览不需要重新生成。
 
 After replacing artwork or screenshots, run `node scripts/build-mobile-images.mjs` with `cwebp` installed, then `python3 scripts/build-seo.py`. Both homepages embed thumbnails. Project and article pages embed the originals. Regular local previews use the checked-in files.
+
+项目标题或截图有变时，在生成静态页面后运行 `node scripts/build-share-cards.mjs` 更新分享图。需要本地 Chrome 和项目的 `playwright-core`。
+
+When a project title or screenshot changes, run `node scripts/build-share-cards.mjs` after the SEO build to refresh link previews. It uses local Chrome and the project's `playwright-core`.
 
 ## 访问统计 / Web Analytics
 

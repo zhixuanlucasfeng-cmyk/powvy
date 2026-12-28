@@ -9,6 +9,52 @@ ORIGIN = 'https://powvy.org/'
 S = 'http://www.sitemaps.org/schemas/sitemap/0.9'
 X = 'http://www.w3.org/1999/xhtml'
 
+# Lead with a concrete use for each project in search results and shared links.
+TOPICS = {
+    'dryrun': ('Cambridge 伪代码模拟器与追踪表练习', 'Cambridge pseudocode runner and trace table practice'),
+    'badminton': ('迪拜羽毛球馆与球拍对比', 'Dubai badminton clubs and racket comparisons'),
+    'jc-sports-day': ('校园运动会计分与实时排名', 'Sports day results and live house standings'),
+    'trending': ('GitHub 开源热榜与每日 AI 新闻', 'GitHub Trending and daily AI news'),
+    'power': ('在 Mac 上使用 Claude Code 和 Codex', 'Claude Code and Codex in one Mac app'),
+    'liangli': ('待办清单、番茄钟与复习卡片', 'Daily tasks, Pomodoro timer and flashcards'),
+    'camaroom': ('Restar Solar 喀麦隆产品与安装案例', 'Restar Solar products and installations in Cameroon'),
+    'alevel': ('A-Level 数学、进阶数学、经济与计算机复习计划', 'Revision planner for maths, further maths, economics and CS'),
+    'powvy-ai-agent': ('为编程助手分配任务与审查代码', 'Assign coding tasks and review changes'),
+    'powvynote': ('按课表整理课堂笔记和作业', 'Class notes and homework by timetable'),
+    'usage': ('追踪 AI 编程工具用量和费用', 'Track AI coding costs and token usage'),
+    'colorbook': ('把照片变成数字填色画', 'Turn a photo into pixel art to colour by number'),
+    'restsolar': ('太阳能产品咨询与转人工客服', 'Solar product chat with human support'),
+    'contract': ('连接搜索与数据工具的 MCP 网关', 'MCP gateway for search and data tools'),
+    'vedundi': ('中英双语奇幻小说在线阅读', 'Read dark fantasy in English and Chinese'),
+    'bsr': ('校园交易与跑腿服务演示', 'Campus marketplace and errands demo'),
+    'project-a': ('Cambridge 9618 AS 计算机主动回忆练习', 'Cambridge 9618 AS Computer Science recall practice'),
+    'philosophy': ('《电锯人》人物与故事解读', 'Character guides and essays in Chinese'),
+}
+
+def trace_example(en):
+    return f'''<section id="trace" aria-labelledby="trace-question">
+<div><p class="eyebrow">{'Trace table practice' if en else '伪代码追踪表练习'}</p>
+<h2 id="trace-question">{'What does this loop print?' if en else '这段循环会输出什么？'}</h2>
+<p>{'Write down the value of x after each pass.' if en else '记下每轮结束时 x 的值。'}</p></div>
+<pre><code>DECLARE x : INTEGER
+DECLARE i : INTEGER
+x ← 1
+FOR i ← 1 TO 3
+    x ← x * 2 + i
+NEXT i
+OUTPUT x</code></pre>
+<details><summary>{'Check my answer' if en else '查看答案和追踪表'}</summary>
+<p>{'The output is ' if en else '输出是 '}<strong>19</strong>{'. Each pass doubles the previous value of x before adding i.' if en else '。每一轮都先把上一轮的 x 翻倍，再加上当前的 i。'}</p>
+<table><caption>{'Dry run table' if en else '变量追踪表'}</caption>
+<thead><tr><th>i</th><th>{'Calculation' if en else '计算过程'}</th><th>{'New x' if en else '新的 x'}</th></tr></thead>
+<tbody><tr><td>1</td><td>1 × 2 + 1</td><td>3</td></tr>
+<tr><td>2</td><td>3 × 2 + 2</td><td>8</td></tr>
+<tr><td>3</td><td>8 × 2 + 3</td><td>19</td></tr></tbody></table>
+<p>{'Why only one number? OUTPUT runs once, after the loop. Move it just before NEXT i and you would see 3, 8 and 19.' if en else '为什么只输出一个数？因为 OUTPUT 在循环结束后才执行。把它移到 NEXT i 前面，就会依次输出 3、8、19。'}</p>
+<button class="btn" type="button" id="share-trace" hidden>{'Share the question' if en else '分享练习'}</button>
+<span id="share-trace-status" role="status"></span>
+</details></section>'''
+
 def page_path(kind, key, language):
     return ('en/' if language == 'en' else '') + kind + '/' + key + '/'
 
@@ -63,6 +109,11 @@ def build_pages(root, zh_home, en_home, data):
                 heading=item.get('title',item.get('name'))
                 desc=item.get('summary',item.get('desc',''))
                 title=heading+' · Powvy'
+                if kind=='projects':
+                    short_name=re.split(' · | — ',heading,maxsplit=1)[0]
+                    title=short_name+' · '+TOPICS[key][english]
+                if kind=='projects' and key=='dryrun':
+                    desc=('Can you predict the output of this loop? Check your answer against a worked trace table, then run your own Cambridge pseudocode in the browser.' if english else '试着算出循环的输出，对照追踪表逐步检查变量的变化。还可以在浏览器里运行自己的 Cambridge 伪代码。')
                 cover=lists['postCovers' if kind=='articles' else 'covers'][key]
                 lead=''
                 if kind=='articles':
@@ -80,6 +131,8 @@ def build_pages(root, zh_home, en_home, data):
                             label=('Open ' if english else '打开 ')+name if len(links)==1 else name
                         actions.append(f'<a class="btn" href="{target}" target="_blank" rel="noopener">{label} ↗</a>')
                     lead='<p class="project-intro">'+escape(desc)+'</p><div class="project-links">'+''.join(actions)+'</div>'
+                    if key == 'dryrun':
+                        lead += trace_example(english)
                     if key == 'project-a':
                         lead+='<p class="notice">'+('The first load can take a little longer. Keep the tab open while the app starts.' if english else '首次打开可能需要多等一会儿，请保留标签页，等待应用启动。')+'</p>'
                     if all(link['url'].startswith('https://github.com/') for link in links):
@@ -94,7 +147,8 @@ def build_pages(root, zh_home, en_home, data):
                 if kind=='articles':schema['datePublished']=item['date']
                 alts=alternates(kind,key)
                 other=page_path(kind,key,'zh' if english else 'en')
-                image=ORIGIN+'assets/social/powvy.png'
+                image=ORIGIN+'assets/social/'+Path(schema['image']).stem+'.jpg'
+                image_alt=escape(title,quote=True)
                 html=f'''<!doctype html>
 <html lang="{'en' if english else 'zh-CN'}"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
@@ -113,7 +167,8 @@ def build_pages(root, zh_home, en_home, data):
 <meta property="og:title" content="{escape(title,quote=True)}"><meta property="og:description" content="{escape(desc,quote=True)}"><meta property="og:url" content="{url}">
 <meta property="og:locale" content="{'en_US' if english else 'zh_CN'}"><meta property="og:locale:alternate" content="{'zh_CN' if english else 'en_US'}">
 <meta property="og:image" content="{image}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Powvy makes things.">
+<meta property="og:image:type" content="image/jpeg"><meta property="og:image:alt" content="{image_alt}">
+<meta name="twitter:image:alt" content="{image_alt}">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{escape(title,quote=True)}"><meta name="twitter:description" content="{escape(desc,quote=True)}"><meta name="twitter:image" content="{image}">
 <script type="application/ld+json">{json.dumps(schema,ensure_ascii=False).replace('<',chr(92)+'u003c')}</script>
 <script src="assets/detail.js" defer></script></head>

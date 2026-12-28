@@ -2,24 +2,24 @@
 <html lang="zh-CN">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Powvy Trending · GitHub 开源热榜 / Open-source discoveries</title>
-<meta name="description" content="浏览 GitHub 开源热门项目与 AI 工具，查看项目介绍、筛选和历史榜单。 Discover open-source projects and AI tools, with filters and past rankings.">
+<title>GitHub Trending 开源热榜与每日 AI 新闻 · Powvy</title>
+<meta name="description" content="按新增 Star、语言或类别筛选 GitHub 热门项目，查看 AI 新闻来源和往期榜单。 Browse daily AI news and filter trending repositories by stars, language or topic.">
 <link rel="canonical" href="https://powvy.org/trending/">
-<meta property="og:title" content="Powvy Trending · GitHub 开源热榜 / Open-source discoveries">
-<meta property="og:description" content="浏览 GitHub 开源热门项目与 AI 工具，查看项目介绍、筛选和历史榜单。 Discover open-source projects and AI tools, with filters and past rankings.">
+<meta property="og:title" content="GitHub Trending 开源热榜与每日 AI 新闻 · Powvy">
+<meta property="og:description" content="按新增 Star、语言或类别筛选 GitHub 热门项目，查看 AI 新闻来源和往期榜单。 Browse daily AI news and filter trending repositories by stars, language or topic.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Powvy">
 <meta property="og:url" content="https://powvy.org/trending/">
 <meta property="og:locale" content="zh_CN">
-<meta property="og:image" content="https://powvy.org/assets/social/powvy.png">
+<meta property="og:image" content="https://powvy.org/assets/social/trending.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Powvy makes things. Products, open source and writing. 产品、开源与文章。">
+<meta property="og:image:alt" content="Powvy 热榜 · GitHub Trending and daily AI news">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Powvy Trending · GitHub 开源热榜 / Open-source discoveries">
-<meta name="twitter:description" content="浏览 GitHub 开源热门项目与 AI 工具，查看项目介绍、筛选和历史榜单。 Discover open-source projects and AI tools, with filters and past rankings.">
-<meta name="twitter:image" content="https://powvy.org/assets/social/powvy.png">
-<meta name="twitter:image:alt" content="Powvy makes things. 产品、开源与文章。">
+<meta name="twitter:title" content="GitHub Trending 开源热榜与每日 AI 新闻 · Powvy">
+<meta name="twitter:description" content="按新增 Star、语言或类别筛选 GitHub 热门项目，查看 AI 新闻来源和往期榜单。 Browse daily AI news and filter trending repositories by stars, language or topic.">
+<meta name="twitter:image" content="https://powvy.org/assets/social/trending.jpg">
+<meta name="twitter:image:alt" content="Powvy 热榜 · GitHub Trending and daily AI news">
 <link rel="icon" type="image/x-icon" sizes="16x16 32x32 48x48 64x64" href="../favicon.ico?v=2">
 <link rel="icon" type="image/png" sizes="192x192" href="../favicon.png?v=2">
 <link rel="apple-touch-icon" href="../favicon.png?v=2">
@@ -50,8 +50,8 @@
     <div>
       <span class="date" id="date"></span>
       <div class="modes" id="modes" role="group" aria-label="Section"><button type="button" data-mode="news"></button><button type="button" data-mode="gh"></button></div>
-      <h1 id="h1"></h1>
-      <p class="bubble" id="lede"></p>
+      <h1 id="h1">GitHub 热榜与 AI 新闻</h1>
+      <p class="bubble" id="lede">按新增 Star、语言或类别查找开源项目，也可以浏览 AI 新闻和原始来源。<br>Explore GitHub Trending and daily AI news.</p>
       <div class="stats" id="stats"></div>
     </div>
     <div class="panel">
@@ -124,7 +124,7 @@ const T = {
     today: "今日", stack: "技术栈", usage: "怎么用", hl: "亮点", warn: "注意", meta: "综合分 · 最近提交", pick: "挑这个", empty: "……什么都没有。换个筛选条件试试。",
     lede: (t, n, m) => `扫了全语言榜、中文榜和各语言榜共 ${t} 个项目，今日新增不足 ${m} 星、一年没更新、合集教程类全部砍掉，剩下 ${n} 个，读完 README 打分分类。`,
     stats: ["入选", "被砍", "单日最高"], excl: n => `被砍掉的 ${n} 个项目`, dims: ["受欢迎", "活跃度", "易用性", "传播性"],
-    rule: w => `综合分 = 受欢迎 ×${w.popularity} + 活跃度 ×${w.maintenance} + 易用性 ×${w.usability} + 传播性 ×${w.virality}`, title: "POWVY 热点", toggle: "EN",
+    rule: w => `综合分 = 受欢迎 ×${w.popularity} + 活跃度 ×${w.maintenance} + 易用性 ×${w.usability} + 传播性 ×${w.virality}`, title: "GitHub Trending 开源热榜与每日 AI 新闻 · Powvy", toggle: "EN",
     mNews: "AI 热点", mGh: "GitHub 热榜", h1n: "今日 AI<br><em>热点</em>速报", chartN: "今日要闻", s1: "精选分排名", s2: "热度排名", nsearch: "搜索标题、摘要…",
     ledeN: (s, n) => `扫了官方博客、科技媒体和 Newsletter 共 18 个信源的 ${s} 条资讯，按五个维度打分，把同一件事合并成一个事件，留下 ${n} 个。`,
     statsN: ["精选事件", "扫描资讯", "最多来源"], why: "为什么值得看", srcs: "来源", heat: "家来源", official: "官方一手", nmeta: "精选分 · 发布",
@@ -136,7 +136,7 @@ const T = {
     today: "today", stack: "Stack", usage: "How to use", hl: "Highlights", warn: "Watch out", meta: "Overall · last push", pick: "Pick this", empty: "…nothing here. Try another filter.",
     lede: (t, n, m) => `Scanned ${t} repos from the all-language, Chinese and per-language boards. Dropped anything under ${m} stars today, stale for a year, or just a collection or tutorial. ${n} left, scored and sorted from their READMEs.`,
     stats: ["picked", "cut", "top day"], excl: n => `${n} repos that got cut`, dims: ["Popular", "Active", "Easy", "Viral"],
-    rule: w => `Overall = popularity ×${w.popularity} + activity ×${w.maintenance} + ease ×${w.usability} + virality ×${w.virality}`, title: "POWVY Hot", toggle: "中",
+    rule: w => `Overall = popularity ×${w.popularity} + activity ×${w.maintenance} + ease ×${w.usability} + virality ×${w.virality}`, title: "GitHub Trending and Daily AI News · Powvy", toggle: "中",
     mNews: "AI news", mGh: "GitHub trending", h1n: "AI<br><em>News</em> Today", chartN: "Top stories", s1: "Score ranking", s2: "Heat ranking", nsearch: "Search titles and summaries…",
     ledeN: (s, n) => `Scanned ${s} items from 18 sources (official blogs, tech media, newsletters), scored them on five axes and merged coverage of the same story. ${n} events made the cut.`,
     statsN: ["events", "items scanned", "most sources"], why: "Why it matters", srcs: "Sources", heat: "sources", official: "Official", nmeta: "Score · published",

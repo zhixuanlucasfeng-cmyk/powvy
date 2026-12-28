@@ -64,4 +64,27 @@ class SEO(unittest.TestCase):
   for name in ['inbox.html','connection.html']:
    self.assertIn('noindex',Head((ROOT/name).read_text()).meta['robots'])
   self.assertEqual(Head((ROOT/'index.html').read_text()).meta['google-site-verification'],'1JMtVifQAb0XnGrBBIRrITAheRsJ78Os9gnW_eOlF04')
+ def test_descriptive_project_previews(self):
+  for lang in ['', 'en/']:
+   cards=set()
+   for file in (ROOT/lang/'projects').glob('*/index.html'):
+    h=Head(file.read_text())
+    card=h.meta['og:image']
+    self.assertNotIn(card,cards)
+    cards.add(card)
+    self.assertEqual(h.meta['twitter:image'],card)
+    self.assertEqual(h.meta['og:image:alt'],h.meta['twitter:image:alt'])
+    self.assertNotEqual(h.meta['og:image:alt'],'Powvy makes things.')
+    self.assertTrue(card.endswith('.jpg'))
+    self.assertEqual(h.title.count(' · '),1)
+   for file in (ROOT/lang/'articles').glob('*/index.html'):
+    self.assertIn(Head(file.read_text()).meta['og:image'],cards)
+   dry=(ROOT/lang/'projects/dryrun/index.html').read_text()
+   self.assertIn('Cambridge',Head(dry).title)
+   self.assertIn('id="trace"',dry)
+   self.assertIn('<td>8 × 2 + 3</td><td>19</td>',dry)
+  trending=Head((ROOT/'trending/index.html').read_text())
+  self.assertIn('GitHub Trending',trending.title)
+  self.assertIn('AI',trending.title)
+  self.assertIn(trending.title,(ROOT/'.claude/skills/github-trending-analyzer/template.html').read_text())
 if __name__=='__main__':unittest.main()
