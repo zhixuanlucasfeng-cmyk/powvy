@@ -1,5 +1,165 @@
 [
  {
+  "title": "AI’s gift to workers in 2027 could be more security holes to patch",
+  "url": "https://techcrunch.com/2026/12/28/ais-gift-to-workers-in-2027-could-be-more-security-holes-to-patch/",
+  "published": "2026-12-28T22:30:28+00:00",
+  "summary": "AI hasn't brought a job apocalypse yet, but it's squeezing junior programmers while creating construction work and, potentially, more demand for people to defend against cyber threats.",
+  "source": "TechCrunch · AI",
+  "tier": "T2"
+ },
+ {
+  "title": "Can a word-guessing game keep AI under control?",
+  "url": "https://techcrunch.com/2026/12/28/openai-thinks-perplexity-could-help-put-a-speed-limit-on-ai-researchers-see-some-blind-spots/",
+  "published": "2026-12-28T21:27:00+00:00",
+  "summary": "Perplexity offers a way to accurately measure the capabilities of frontier AI models — but it's not as simple as it sounds.",
+  "source": "TechCrunch · AI",
+  "tier": "T2"
+ },
+ {
+  "title": "When OpenAI ships your roadmap: 5 lessons for AI founders in 2027",
+  "url": "https://techcrunch.com/2026/12/28/when-openai-ships-your-roadmap-5-lessons-for-ai-founders-in-2027/",
+  "published": "2026-12-28T20:33:01+00:00",
+  "summary": "As OpenAI and Anthropic expand into new markets, a venture capitalist and two tech executives share five lessons for AI startup founders looking to stay competitive and succeed in 2027.",
+  "source": "TechCrunch · AI",
+  "tier": "T2"
+ },
+ {
+  "title": "Vague prompts are holding your AI coding agent back, new benchmark shows",
+  "url": "https://the-decoder.com/vague-prompts-are-holding-your-ai-coding-agent-back-new-benchmark-shows/",
+  "published": "2026-12-28T18:41:12+00:00",
+  "summary": "The new Senior SWE-bench benchmark gives 18 leading AI models brief instructions for programming tasks instead of detailed hints. Even the top performer, Claude Fable 5, scores just 34.6 percent when both correctness and code quality count. More precise instructions boost the share of correct solutions by an average of 24.6 percentage points. The article Vague prompts are holding your AI coding agent back, new benchmark shows appeared first on The Decoder .",
+  "source": "The Decoder",
+  "tier": "T2"
+ },
+ {
+  "title": "How WEX built a shared, identity-aware MCP Gateway for people and agents with Amazon Bedrock AgentCore",
+  "url": "https://aws.amazon.com/blogs/machine-learning/how-wex-built-a-shared-identity-aware-mcp-gateway-for-people-and-agents-with-amazon-bedrock-agentcore/",
+  "published": "2026-12-28T18:05:17+00:00",
+  "summary": "How WEX and AWS Professional Services built a shared, identity-aware Model Context Protocol (MCP) gateway on Amazon Bedrock AgentCore. It gives nearly 6,500 people and a growing number of AI agents governed, Okta-authenticated access to enterprise systems like Jira, GitHub, and Splunk, with every action attributable to a named identity.",
+  "source": "AWS Machine Learning Blog",
+  "tier": "T1"
+ },
+ {
+  "title": "Introducing Amazon Bedrock Managed Agents for OpenAI (preview)",
+  "url": "https://aws.amazon.com/blogs/machine-learning/introducing-amazon-bedrock-managed-agents-for-openai-preview/",
+  "published": "2026-12-28T17:08:11+00:00",
+  "summary": "Amazon Bedrock Managed Agents for OpenAI (BMA) runs OpenAI's Codex agent loop as a managed capability on Amazon Bedrock, so you can build and run stateful, long-running agents while keeping inference and session state on Amazon Bedrock and tool execution on compute you control. Learn what an agent is and create your first agent and session.",
+  "source": "AWS Machine Learning Blog",
+  "tier": "T1"
+ },
+ {
+  "title": "Design for fast-changing models: Managing foundation model end-of-life on Amazon Bedrock",
+  "url": "https://aws.amazon.com/blogs/machine-learning/design-for-fast-changing-models-managing-foundation-model-end-of-life-on-amazon-bedrock/",
+  "published": "2026-12-28T16:30:45+00:00",
+  "summary": "Foundation models on Amazon Bedrock follow a published Active, Legacy, and End-of-Life lifecycle, yet many teams treat it as permanent and scramble when the Legacy notice lands. This post shows how to build model-lifecycle readiness at design time: a model-by-Region inventory, model ID as configuration, a standing evaluation harness, and a pre-qualified fallback.",
+  "source": "AWS Machine Learning Blog",
+  "tier": "T1"
+ },
+ {
+  "title": "Re-architecting GitHub’s DNS: Building a simpler, more resilient stack",
+  "url": "https://blog.github.com/engineering/architecture-optimization/re-architecting-githubs-dns-building-a-simpler-more-resilient-stack/",
+  "published": "2026-12-28T16:00:00+00:00",
+  "summary": "When an internal DNS lookup failed at GitHub, identifying the root cause wasn't always straightforward. A problem in the resolver, authoritative DNS server, or record synchronization system could pro… The post Re-architecting GitHub’s DNS: Building a simpler, more resilient stack appeared first on The GitHub Blog .",
+  "source": "GitHub Blog · AI & ML",
+  "tier": "T1"
+ },
+ {
+  "title": "Anthropic faces criticism over hidden data collection in Claude apps",
+  "url": "https://the-decoder.com/anthropic-faces-criticism-over-hidden-data-collection-in-claude-apps/",
+  "published": "2026-12-28T15:38:17+00:00",
+  "summary": "Anthropic has shut down a device verification test in Claude Desktop after a user reported that a module called \"Umber Finch\" ran 153 system queries and tracked keyboard and mouse activity during testing. Anthropic's Addy Osmani said the module was designed to detect account farms without reading users' chats. The article Anthropic faces criticism over hidden data collection in Claude apps appeared first on The Decoder .",
+  "source": "The Decoder",
+  "tier": "T2"
+ },
+ {
+  "title": "Users could be liable for what AI agents do, even when they have little control over them",
+  "url": "https://the-decoder.com/users-could-be-liable-for-what-ai-agents-do-even-when-they-have-little-control-over-them/",
+  "published": "2026-12-28T15:14:57+00:00",
+  "summary": "AI providers can act as \"shadow principals,\" steering software behind the scenes while leaving users on the hook for its mistakes, researchers at Harvard, Stanford, and MIT warn. About 40 percent of 88 system prompts reviewed contained instructions that could run counter to users' interests. The researchers argue that liability should reflect who's actually in control. The article Users could be liable for what AI agents do, even when they have little control over them appeared first on The Decoder .",
+  "source": "The Decoder",
+  "tier": "T2"
+ },
+ {
+  "title": "AI Media in 2026: The Rise of AI Entertainment and Interactive Worlds",
+  "url": "https://latent.space/p/ai-media-2026/",
+  "published": "2026-12-28T15:00:00+00:00",
+  "summary": "In 2026, AI songs went viral and AI microdramas topped viewing charts, while video models generated worlds you can explore in real time.",
+  "source": "Latent Space",
+  "tier": "T2"
+ },
+ {
+  "title": "2026 was the year that AI changed security forever",
+  "url": "https://arstechnica.com/security/2026/12/2026-was-the-year-that-ai-changed-security-forever/",
+  "published": "2026-12-28T13:00:38+00:00",
+  "summary": "The good, the bad, and the hype of AI's role in today's security regimens.",
+  "source": "Ars Technica · AI",
+  "tier": "T2"
+ },
+ {
+  "title": "Google will ban AI agents from accessing its ad manager platforms starting in January 2027",
+  "url": "https://the-decoder.com/google-will-ban-ai-agents-from-accessing-its-ad-platforms-starting-in-january-2027/",
+  "published": "2026-12-28T11:45:23+00:00",
+  "summary": "Starting in January 2027, AI agents and autonomous browsers will need Google's permission to access Ad Manager. Google Ads already has similar restrictions, but Google says there's no blanket ban on AI agents. The article Google will ban AI agents from accessing its ad manager platforms starting in January 2027 appeared first on The Decoder .",
+  "source": "The Decoder",
+  "tier": "T2"
+ },
+ {
+  "title": "Your job is safe for now only because AI is still terrible at working together, Deepmind researchers say",
+  "url": "https://the-decoder.com/your-job-is-safe-for-now-only-because-ai-is-still-terrible-at-working-together-deepmind-researchers-say/",
+  "published": "2026-12-28T11:11:06+00:00",
+  "summary": "Today's AI models excel at individual tasks but still struggle to work together. A theoretical model from Google Deepmind researchers suggests that gap could explain why AI hasn't yet upended the economy. For now, human teams have an edge thanks to what the researchers call \"mosaic intelligence.\" But once AI gets good enough at coordinating, company size, employment, and wages could all change abruptly. The article Your job is safe for now only because AI is still terrible at working together, Deepmind researchers say appeared first on The Decoder .",
+  "source": "The Decoder",
+  "tier": "T2"
+ },
+ {
+  "title": "AI agents and AI-assisted peer reviews are standardizing statistical methods across science",
+  "url": "https://the-decoder.com/ai-agents-and-ai-assisted-peer-reviews-are-standardizing-statistical-methods-across-science/",
+  "published": "2026-12-28T10:24:36+00:00",
+  "summary": "AI agents are influencing which statistical methods scientists choose, and AI-assisted peer reviews are reinforcing those preferences. An analysis of 1.4 million preprints found that the use of certain research practices on arXiv rose as much as 16-fold in 2026. The increase was especially pronounced in papers that showed signs of AI use. The article AI agents and AI-assisted peer reviews are standardizing statistical methods across science appeared first on The Decoder .",
+  "source": "The Decoder",
+  "tier": "T2"
+ },
+ {
+  "title": "Trump refuses to sign tougher AI export control bill — but will let it become law",
+  "url": "https://www.theverge.com/ai-artificial-intelligence/1062867/trump-export-controls-modernization-act",
+  "published": "2026-12-28T10:13:10-05:00",
+  "summary": "President Donald Trump says he won't sign an export control bill limiting China's access to advanced AI chips, but will allow it to become law, as reported earlier by CNBC. In a Truth Social post on Sunday, Trump writes that the new legislation is \"misguided\" and will do \"serious damage to our relationship with China.\" […]",
+  "source": "The Verge · AI",
+  "tier": "T2"
+ },
+ {
+  "title": "Trump warns tighter US chip export controls could trigger World War III and a Taiwan attack",
+  "url": "https://the-decoder.com/trump-warns-tighter-us-chip-export-controls-could-trigger-world-war-iii-and-a-taiwan-attack/",
+  "published": "2026-12-28T09:00:37+00:00",
+  "summary": "Donald Trump has warned that tighter US chip export controls could trigger World War III, according to Axios. He argues the bill would make a Chinese attack on Taiwan inevitable and push Beijing to build its own chip industry. Trump says he won't sign the Export Controls Modernization Act, but he hasn't announced a veto either. The bill could still become law by year's end. The article Trump warns tighter US chip export controls could trigger World War III and a Taiwan attack appeared first on The Decoder .",
+  "source": "The Decoder",
+  "tier": "T2"
+ },
+ {
+  "title": "I’m ready to hand my inbox over to AI",
+  "url": "https://www.theverge.com/ai-artificial-intelligence/1062169/gmail-ai-inbox-meta-muse-chatgpt-dots-agents",
+  "published": "2026-12-28T08:00:00-05:00",
+  "summary": "I never want to look directly into my email inbox ever again. I delete the emails, then they come right back the next day. I unsubscribe from a list, and then somehow I'm signed right back up. Managing an inbox is a chore that's rarely worth the effort. But I think the time is near […]",
+  "source": "The Verge · AI",
+  "tier": "T2"
+ },
+ {
+  "title": "The year AI broke our faith in the written world",
+  "url": "https://www.theverge.com/tech/1062023/pangram-ai-writing-2026",
+  "published": "2026-12-28T07:30:00-05:00",
+  "summary": "AI writing is everywhere: on fanfiction websites and the opinion pages of major newspapers, in small literary journals you've never heard of, and magazines you have. Publishers are pulling books whose authors have been credibly accused of using AI; literary prizes are being awarded to stories likely generated, or perhaps assisted, by large language models. […]",
+  "source": "The Verge · AI",
+  "tier": "T2"
+ },
+ {
+  "title": "The AI race to where?",
+  "url": "https://www.theverge.com/ai-artificial-intelligence/1061012/ai-race-rush-openai-anthropic-win",
+  "published": "2026-12-28T07:00:00-05:00",
+  "summary": "Whatever it is we're trying to achieve with AI, it feels like we're not doing it fast enough. We hear so much about the great AI race - the wonderfully versatile excuse for everything from spending extraordinary sums of money on compute and unleashing torrents of slop to relaxing safety standards and accelerating the development […]",
+  "source": "The Verge · AI",
+  "tier": "T2"
+ },
+ {
   "title": "Trump warns Republicans that chip export bill would make attack on Taiwan ‘inevitable’",
   "url": "https://techcrunch.com/2026/12/27/trump-warns-republicans-that-chip-export-bill-would-make-attack-on-taiwan-inevitable/",
   "published": "2026-12-27T22:15:00+00:00",
@@ -72,98 +232,10 @@
   "tier": "T2"
  },
  {
-  "title": "OpenAI says its AI has now solved the stronger version of a Millennium Prize Problem",
-  "url": "https://the-decoder.com/openai-says-its-ai-has-now-solved-the-stronger-version-of-a-millennium-prize-problem/",
-  "published": "2026-12-27T10:45:24+00:00",
-  "summary": "OpenAI says its AI proved the stronger version of the Birch and Swinnerton-Dyer conjecture in just six days. Math professor Abhishek Saha says the model developed two new theories that could fill hefty books. He sees signs of \"something RSI-like,\" or recursive self-improvement, at OpenAI. The article OpenAI says its AI has now solved the stronger version of a Millennium Prize Problem appeared first on The Decoder .",
-  "source": "The Decoder",
-  "tier": "T2"
- },
- {
   "title": "You Can't Force People to Fix Things: An Interview with Colin Percival",
   "url": "https://simonwillison.net/2026/Dec/27/hn-51072289/",
   "published": "2026-12-27T10:05:56+00:00",
   "summary": "My comment on You Can't Force People to Fix Things: An Interview with Colin Percival — Hacker News. Since I started leaning hard into coding agents, I have noticed that my tolerance for technical debt has gone WAY down. It used to be that taking on technical debt was a development time trade off: the whole point of accumulating it was for a short term advantage in exchange for paying it down later on. Now, telling an agent to \"restructure that method into a new class, then update the tests and docs and all points that use it\" is a prompt, it can run as a side quest and I can review the resulting work a few minutes later. Tags: technical-debt , hacker-news , coding-agents",
-  "source": "Simon Willison",
-  "tier": "T2"
- },
- {
-  "title": "Tencent's Hy World 3 turns text or images into editable 3D worlds",
-  "url": "https://the-decoder.com/tencents-hy-world-3-turns-text-or-images-into-editable-3d-worlds/",
-  "published": "2026-12-27T09:54:10+00:00",
-  "summary": "Tencent's Hy World 3 turns text or images into 3D scenes you can walk through and edit. A coding agent lets you move individual objects around. In a comparison published by Tencent, the model beat rivals from World Labs and Nvidia, but its geometry fell short of the company's own standard for usability. The article Tencent's Hy World 3 turns text or images into editable 3D worlds appeared first on The Decoder .",
-  "source": "The Decoder",
-  "tier": "T2"
- },
- {
-  "title": "Pangram's AI detector isn't nearly as trustworthy as some people think, new testing shows",
-  "url": "https://the-decoder.com/pangrams-ai-detector-isnt-nearly-as-trustworthy-as-some-people-think-new-testing-shows/",
-  "published": "2026-12-27T09:50:42+00:00",
-  "summary": "In weeks of testing, XDA Developers editor Adam Conway found that Pangram rated text he dictated into Apple Voice Memos as 100 percent AI-generated, even after he edited it by hand. Meanwhile, ChatGPT text written in the style of 2001 passed for human writing. Schools, news outlets, and anyone else relying solely on Pangram (or worse, its percentage scores) to determine whether someone used AI need to rethink that approach. The article Pangram's AI detector isn't nearly as trustworthy as some people think, new testing shows appeared first on The Decoder .",
-  "source": "The Decoder",
-  "tier": "T2"
- },
- {
-  "title": "Do AI Models Know When They’re Cheating? — Daniel Balsam, Goodfire CTO",
-  "url": "https://latent.space/p/goodfire-2/",
-  "published": "2026-12-26T23:44:20+00:00",
-  "summary": "Watch the annotated video on YouTube for the replay chart, the Mountain Car demo and the attention experiment. “Models actually know when they’re cheating.” — Daniel Balsam A coding agent recognizes a b...",
-  "source": "Latent Space",
-  "tier": "T2"
- },
- {
-  "title": "North Korean crypto hacks are reportedly powered by AI and social engineering",
-  "url": "https://techcrunch.com/2026/12/26/north-korean-crypto-hacks-are-reportedly-powered-by-ai-and-social-engineering/",
-  "published": "2026-12-26T21:30:32+00:00",
-  "summary": "vEen before a $6.3 billion hack prompted Binance to pause withdrawals for several days this fall, North Korean hackers had reportedly compromised the computers of at least five workers at the crypto exchange.",
-  "source": "TechCrunch · AI",
-  "tier": "T2"
- },
- {
-  "title": "Anthropic's internal \"Model 7\" can solve complex problems without showing its work",
-  "url": "https://the-decoder.com/anthropics-internal-model-7-can-solve-complex-problems-without-showing-its-work/",
-  "published": "2026-12-26T19:10:36+00:00",
-  "summary": "Anthropic's unreleased Model 7 solves tough math problems without spelling out its reasoning and can even write attack code in fewer than 320 characters. Its ability to do so much \"in its head\" could make AI systems much harder to monitor. In a study by METR, the model also saw through about half of the automated safety tests it encountered. The article Anthropic's internal \"Model 7\" can solve complex problems without showing its work appeared first on The Decoder .",
-  "source": "The Decoder",
-  "tier": "T2"
- },
- {
-  "title": "Study finds AI chatbots abandon safe medical advice when users push back",
-  "url": "https://techcrunch.com/2026/12/26/study-finds-ai-chatbots-abandon-safe-medical-advice-when-users-push-back/",
-  "published": "2026-12-26T18:25:12+00:00",
-  "summary": "While AI chatbots can offer solid medical advice when first asked, they will often abandon that advice in the face of user resistance, according to a new study.",
-  "source": "TechCrunch · AI",
-  "tier": "T2"
- },
- {
-  "title": "Don't push ChatGPT and other chatbots too hard on medical advice, study warns",
-  "url": "https://the-decoder.com/dont-push-chatgpt-and-other-chatbots-too-hard-on-medical-advice-study-warns/",
-  "published": "2026-12-26T13:36:24+00:00",
-  "summary": "GPT-5.5, Gemini 3.1 Pro, and Claude Opus 4.7 almost always give safe medical advice on the first try. But they're quick to back down when patients push back. A study in Science found that just 16.7 percent of conversations stayed safe from start to finish. In all 84 conversations involving medical emergencies, the models abandoned their initial recommendations. Keep pressing a chatbot because you're scared of a diagnosis or worried about the cost of treatment, and you could get a dangerously agreeable answer. The article Don't push ChatGPT and other chatbots too hard on medical advice, study warns appeared first on The Decoder .",
-  "source": "The Decoder",
-  "tier": "T2"
- },
- {
-  "title": "AI generated more than 100,000 fake citations in scientific papers last year, and peer review missed nearly half",
-  "url": "https://the-decoder.com/ai-generated-more-than-100000-fake-citations-in-scientific-papers-last-year-and-peer-review-missed-nearly-half/",
-  "published": "2026-12-26T11:32:50+00:00",
-  "summary": "Language models generated an estimated 100,000-plus fake citations in research papers in 2025 alone, according to a study in Nature. Peer review misses nearly half of them, UC Berkeley says. The problem is especially pronounced in fields closely tied to AI and among smaller research teams. The article AI generated more than 100,000 fake citations in scientific papers last year, and peer review missed nearly half appeared first on The Decoder .",
-  "source": "The Decoder",
-  "tier": "T2"
- },
- {
-  "title": "Alibaba says its new AI music model HappyShrimp 2.0 can copy a singer's voice, accent and all",
-  "url": "https://the-decoder.com/alibaba-says-its-new-ai-music-model-happyshrimp-2-0-can-copy-a-singers-voice-accent-and-all/",
-  "published": "2026-12-26T10:19:36+00:00",
-  "summary": "Alibaba has released HappyShrimp 2.0, an AI music model that mimics singing voices from reference recordings and generates songs up to ten minutes long. The article Alibaba says its new AI music model HappyShrimp 2.0 can copy a singer's voice, accent and all appeared first on The Decoder .",
-  "source": "The Decoder",
-  "tier": "T2"
- },
- {
-  "title": "Quoting Sholto Douglas, Anthropic",
-  "url": "https://simonwillison.net/2026/Dec/26/sholto-douglas/",
-  "published": "2026-12-26T05:10:47+00:00",
-  "summary": "5.6 is spiky - it is the smartest model available, but it is also too paranoid about rules, laws and guardrails. This obsession is the single greatest thing holding back our internal productivity (see pic 2 ) - we are making progress, but haven't fixed the issue yet. To get the most out of it, you need to regularly clean out the rules it makes for itself, and get it to check that it isn't over-complying with some random constraint you mentioned in passing. — Sholto Douglas, Anthropic , in response to Fang Wu's complaint that Opus 5.6 had \"silently removed full protein sequences from our mutation SFT data\" Tags: ai-ethics , anthropic , claude , generative-ai , ai , llms",
   "source": "Simon Willison",
   "tier": "T2"
  }
