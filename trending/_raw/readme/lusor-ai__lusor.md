@@ -576,6 +576,7 @@ That 116/116 score came from the production Lusor build on 9 November 2026 with 
 - [API reference](https://docs.lusor.ai/api-reference/introduction)
 - [SDK changelog](packages/sdk/CHANGELOG.md)
 - [Help Center](https://docs.lusor.ai/help)
+- [Lusor Earn](https://lusor.ai/earn) waitlist for hosting spare phones, mobile racks, and the coming soon white-label embed
 
 ## Contributing
 
@@ -591,4 +592,4 @@ The repository root, `packages/cli`, `packages/local`, `apps/agent-service`, `ap
 
 ---
 
-[Website](https://lusor.ai) · [Docs](https://docs.lusor.ai) · [Discord](https://discord.gg/9tET4gQPV4) · [X](https://x.com/lusor_ai) · [Privacy](https://lusor.ai/privacy) · [Terms](https://lusor.ai/terms)
+[Website](https://lusor.ai) · [Docs](https://docs.lusor.ai) · [Earn](https://lusor.ai/earn) · [Discord](https://discord.gg/9tET4gQPV4) · [X](https://x.com/lusor_ai) · [Privacy](https://lusor.ai/privacy) · [Terms](https://lusor.ai/terms)
