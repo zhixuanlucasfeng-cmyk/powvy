@@ -116,6 +116,7 @@ def build_pages(root, zh_home, en_home, data):
                     desc=('Can you predict the output of this loop? Check your answer against a worked trace table, then run your own Cambridge pseudocode in the browser.' if english else '试着算出循环的输出，对照追踪表逐步检查变量的变化。还可以在浏览器里运行自己的 Cambridge 伪代码。')
                 cover=lists['postCovers' if kind=='articles' else 'covers'][key]
                 lead=''
+                reach = kind == 'projects' and key in ('dryrun', 'badminton')
                 if kind=='articles':
                     body=item['body'];stamp=f'<time datetime="{escape(item["date"])}">{escape(item["date"])}</time> · Lucas Feng'
                 else:
@@ -130,9 +131,15 @@ def build_pages(root, zh_home, en_home, data):
                         else:
                             label=('Open ' if english else '打开 ')+name if len(links)==1 else name
                         actions.append(f'<a class="btn" href="{target}" target="_blank" rel="noopener">{label} ↗</a>')
+                    if key == 'badminton':
+                        label = 'Find a Dubai club' if english else '查找迪拜球馆'
+                        actions.append(f'<a class="btn" href="https://powvybadminton.com/clubs" target="_blank" rel="noopener">{label} ↗</a>')
                     lead='<p class="project-intro">'+escape(desc)+'</p><div class="project-links">'+''.join(actions)+'</div>'
                     if key == 'dryrun':
                         lead += trace_example(english)
+                    if reach:
+                        notice = ('Visits and interactions are counted once per link in this browser.' if english else '此链接用于统计推广效果，去重标记仅保存在本浏览器。')
+                        lead += f'<small data-reach hidden>{notice} <button type="button">{"Skip link tracking" if english else "关闭推广统计"}</button></small>'
                     if key == 'project-a':
                         lead+='<p class="notice">'+('The first load can take a little longer. Keep the tab open while the app starts.' if english else '首次打开可能需要多等一会儿，请保留标签页，等待应用启动。')+'</p>'
                     if all(link['url'].startswith('https://github.com/') for link in links):
@@ -171,7 +178,7 @@ def build_pages(root, zh_home, en_home, data):
 <meta name="twitter:image:alt" content="{image_alt}">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{escape(title,quote=True)}"><meta name="twitter:description" content="{escape(desc,quote=True)}"><meta name="twitter:image" content="{image}">
 <script type="application/ld+json">{json.dumps(schema,ensure_ascii=False).replace('<',chr(92)+'u003c')}</script>
-<script src="assets/detail.js" defer></script></head>
+<script src="assets/detail.js" defer></script>{'<script src="assets/reach.js" defer></script>' if reach else ''}</head>
 <body>{site_nav(english,other,kind)}
 <main><div class="toolbar"><a href="{'en/' if english else './'}#{'article' if kind=='articles' else 'project'}-{key}">{('← All articles' if kind=='articles' else '← All projects') if english else ('← 返回文章' if kind=='articles' else '← 返回项目')}</a>
 <button id="share" type="button" hidden>{'Share' if english else '分享'}</button></div>

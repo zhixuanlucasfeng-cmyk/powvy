@@ -4,9 +4,9 @@
 
 | 直接试试 | Try it |
 | --- | --- |
-| [猜一段循环的输出，核对追踪表](https://powvy.org/projects/dryrun/#trace) | [Predict the output and check your trace table](https://powvy.org/en/projects/dryrun/#trace) |
+| [x 从 1 开始，每轮乘 2 再加 i，三轮后是多少？](https://powvy.org/projects/dryrun/?via=github#trace) | [Trace three passes of x ← 2x + i, then check your answer](https://powvy.org/en/projects/dryrun/?via=github#trace) |
 | [安排 A-Level 复习](https://powvy.org/projects/alevel/) | [Plan your A-Level revision](https://powvy.org/en/projects/alevel/) |
-| [查找迪拜羽毛球馆](https://powvy.org/projects/badminton/) | [Find a badminton club in Dubai](https://powvy.org/en/projects/badminton/) |
+| [查迪拜羽毛球馆的地址和联系方式](https://powvy.org/projects/badminton/?via=github) | [Find court contacts in Deira and International City](https://powvy.org/en/projects/badminton/?via=github) |
 | [浏览 GitHub 热榜和 AI 新闻](https://powvy.org/trending/) | [Explore GitHub Trending and AI news](https://powvy.org/trending/) |
 
 ## Multilingual AI customer service
@@ -144,3 +144,9 @@ The public pages use a manual Cloudflare beacon on `https://powvy.org` only. Vis
 `assets/analytics.js` 只包含网页公开标识。预览站点、留言后台、连接诊断页和声明拒绝跟踪的浏览器不发送统计请求。勿同时启用自动注入。运行 `node tests/analytics.mjs` 可离线检查接入。
 
 The loader uses only the public site ID. Local previews, the inbox, connection diagnostics and browsers sending Do Not Track or Global Privacy Control are excluded. Keep automatic injection off. Run `node tests/analytics.mjs` to check coverage without sending traffic.
+
+### 推广链接 / Campaign links
+
+DryRun 和 Powvy Badminton 仅对带有指定 `via` 参数的项目页单独统计。页面连续可见 3 秒或有人点开答案、进入产品时计一次到达。有操作的浏览器另计，点进产品不能证明实际使用。首次访问标记仅存于本浏览器，清除本地数据、换浏览器会重新计数。链接转发后仍属于原渠道。
+
+Only these two project pages use first-party link counters. They honor Do Not Track, Global Privacy Control and the link opt-out. The browser retains flags per placement, without a visitor ID. The separate counter stores daily totals in Dubai time. Only the owner can read the database. Exclude the `check` channel from reports. To test offline, run `node --test tests/reach.test.mjs` with Node 22.13 or newer.

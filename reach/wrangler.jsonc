@@ -1,0 +1,17 @@
+{
+  "name": "powvy-organic",
+  "main": "worker.mjs",
+  "compatibility_date": "2026-10-01",
+  "workers_dev": true,
+  "preview_urls": false,
+  "observability": {
+    "enabled": false
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "powvy-organic",
+      "database_id": "a3a8dac2-4735-4abb-9458-d89ecc9c058a"
+    }
+  ]
+}
