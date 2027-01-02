@@ -137,7 +137,10 @@ Download the package for your platform from the
 | Linux (amd64, arm64) | `.deb`, `.rpm`, `.tar.gz`, `.AppImage` |
 | Docker (amd64, arm64) | Browser build: `t8y2/motty-web`, `ghcr.io/t8y2/motty` (see [Docker](#docker)) |
 
-Windows packages require Windows 8 or Windows Server 2012 or later; the local terminal needs Windows 10 version 1809 or later.
+Standard Windows packages require Windows 8 or Windows Server 2012 or later.
+The local terminal needs Windows 10 version 1809 or later. When a release
+includes an `amd64-win7.zip`, it supports remote SSH on Windows 7 SP1 x64
+with Platform Update KB2670838. Update that portable build from the release page.
 
 macOS builds are signed and notarized when the release has the credentials.
 Windows builds are signed when a certificate is configured. Linux packages are
@@ -401,7 +404,7 @@ Xauthority cookie.
 ### Remote desktops
 
 VNC supports RFB 3.3/3.7/3.8 (including RealVNC's 5.0 banner), None, VNC
-Authentication and RealVNC RA2 system-account login, Raw/CopyRect/RRE/
+Authentication and RealVNC RSA-AES system-account login, Raw/CopyRect/RRE/
 Hextile/ZRLE, desktop resize, pointer, keyboard and text clipboard. RDP uses TLS
 with NLA preferred and pins the server certificate after an explicit trust
 decision; it also copies files to the server (paste them in the remote or drop
